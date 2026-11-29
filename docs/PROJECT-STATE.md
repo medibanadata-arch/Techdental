@@ -523,6 +523,15 @@ Bangla badge on `/bn/...` links. It is linked from the footer quick links.
 - `src/lib/pages/sitemap.ts` reuses `buildSitemap()` and maps each path to a real
   title from the database (service, doctor, team, post, medicine, page).
 
+### Corporate team page
+
+The "Messages from Our Leadership" block (`#leadership-messages`) was removed
+from `/corporate-tram-en` and `/bn/corporate-tram` at the owner's request,
+along with its now-unused `LEADERSHIP_MESSAGES` and `BOOKING_URL` imports. The
+leadership cards, CEO assistant, digital marketing and call centre sections are
+unchanged. `src/app/data/leadershipMessages.ts` is kept for reference but no
+longer imported.
+
 ### Live verification (29 Nov 2026, deploy d65a5059)
 
 Checked on `https://astro-production-a6c53551.up.railway.app`:
