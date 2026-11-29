@@ -669,7 +669,6 @@ export const TopHeader: React.FC<TopHeaderProps> = ({
                                   }`}
                                 >
                                   {child.title}
-                                  {isSeeAll && <span aria-hidden="true"> →</span>}
                                 </Link>
                               </React.Fragment>
                             );
