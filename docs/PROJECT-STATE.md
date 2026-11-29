@@ -496,7 +496,11 @@ Jatrabari addresses were corrected to the Google Business listings
 - Doctors (links to `/doctors`) → 5 doctors: Aysha Siddika and Sayera Tabussum
   Elmee from Mirpur, then Roquaya Akhter (Uttara), Hasna Hena Bhuiyan Nishi
   (Badda) and Afsana Mim (Jatrabari).
-- Services (links to `/our-services`) → the first 6 published services.
+- Services (links to `/our-services`) → Fillings, Fiber Bridge, Veneers,
+  Scaling & Polishing, Tooth Extraction and Braces (owner-selected list, mapped
+  to `/service/tooth-filling-cost-bd`, `dental-bridge-cost-bangladesh-en`,
+  `direct-composite-veneers-teeth`, `teeth-scaling-polishing-price-bd`,
+  `tooth-extraction-cost-bangaldesh` and `teeth-braces-cost-bangladesh`).
 
 `TopHeader.tsx` renders a parent with children as a clickable link plus a
 separate chevron toggle, so the dropdown works like Branch but the label still
