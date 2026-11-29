@@ -75,8 +75,8 @@ const HEADER_FOOTER_DEFAULTS = () => {
   ];
   const defaultBottomLinks = [
     { label: 'Facebook', url: 'https://facebook.com/techdentalbd' },
-    { label: 'Privacy Policy', url: '/privacy-policy' },
-    { label: 'Terms of Service', url: '/terms-of-service' },
+    { label: 'Privacy Policy', url: '/page/privacy-policy' },
+    { label: 'Terms of Service', url: '/page/terms-of-service' },
   ];
 
   const headerSettings = {

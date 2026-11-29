@@ -135,6 +135,31 @@ export const onRequest = defineMiddleware(async (context, next) => {
     return redirect(path + (search || ''));
   }
 
+  // 1b. Slugs are lowercase, so mixed-case URLs 301 to their canonical form
+  // (e.g. /doctors/Dr-Sayera-Tabassum-Elmee -> /doctors/dr-sayera-tabassum-elmee).
+  // Only real content prefixes are touched: crawler junk such as
+  // /service/<slug>/maps.app.goo.gl/<token> must 404 directly, not hop twice.
+  const lowerPath = rawPath.toLowerCase();
+  const lowercaseScope = [
+    '/doctors/',
+    '/bn/doctor/',
+    '/dentistry/',
+    '/bn/dentistry/',
+    '/medication/',
+    '/bn/medication/',
+    '/service/',
+    '/bn/service/',
+    '/page/',
+    '/bn/page/',
+  ];
+  if (
+    lowerPath !== rawPath &&
+    !rawPath.includes('.') &&
+    lowercaseScope.some((prefix) => rawPath.startsWith(prefix))
+  ) {
+    return redirect(lowerPath + (search || ''));
+  }
+
   // 2. Managed 301/302 redirects.
   const redirectRow = managedRedirect(path, rawPath);
   if (redirectRow && redirectRow.target_url) {

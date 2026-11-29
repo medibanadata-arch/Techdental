@@ -2,6 +2,7 @@ import { all, get, json, model, models } from '../db';
 import { SITE_URL, applyBangla, locations, navMenu, websiteTexts } from '../shared';
 import { ABOUT_CONTENT_BN } from '../../app/data/aboutContentBn';
 import { corePath } from '../publicPaths';
+import { plainText } from '../../app/utils/plainText';
 
 /* ----------------------------- About ----------------------------- */
 
@@ -41,7 +42,7 @@ export function aboutSeo(content: any, isBn = false) {
       mainEntity: content.faqs.map((faq: any) => ({
         '@type': 'Question',
         name: faq.q,
-        acceptedAnswer: { '@type': 'Answer', text: faq.a },
+        acceptedAnswer: { '@type': 'Answer', text: plainText(faq.a) },
       })),
     });
   }
@@ -180,7 +181,7 @@ export function doctorsIndexSeo(settings: any, isBn = false) {
         .map((faq: any) => ({
           '@type': 'Question',
           name: faq.q,
-          acceptedAnswer: { '@type': 'Answer', text: faq.a || '' },
+          acceptedAnswer: { '@type': 'Answer', text: plainText(faq.a) },
         })),
     });
   }
@@ -264,7 +265,7 @@ export function doctorSeo(item: any, hotline: string, isBn = false) {
         .map((faq: any) => ({
           '@type': 'Question',
           name: faq.q,
-          acceptedAnswer: { '@type': 'Answer', text: faq.a || '' },
+          acceptedAnswer: { '@type': 'Answer', text: plainText(faq.a) },
         })),
     });
   }

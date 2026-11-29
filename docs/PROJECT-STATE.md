@@ -1,6 +1,6 @@
 # Tech Dental — Project State (handoff)
 
-Last updated: 28 Nov 2026
+Last updated: 29 Nov 2026
 Repo: `D:\tech dental z` · branch `main` · remote `https://github.com/medibanadata-arch/Techdental.git`
 
 Read this file first in a new session. It records the architecture, deploy steps,
@@ -263,3 +263,31 @@ Every public page now has exactly one canonical URL, matching the old WordPress 
   `posts/dental-cavity-remedies-infographic-bengali-300x169.webp`.
 - `old-site/services/wisdom-teeth-removal.png` cannot be decoded by sharp
   (`libspng read error`); it was not scanned and was left untouched.
+
+---
+
+## 10. Full old-site QC (29 Nov 2026)
+
+Report: `docs/qc-old-to-new-2026-11-29.md`; raw data in `docs/qc-data/`.
+
+- All 434 old URLs re-checked: 31 same-path 200, 152 `301 -> 200`, 251 deliberate 404,
+  0 redirect chains ending on a 404. 183 old URLs end on a 200 page. 0 canonical-tag
+  mismatches.
+- The 251 404s: 87 old content URLs that moved (Appendix A of the report lists the new
+  home of each), 80 Google Maps crawler artefacts, 45 date archives, 13 doctor aliases,
+  9 paginated archives, 7 category + 6 author archives, 4 removed review/safety pages.
+- Content restored where the rebuild had dropped it: blog post 17
+  (`/dentistry/dhaka-dental-college-hospital-updated-2026`, 2,228 words, 5 tables) and the
+  three leadership messages on `/corporate-tram-en` (+ Bengali on `/bn/corporate-tram`).
+- "More About" drawers are always in the SSR HTML (`hidden` until opened) and now carry
+  1,299 internal + 569 external link placements across 161 pages. All 68 unique internal
+  URLs return 200; 119 unique external URLs resolve except 13 publisher bot walls (403).
+- 72 broken/obsolete hrefs repaired inside page copy (old `/en/...`, `/physician/...`,
+  `/branches`, trailing-slash links, dead doctor directories, malformed Wikipedia URL,
+  moved CDC/ADA pages, Google-translate links).
+- FAQ JSON-LD is plain text on every page type (`src/app/utils/plainText.ts`, 12 schema
+  builders); footer links straight to `/page/privacy-policy` and `/page/terms-of-service`.
+- Canonical hygiene: `/home` 301 -> `/`; mixed-case content URLs 301 to lowercase, scoped
+  to real content prefixes so the 80 Maps artefacts 404 directly instead of hopping.
+- Open: the old Bengali homepage `/bn/home` has no new equivalent (no `/bn` route) - the
+  only content gap left; custom-domain DNS still points at the old host.

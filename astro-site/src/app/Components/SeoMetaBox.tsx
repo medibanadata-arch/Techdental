@@ -16,6 +16,7 @@ import {
     Smartphone,
     Monitor
 } from 'lucide-react';
+import { plainText } from '@/utils/plainText';
 
 export interface SeoFaqItem {
     q: string;
@@ -105,7 +106,7 @@ export default function SeoMetaBox({
                             name: f.q,
                             acceptedAnswer: {
                                 '@type': 'Answer',
-                                text: f.a
+                                text: plainText(f.a)
                             }
                         }))
                     }

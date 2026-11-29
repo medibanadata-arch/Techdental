@@ -3,6 +3,7 @@ import { Link, router, usePage } from "@inertiajs/react";
 import { TopHeader } from "@/components/TopHeader";
 import { GlobalFooter } from "@/Components/GlobalFooter";
 import Seo from "@/Components/Seo";
+import { plainText } from "@/utils/plainText";
 import { HOTLINE_DISPLAY, HOTLINE_TEL } from "@/utils/contact";
 import {
   MapPin, Calendar, Clock, Award, Check, X,
@@ -223,7 +224,7 @@ export default function BestDentistPage({ item, doctors = [], locations = [], na
             "mainEntity": safeFaqs.filter((f: any) => f && f.q).map((f: any) => ({
               "@type": "Question",
               "name": f.q,
-              "acceptedAnswer": { "@type": "Answer", "text": f.a }
+              "acceptedAnswer": { "@type": "Answer", "text": plainText(f.a) }
             }))
           }
         ]

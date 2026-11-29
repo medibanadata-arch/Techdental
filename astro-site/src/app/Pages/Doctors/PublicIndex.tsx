@@ -4,6 +4,7 @@ import { ChevronDown } from "lucide-react";
 import { TopHeader } from "@/components/TopHeader";
 import { GlobalFooter } from "@/Components/GlobalFooter";
 import Seo from "@/Components/Seo";
+import { plainText } from "@/utils/plainText";
 import { PATIENT_REVIEWS, REVIEWS_COPY } from "@/data/patientReviews";
 import type { PageProps } from '@inertiajs/core';
 import { getWebsiteTexts } from '@/data/websiteTexts';
@@ -133,7 +134,7 @@ export default function DoctorsPublicIndex({ data = [], settings, locations = []
       "mainEntity": safeFaqs.filter(f => f && f.q).map(faq => ({
         "@type": "Question",
         "name": faq.q,
-        "acceptedAnswer": { "@type": "Answer", "text": faq.a || "" }
+        "acceptedAnswer": { "@type": "Answer", "text": plainText(faq.a) }
       }))
     });
   }

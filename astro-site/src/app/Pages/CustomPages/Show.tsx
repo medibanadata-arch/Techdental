@@ -4,6 +4,7 @@ import { TopHeader } from "@/components/TopHeader";
 import { AppointmentModal } from "@/components/AppointmentModal";
 import { BranchPickerModal } from "@/components/BranchPickerModal";
 import { GlobalFooter } from "@/Components/GlobalFooter";
+import { plainText } from "@/utils/plainText";
 import Seo from "@/Components/Seo";
 import { HOTLINE_DISPLAY, HOTLINE_TEL } from "@/utils/contact";
 import {
@@ -94,7 +95,7 @@ export default function CustomPageShow({ item, locations = [], nav_menu }: Custo
                         "mainEntity": safeFaqs.filter((f: any) => f && f.q).map((f: any) => ({
                             "@type": "Question",
                             "name": f.q,
-                            "acceptedAnswer": { "@type": "Answer", "text": f.a }
+                            "acceptedAnswer": { "@type": "Answer", "text": plainText(f.a) }
                         }))
                     }
                 ]

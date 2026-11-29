@@ -1,14 +1,5 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import HomePage from '../app/wrappers/HomePage';
-import { pagePayload } from '../lib/shared';
-import { homeProps, homeSeo } from '../lib/pages/home';
-
-const props = homeProps();
-const page = pagePayload('Home', props, '/home', 'en');
-const seo = homeSeo(props);
+// /home is a legacy duplicate of the site root. Exactly one URL may serve the
+// homepage, so this alias permanently redirects to the canonical "/".
+return Astro.redirect('/', 301);
 ---
-
-<BaseLayout seo={seo} lang="en">
-  <HomePage client:load page={page} />
-</BaseLayout>

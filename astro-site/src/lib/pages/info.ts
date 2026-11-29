@@ -2,6 +2,7 @@ import { all, get, model, models } from '../db';
 import { SITE_URL, applyBangla, locations, navMenu, uniqueBy, websiteTexts } from '../shared';
 import { SPECIAL_OFFERS_BN } from '../../app/data/specialOffersBn';
 import { corePath, PRICE_LIST_PATHS, priceListPath } from '../publicPaths';
+import { plainText } from '../../app/utils/plainText';
 
 export { PRICE_LIST_PATHS, priceListPath };
 
@@ -53,7 +54,7 @@ export function priceListSeo(settings: any, isBn = false) {
       mainEntity: settings.faqs.map((faq: any) => ({
         '@type': 'Question',
         name: faq.q,
-        acceptedAnswer: { '@type': 'Answer', text: faq.a },
+        acceptedAnswer: { '@type': 'Answer', text: plainText(faq.a) },
       })),
     });
   }

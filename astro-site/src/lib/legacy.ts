@@ -372,11 +372,21 @@ const OLD_PATTERNS: Array<{ re: RegExp; build: (match: RegExpMatchArray) => OldP
   },
   {
     re: /^\/medicine\/([^/]+)$/,
-    build: (m) => ({ candidatePath: `/medicine/${m[1]}`, fallback: `/medication/${medicineAlias(m[1]) || m[1]}` }),
+    build: (m) => ({
+      candidatePath: `/medicine/${m[1]}`,
+      fallback: /^\d+$/.test(m[1])
+        ? '/medication'
+        : `/medication/${medicineAlias(m[1]) || m[1]}`,
+    }),
   },
   {
     re: /^\/bn\/medicine\/([^/]+)$/,
-    build: (m) => ({ candidatePath: `/bn/medicine/${m[1]}`, fallback: `/bn/medication/${medicineAlias(m[1]) || m[1]}` }),
+    build: (m) => ({
+      candidatePath: `/bn/medicine/${m[1]}`,
+      fallback: /^\d+$/.test(m[1])
+        ? '/bn/medication'
+        : `/bn/medication/${medicineAlias(m[1]) || m[1]}`,
+    }),
   },
   {
     re: /^\/bn\/medication\/([^/]+)$/,
@@ -387,19 +397,25 @@ const OLD_PATTERNS: Array<{ re: RegExp; build: (match: RegExpMatchArray) => OldP
   },
   {
     re: /^\/blog-en\/medical(?:\/([^/]+))?$/,
-    build: (m) => ({ candidatePath: normalizeKey(`/blog-en/medical${m[1] ? '/' + m[1] : ''}`), fallback: m[1] ? `/medication/${m[1]}` : '/medication' }),
+    build: (m) => ({
+      candidatePath: normalizeKey(`/blog-en/medical${m[1] ? '/' + m[1] : ''}`),
+      fallback: m[1] && !/^\d+$/.test(m[1]) ? `/medication/${m[1]}` : '/medication',
+    }),
   },
   {
     re: /^\/bn\/blog\/medical(?:\/([^/]+))?$/,
-    build: (m) => ({ candidatePath: normalizeKey(`/bn/blog/medical${m[1] ? '/' + m[1] : ''}`), fallback: m[1] ? `/bn/medication/${m[1]}` : '/bn/medication' }),
+    build: (m) => ({
+      candidatePath: normalizeKey(`/bn/blog/medical${m[1] ? '/' + m[1] : ''}`),
+      fallback: m[1] && !/^\d+$/.test(m[1]) ? `/bn/medication/${m[1]}` : '/bn/medication',
+    }),
   },
   {
     re: /^\/physician\/([^/]+)$/,
-    build: (m) => ({ candidatePath: `/physician/${m[1]}`, fallback: `/dentistry/${m[1]}` }),
+    build: (m) => ({ candidatePath: `/physician/${m[1]}`, fallback: '/dentistry' }),
   },
   {
     re: /^\/bn\/physicians\/([^/]+)$/,
-    build: (m) => ({ candidatePath: `/bn/physicians/${m[1]}`, fallback: `/bn/dentistry/${m[1]}` }),
+    build: (m) => ({ candidatePath: `/bn/physicians/${m[1]}`, fallback: '/bn/dentistry' }),
   },
   {
     re: /^\/bn\/wellness\/([^/]+)$/,

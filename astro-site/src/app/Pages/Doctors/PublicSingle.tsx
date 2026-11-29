@@ -4,6 +4,7 @@ import { ChevronDown } from "lucide-react";
 import { TopHeader } from "@/components/TopHeader";
 import { GlobalFooter } from "@/Components/GlobalFooter";
 import Seo from "@/Components/Seo";
+import { plainText } from "@/utils/plainText";
 import type { PageProps } from '@inertiajs/core';
 import { getWebsiteTexts } from '@/data/websiteTexts';
 import { assignMilestoneIcons, milestoneIconClass } from '@/utils/milestoneIcons';
@@ -219,7 +220,7 @@ export default function DoctorsPublicSingle({ item, hotline, locations = [], nav
       "mainEntity": faqs.filter(f => f && f.q).map(faq => ({
         "@type": "Question",
         "name": faq.q,
-        "acceptedAnswer": { "@type": "Answer", "text": faq.a || "" }
+        "acceptedAnswer": { "@type": "Answer", "text": plainText(faq.a) }
       }))
     });
   }

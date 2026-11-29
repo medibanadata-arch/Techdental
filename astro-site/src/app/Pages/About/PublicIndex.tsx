@@ -4,6 +4,7 @@ import { TopHeader } from "@/components/TopHeader";
 import { AppointmentModal } from "@/components/AppointmentModal";
 import { BranchPickerModal } from "@/components/BranchPickerModal";
 import { GlobalFooter } from "@/Components/GlobalFooter";
+import { plainText } from "@/utils/plainText";
 import Seo from "@/Components/Seo";
 import YouTubePlayer from "@/Components/YouTubePlayer";
 import { HOTLINE_DISPLAY, HOTLINE_TEL } from "@/utils/contact";
@@ -222,7 +223,7 @@ export default function AboutPublicIndex({ content, doctors = [], management = [
       mainEntity: content.faqs.map((faq) => ({
         '@type': 'Question',
         name: faq.q,
-        acceptedAnswer: { '@type': 'Answer', text: faq.a },
+        acceptedAnswer: { '@type': 'Answer', text: plainText(faq.a) },
       })),
     });
   }

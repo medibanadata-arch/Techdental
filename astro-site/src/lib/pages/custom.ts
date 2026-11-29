@@ -1,6 +1,7 @@
 import { all, get, model, models } from '../db';
 import { SITE_URL, navMenu } from '../shared';
 import { aboutProps, aboutSeo } from './people';
+import { plainText } from '../../app/utils/plainText';
 
 const REDIRECT_MAP: Record<string, string> = {
   home: '/',
@@ -115,7 +116,7 @@ export function pageSeo(item: any) {
                 .map((f: any) => ({
                   '@type': 'Question',
                   name: f.q,
-                  acceptedAnswer: { '@type': 'Answer', text: f.a },
+                  acceptedAnswer: { '@type': 'Answer', text: plainText(f.a) },
                 })),
             },
           ],

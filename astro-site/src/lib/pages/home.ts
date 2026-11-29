@@ -1,5 +1,6 @@
 import { all, get, json } from '../db';
 import { SITE_URL, navMenu, siteSettings } from '../shared';
+import { plainText } from '../../app/utils/plainText';
 
 function uniqueBy(rows: any[], key: string) {
   const seen = new Set();
@@ -130,7 +131,7 @@ export function homeSeo(props: ReturnType<typeof homeProps>) {
               mainEntity: faqs.map((f: any) => ({
                 '@type': 'Question',
                 name: f.q,
-                acceptedAnswer: { '@type': 'Answer', text: f.a || '' },
+                acceptedAnswer: { '@type': 'Answer', text: plainText(f.a) },
               })),
             },
           ]

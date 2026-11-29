@@ -10,6 +10,7 @@ import { BRANCHES_DATA } from "@/data/dentalData";
 import type { BranchInfo } from "@/data/dentalData";
 import { getHomepageCopy } from "@/data/homepageCopy";
 import { getBranchStatus } from "@/utils/branchStatus";
+import { plainText } from "@/utils/plainText";
 import { HOTLINE, WHATSAPP, buildWhatsAppUrl } from "@/utils/contact";
 import type { PageProps } from '@inertiajs/core';
 
@@ -1009,7 +1010,7 @@ export default function Home({
               "mainEntity": safeFaqs.filter((f: any) => f && f.q).map((f: any) => ({
                 "@type": "Question",
                 "name": f.q,
-                "acceptedAnswer": { "@type": "Answer", "text": f.a || "" }
+                "acceptedAnswer": { "@type": "Answer", "text": plainText(f.a) }
               }))
             }] : [])
           ]
@@ -1453,9 +1454,12 @@ export default function Home({
                 </button>
               </h2>
 
-              {/* Collapsible Content Box */}
-              {isMoreOpen && (
-                <div className="px-6 md:px-10 pb-8 pt-4 border-t border-slate-100 text-left text-slate-600 text-sm md:text-base leading-relaxed space-y-4 animate-in fade-in duration-300">
+              {/* Collapsible Content Box — always in the DOM so the links and
+                  FAQ answers stay crawlable, hidden visually until opened. */}
+              <div
+                hidden={!isMoreOpen}
+                className="px-6 md:px-10 pb-8 pt-4 border-t border-slate-100 text-left text-slate-600 text-sm md:text-base leading-relaxed space-y-4 animate-in fade-in duration-300"
+              >
                   {home_content?.about_text ? (
                     <div
                       className="rich-content-view wp-editor-content prose prose-slate max-w-none text-slate-700 leading-relaxed text-sm md:text-base"
@@ -1516,14 +1520,16 @@ export default function Home({
                         {safeFaqs.filter((f: any) => f && f.q).map((faq: any, i: number) => (
                           <div key={i} className="p-3 bg-slate-50/80 rounded-xl border border-slate-200/80">
                             <div className="font-bold text-xs md:text-sm text-slate-900 mb-1">Q: {faq.q}</div>
-                            <div className="text-xs md:text-sm text-slate-600 leading-relaxed">{faq.a}</div>
+                            <div
+                              className="faq-answer text-xs md:text-sm text-slate-600 leading-relaxed"
+                              dangerouslySetInnerHTML={{ __html: faq.a }}
+                            />
                           </div>
                         ))}
                       </div>
                     </div>
                   )}
-                </div>
-              )}
+              </div>
             </div>
           </div>
         </section>

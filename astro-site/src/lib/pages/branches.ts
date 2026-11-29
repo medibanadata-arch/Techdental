@@ -2,6 +2,7 @@ import { all, get, model, models } from '../db';
 import { SITE_URL, applyBangla, locations, navMenu, uniqueBy } from '../shared';
 import { getBranchContent } from '../../data/branchContent';
 import { BRANCH_PATHS, branchPath, corePath } from '../publicPaths';
+import { plainText } from '../../app/utils/plainText';
 
 export { BRANCH_PATHS, branchPath };
 
@@ -174,7 +175,7 @@ export function branchShowSeo(branch: any, isBn = false) {
                 .map((f: any) => ({
                   '@type': 'Question',
                   name: f.q,
-                  acceptedAnswer: { '@type': 'Answer', text: f.a || '' },
+                  acceptedAnswer: { '@type': 'Answer', text: plainText(f.a) },
                 })),
             },
           ],

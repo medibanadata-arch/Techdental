@@ -7,6 +7,7 @@ import {
 import { TopHeader } from "@/components/TopHeader";
 import { GlobalFooter } from "@/Components/GlobalFooter";
 import Seo from "@/Components/Seo";
+import { plainText } from "@/utils/plainText";
 import { WHATSAPP_URL } from "@/utils/contact";
 import type { PageProps } from '@inertiajs/core';
 import { getWebsiteTexts } from '@/data/websiteTexts';
@@ -381,7 +382,7 @@ export default function ServicesPublicSingle({
         "mainEntity": faqs.filter((f) => f.q).map((f) => ({
           "@type": "Question",
           "name": f.q,
-          "acceptedAnswer": { "@type": "Answer", "text": f.a },
+          "acceptedAnswer": { "@type": "Answer", "text": plainText(f.a) },
         })),
       });
     }

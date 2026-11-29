@@ -4,6 +4,7 @@ import { ChevronDown } from "lucide-react";
 import { TopHeader } from "@/components/TopHeader";
 import { GlobalFooter } from "@/Components/GlobalFooter";
 import Seo from "@/Components/Seo";
+import { plainText } from "@/utils/plainText";
 import { SPECIAL_OFFERS_BN, SPECIAL_OFFERS_COPY } from "@/data/specialOffersBn";
 import { PATIENT_REVIEWS, REVIEWS_COPY } from "@/data/patientReviews";
 import type { PageProps } from '@inertiajs/core';
@@ -98,7 +99,7 @@ export default function PriceListPublicIndex({
       mainEntity: safeFaqs.map((faq) => ({
         '@type': 'Question',
         name: faq.q,
-        acceptedAnswer: { '@type': 'Answer', text: faq.a },
+        acceptedAnswer: { '@type': 'Answer', text: plainText(faq.a) },
       })),
     });
   }

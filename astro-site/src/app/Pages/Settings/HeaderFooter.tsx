@@ -144,8 +144,8 @@ export default function HeaderFooterAdmin({
       { label: 'Patient Rights', url: '/patient-rights' },
       { label: 'Complaint Box', url: '/complaint-box' },
       { label: 'How to Pay', url: '/how-to-pay' },
-      { label: 'Privacy Policy', url: '/privacy-policy' },
-      { label: 'Terms of Service', url: '/terms-of-service' },
+      { label: 'Privacy Policy', url: '/page/privacy-policy' },
+      { label: 'Terms of Service', url: '/page/terms-of-service' },
     ];
 
     return {

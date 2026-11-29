@@ -91,8 +91,8 @@ export const GlobalFooter: React.FC<GlobalFooterProps> = ({ hideCtaStrip = false
     { label: 'Patient Rights', url: '/patient-rights' },
     { label: 'Complaint Box', url: '/complaint-box' },
     { label: 'How to Pay', url: '/how-to-pay' },
-    { label: 'Privacy Policy', url: '/privacy-policy' },
-    { label: 'Terms of Service', url: '/terms-of-service' },
+    { label: 'Privacy Policy', url: '/page/privacy-policy' },
+    { label: 'Terms of Service', url: '/page/terms-of-service' },
   ];
   const bottomLinks: LinkItem[] = Array.isArray(footerSettings.bottom_links) && footerSettings.bottom_links.length > 0
     ? footerSettings.bottom_links

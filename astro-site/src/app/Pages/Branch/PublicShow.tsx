@@ -3,6 +3,7 @@ import { Link, usePage } from "@inertiajs/react";
 import { TopHeader } from "@/Components/TopHeader";
 import { GlobalFooter } from "@/Components/GlobalFooter";
 import Seo from "@/Components/Seo";
+import { plainText } from "@/utils/plainText";
 import type { PageProps } from '@inertiajs/core';
 import { getBranchStatus, parseAllBranchShifts } from "@/utils/branchStatus";
 import { HOTLINE, WHATSAPP, buildWhatsAppUrl } from "@/utils/contact";
@@ -420,7 +421,7 @@ export default function BranchPublicShow({ branch, gallery = [], doctors = [], s
               "name": f.q,
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": f.a || ""
+                "text": plainText(f.a)
               }
             }))
           }

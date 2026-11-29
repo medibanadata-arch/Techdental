@@ -1,6 +1,7 @@
 import { all, get, json, model, models } from '../db';
 import { SITE_URL, applyBangla, distinctValues, locations, navMenu, websiteTexts } from '../shared';
 import { corePath } from '../publicPaths';
+import { plainText } from '../../app/utils/plainText';
 
 export const SERVICE_CATEGORY_FALLBACK = 'Dental';
 
@@ -177,7 +178,7 @@ export function serviceSeo(item: any, isBn: boolean) {
         .map((f: any) => ({
           '@type': 'Question',
           name: f.q,
-          acceptedAnswer: { '@type': 'Answer', text: f.a },
+          acceptedAnswer: { '@type': 'Answer', text: plainText(f.a) },
         })),
     });
   }

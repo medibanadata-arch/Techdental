@@ -4,6 +4,7 @@ import { ChevronDown, ChevronUp, Home } from "lucide-react";
 import { TopHeader } from "@/components/TopHeader";
 import { GlobalFooter } from "@/Components/GlobalFooter";
 import Seo from "@/Components/Seo";
+import { plainText } from "@/utils/plainText";
 import type { PageProps } from '@inertiajs/core';
 import { useLanguage } from "@/utils/useLanguage";
 
@@ -453,7 +454,7 @@ export default function MedicinesPublicSingle({
       mainEntity: faqList.map((f) => ({
         '@type': 'Question',
         name: isBn ? f.q_bn : f.q,
-        acceptedAnswer: { '@type': 'Answer', text: isBn ? f.a_bn : f.a },
+        acceptedAnswer: { '@type': 'Answer', text: plainText(isBn ? f.a_bn : f.a) },
       })),
     });
   }
