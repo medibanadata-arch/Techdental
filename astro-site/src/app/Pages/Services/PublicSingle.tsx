@@ -425,26 +425,11 @@ export default function ServicesPublicSingle({
       <section className="w-full px-4 sm:px-8 lg:px-16 py-8 lg:py-10 mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
 
-          {/* Left: Images */}
-          <div className="space-y-4">
+          {/* Left: Main image */}
+          <div>
             <div className="w-full aspect-square max-w-[640px] mx-auto rounded-3xl overflow-hidden shadow-lg bg-gray-100">
               <img src={mainImg} alt={title} className="w-full h-full object-cover transition-all duration-300" />
             </div>
-
-            {displayThumbs.length > 1 && (
-              <div className="grid grid-cols-3 gap-4 max-w-[640px] mx-auto">
-                {displayThumbs.slice(1, 4).map((img, i) => (
-                  <div
-                    key={i}
-                    onClick={() => setMainImg(img)}
-                    className={`aspect-square rounded-2xl overflow-hidden cursor-pointer border-2 transition ${mainImg === img ? 'border-[#f43f5e]' : 'border-transparent hover:border-[#f43f5e]'
-                      }`}
-                  >
-                    <img src={img} alt={`${title} view ${i + 1}`} className="w-full h-full object-cover" />
-                  </div>
-                ))}
-              </div>
-            )}
           </div>
 
           {/* Right: Content */}
@@ -513,6 +498,22 @@ export default function ServicesPublicSingle({
                 <span>{L.whatsapp}</span>
               </a>
             </div>
+
+            {/* Gallery thumbnails (switch the main image) */}
+            {displayThumbs.length > 1 && (
+              <div className="grid grid-cols-3 gap-3 sm:gap-4 mt-6">
+                {displayThumbs.slice(1, 4).map((img, i) => (
+                  <div
+                    key={i}
+                    onClick={() => setMainImg(img)}
+                    className={`aspect-square rounded-2xl overflow-hidden cursor-pointer border-2 transition ${mainImg === img ? 'border-[#f43f5e]' : 'border-transparent hover:border-[#f43f5e]'
+                      }`}
+                  >
+                    <img src={img} alt={`${title} view ${i + 1}`} className="w-full h-full object-cover" />
+                  </div>
+                ))}
+              </div>
+            )}
           </div>
         </div>
       </section>
