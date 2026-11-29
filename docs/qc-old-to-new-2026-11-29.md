@@ -8,6 +8,9 @@ new canonical URL?
 - New site under test: local production build (`astro-site`, port 4322) and the Railway
   deployment
 - Raw results: `docs/qc-data/old-url-status.json`, `docs/qc-data/link-health.json`
+- Deployed: commit `a772affd` on `main`, Railway service `astro`
+  (`https://astro-production-a6c53551.up.railway.app`). The full 434-URL sweep was re-run
+  against the live deployment with identical results (31 / 152 / 251 / 0).
 
 ## 1. Results at a glance
 
