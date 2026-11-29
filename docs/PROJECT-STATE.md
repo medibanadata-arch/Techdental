@@ -346,4 +346,42 @@ from an audit of what the live site actually does. Both are stored in `pages.con
 - Open: no Bengali version yet (the `pages` table has no `content_bn` column and
   `/bn/page/<slug>` is not routed).
 
+---
+
+## 13. Uttara branch correction + service image sizing (29 Nov 2026)
+
+### Uttara branch address and map link
+
+The Uttara branch was still carrying the old "House 18, Road 14, Sector 3" address.
+The verified Google listing (4.9, 275 reviews) is **Tech Dental Uttara** at
+**Aakash Plaza (2nd Floor), Plot-21, Road-7/D, Sector-09, Uttara, Dhaka-1230**
+(coordinates 23.87669, 90.400752, place id `ChIJCVanUwLFVTcRc2KJ62bFm0o`).
+
+- `locations.map_url` is now
+  `https://www.google.com/maps/search/?api=1&query=Tech+Dental+Uttara&query_place_id=ChIJCVanUwLFVTcRc2KJ62bFm0o`.
+- `address`, `address_main`, `address_sub`, `landmark`, `meta_desc` updated.
+- The stale map link inside `locations.seo_content`, `seo_content_bn`, `faqs` and
+  `faqs_bn` now points to the same place id.
+- Also updated: `pages` (privacy policy + legacy `branch-uttara`), doctor 13
+  (Dr. Roquaya Akhter chamber address/FAQ/meta), `home_content.faqs`,
+  `payment_methods_settings.branches_data`, `ai_chat_replies`, and the hardcoded
+  fallbacks in `dentalData.ts`, `BranchPickerModal`, `BranchesSection`,
+  `GrapesJsEditor`, `HowToPay/PublicShow`, `HowToPay/AdminIndex`,
+  `lib/admin/handlers/howtopay.ts`.
+
+### Service image sizing
+
+All service `hero_main`/`hero_thumbs` files are square (mostly 600×600), but the
+templates used wide fixed-height frames with `object-cover`, which cropped roughly
+25–50% of each image (including titles printed inside the artwork).
+
+- `/our-services` cards: image wrapper changed from `h-32 sm:h-48 md:h-56` to
+  `aspect-square w-full`, so every card shows the full image.
+- `/service/<slug>` hero: `h-80 sm:h-96 md:h-[450px]` → `aspect-square`, so the hero
+  is larger and uncropped.
+- `/service/<slug>` thumbnails: `h-24 sm:h-32` → `aspect-square`.
+- Branch mobile service cards: `aspect-[4/3]` → `aspect-square`.
+- Existing square/contain frames (pricing cards, results gallery, home service rows)
+  were already correct and were left alone.
+
 

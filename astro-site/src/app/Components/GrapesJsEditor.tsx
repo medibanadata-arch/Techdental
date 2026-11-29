@@ -188,7 +188,7 @@ export default function GrapesJsEditor({
                                     <strong>Middle Badda:</strong><br/>Cha-68/1 Pragati Sarani, 3 PM - 9 PM
                                 </div>
                                 <div style="background: #ffffff; padding: 12px; border-radius: 8px; border: 1px solid #fce7f3;">
-                                    <strong>Uttara (Sector 3):</strong><br/>House 18, Road 14, 3 PM - 9 PM
+                                    <strong>Uttara (Sector 9):</strong><br/>Aakash Plaza, Plot-21, Road-7/D, 3 PM - 9 PM
                                 </div>
                                 <div style="background: #ffffff; padding: 12px; border-radius: 8px; border: 1px solid #fce7f3;">
                                     <strong>South Jatrabari:</strong><br/>Shahid Faruk Road, 3 PM - 9 PM

@@ -224,7 +224,7 @@ export default function HowToPayAdminIndex({ settings, locations = [] }: Props) 
         id: 'uttara',
         name: 'Uttara',
         fullName: 'Uttara Branch',
-        addr: 'House 18, Road 14, Sector 3, Uttara, Dhaka-1230',
+        addr: 'Aakash Plaza (2nd Floor), Plot-21, Road-7/D, Sector-09, Uttara, Dhaka-1230',
         hours: 'Sat – Thu 10:00 am – 9:00 pm (Friday Closed)',
         phone: '09638-000505',
         has: { cash: 1, pos: 1, qr: 1, bkash: 1, nagad: 1, rocket: 0 },

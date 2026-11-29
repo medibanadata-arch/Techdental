@@ -19,7 +19,7 @@ const DEFAULT_LOCATIONS = [
   {
     id: 2,
     name: "Uttara Branch",
-    address: "House 18, Road 14, Sector 3, Uttara, Dhaka",
+    address: "Aakash Plaza (2nd Floor), Plot-21, Road-7/D, Sector-09, Uttara, Dhaka-1230",
     map_url: "https://maps.google.com/?q=Tech+Dental+Sector+3+Uttara+Dhaka",
     review_url: "https://search.google.com/local/writereview?placeid=ChIJTechDentalUttara",
   },

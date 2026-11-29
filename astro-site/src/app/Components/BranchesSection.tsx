@@ -39,7 +39,7 @@ export const BranchesSection: React.FC<BranchesSectionProps> = ({
 
     return [
       { id: "1", slug: "mirpur", name: "Mirpur Branch", shortName: "Mirpur", address: "827 (2nd Floor), Shewrapara, Begum Rokeya Sarani, Mirpur, Dhaka- 1216", time: "4:00 PM – 9:00 PM" },
-      { id: "2", slug: "uttara", name: "Uttara Branch", shortName: "Uttara", address: "Sector 3, Uttara, Dhaka", time: "4:00 PM – 9:00 PM" },
+      { id: "2", slug: "uttara", name: "Uttara Branch", shortName: "Uttara", address: "Aakash Plaza, Plot-21, Road-7/D, Sector-09, Uttara, Dhaka", time: "4:00 PM – 9:00 PM" },
       { id: "3", slug: "badda", name: "Badda Branch", shortName: "Badda", address: "Middle Badda, Pragati Sarani, Dhaka", time: "4:00 PM – 9:00 PM" },
       { id: "4", slug: "jatrabari", name: "Jatrabari Branch", shortName: "Jatrabari", address: "Shahid Faruk Road, Jatrabari, Dhaka", time: "4:00 PM – 9:00 PM" },
     ];

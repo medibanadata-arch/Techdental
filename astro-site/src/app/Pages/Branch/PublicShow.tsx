@@ -1061,7 +1061,7 @@ export default function BranchPublicShow({ branch, gallery = [], doctors = [], s
             <div className="grid grid-cols-2 gap-3 md:hidden">
               {topServices.map((svc, i) => (
                 <Link key={svc.id || i} href={serviceHref(svc)} className="min-w-0 group rounded-2xl border border-slate-200 bg-white overflow-hidden">
-                  <div className="aspect-[4/3] rounded-t-2xl overflow-hidden bg-slate-100">
+                  <div className="aspect-square rounded-t-2xl overflow-hidden bg-slate-100">
                     <img
                       src={svcImage(svc)}
                       alt={serviceName(svc)}
