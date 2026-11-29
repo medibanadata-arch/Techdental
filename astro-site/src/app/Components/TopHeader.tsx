@@ -2,6 +2,7 @@ import React, { useState, useMemo, useEffect } from "react";
 import { MapPin, Menu, X, ChevronDown, Globe, Calendar } from "lucide-react";
 import { usePage, router, Link } from "@inertiajs/react";
 import { useLanguage } from "@/utils/useLanguage";
+import { BOOKING_URL } from "@/utils/contact";
 import {
   branchKeyFromPath,
   branchPathFromKey,
@@ -564,7 +565,7 @@ export const TopHeader: React.FC<TopHeaderProps> = ({
             {menuTree
               .filter((item) => {
                 const t = String(item.title || "").toLowerCase().trim();
-                return t !== "appointment" && item.url !== "/book-an-appointment";
+                return t !== "appointment" && item.url !== "/book-an-appointment" && item.url !== BOOKING_URL;
               })
               .map((item) => {
                 const hasChildren = Array.isArray(item.children) && item.children.length > 0;
@@ -689,20 +690,24 @@ export const TopHeader: React.FC<TopHeaderProps> = ({
 
           {/* Book Appointment CTA Button (Mobile & Desktop Web) - Hidden on Blog & Medicine */}
           {isBookButtonVisible && (
-            <Link
-              href="/book-an-appointment"
+            <a
+              href={BOOKING_URL}
+              target="_blank"
+              rel="noopener noreferrer"
               className="book-btn h-7 sm:h-8 md:h-11 px-2.5 sm:px-3 md:px-5 gap-1 md:gap-2 text-[11px] sm:text-xs md:text-[15px] font-sans font-medium shrink-0"
               aria-label="Book Appointment"
             >
               <i className="ti ti-calendar-plus" />
               <span>Book</span>
-            </Link>
+            </a>
           )}
 
           {/* Variant-specific CTA Actions */}
           {currentVariant === 'minimal' && (
             <a
-              href="/book-an-appointment"
+              href={BOOKING_URL}
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 bg-[#800038] hover:bg-[#990044] text-white px-3 sm:px-3.5 py-1.5 rounded-full text-[11px] sm:text-xs font-bold shadow-xs hover:shadow transition-all no-underline shrink-0"
             >
               <Calendar className="w-3.5 h-3.5" />

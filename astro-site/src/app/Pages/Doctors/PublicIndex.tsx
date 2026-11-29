@@ -8,6 +8,7 @@ import { plainText } from "@/utils/plainText";
 import { PATIENT_REVIEWS, REVIEWS_COPY } from "@/data/patientReviews";
 import type { PageProps } from '@inertiajs/core';
 import { getWebsiteTexts } from '@/data/websiteTexts';
+import { BOOKING_URL } from '@/utils/contact';
 
 interface DoctorItem {
   id: number;
@@ -224,12 +225,14 @@ export default function DoctorsPublicIndex({ data = [], settings, locations = []
                 >
                   <i className="fa-solid fa-user-doctor text-[11px]"></i> View Profile
                 </Link>
-                <Link
-                  href={`/book-an-appointment?doctor=${encodeURIComponent(doc.name)}`}
+                <a
+                  href={BOOKING_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="w-1/2 py-2 px-3 bg-pink-800 hover:bg-pink-900 text-white font-bold text-xs rounded transition shadow-sm flex items-center justify-center gap-1 text-center"
                 >
                   <i className="fa-solid fa-calendar-check text-[11px]"></i> Appointment
-                </Link>
+                </a>
               </div>
             </div>
           ))}
@@ -376,12 +379,14 @@ export default function DoctorsPublicIndex({ data = [], settings, locations = []
 
             <div className="mt-6 flex flex-col sm:flex-row items-center justify-between gap-3 rounded-xl bg-[#8b1d41] px-4 py-3.5">
               <p className="text-xs sm:text-sm font-semibold text-rose-50 text-center sm:text-left">{R.cta}</p>
-              <Link
-                href="/book-an-appointment"
+              <a
+                href={BOOKING_URL}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="shrink-0 rounded-lg bg-white px-4 py-2 text-xs font-bold text-[#8b1d41] hover:bg-rose-50 transition"
               >
                 {R.book}
-              </Link>
+              </a>
             </div>
           </div>
         </section>

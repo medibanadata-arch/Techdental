@@ -6,6 +6,7 @@ import Seo from "@/Components/Seo";
 import type { PageProps } from '@inertiajs/core';
 import { getWebsiteTexts } from '@/data/websiteTexts';
 import { LEADERSHIP_MESSAGES } from '@/data/leadershipMessages';
+import { BOOKING_URL } from '@/utils/contact';
 
 interface Member {
   id: number;
@@ -223,9 +224,9 @@ export default function TeamPublicIndex({ members = [], locations = [], nav_menu
             <Link href={isBn ? '/bn/about-tech-dental-en' : '/about-tech-dental'} className="border-b border-[#B08A4A]/70 pb-0.5 font-semibold text-[#6E0B1B] hover:border-[#6E0B1B]">
               {isBn ? 'টেক ডেন্টাল সম্পর্কে' : 'About Tech Dental'}
             </Link>
-            <Link href={isBn ? '/bn/appointment' : '/book-an-appointment'} className="border-b border-[#B08A4A]/70 pb-0.5 font-semibold text-[#6E0B1B] hover:border-[#6E0B1B]">
+            <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className="border-b border-[#B08A4A]/70 pb-0.5 font-semibold text-[#6E0B1B] hover:border-[#6E0B1B]">
               {isBn ? 'অ্যাপয়েন্টমেন্ট নিন' : 'Book an appointment'}
-            </Link>
+            </a>
           </div>
         </div>
       </section>

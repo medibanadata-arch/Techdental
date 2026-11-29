@@ -1,5 +1,6 @@
 import { all, bool, get, run } from '../db';
 import { DEFAULT_TRAINING_DATA } from '../aiTrainingData';
+import { BOOKING_URL } from '../../app/utils/contact';
 
 /**
  * Public AI chat endpoint (POST /api/ai-chat). This is a direct port of
@@ -290,7 +291,7 @@ export async function handleAiChat(request: Request, ip: string | null = null): 
               icon_bg: 'bg-blue-100',
               action_type: 'appointment',
               action_label: 'অনলাইন সিরিয়াল নিন',
-              action_url: '/book-an-appointment',
+              action_url: BOOKING_URL,
             });
           }
         }
@@ -319,7 +320,7 @@ export async function handleAiChat(request: Request, ip: string | null = null): 
       icon_bg: 'bg-blue-100',
       action_type: 'appointment',
       action_label: 'অনলাইন সিরিয়াল নিন',
-      action_url: '/book-an-appointment',
+      action_url: BOOKING_URL,
     });
   }
 
@@ -377,6 +378,6 @@ export async function handleAiChat(request: Request, ip: string | null = null): 
     icon_bg: 'bg-blue-100',
     action_type: 'appointment',
     action_label: 'অনলাইন অ্যাপয়েন্টমেন্ট',
-    action_url: '/book-an-appointment',
+    action_url: BOOKING_URL,
   });
 }

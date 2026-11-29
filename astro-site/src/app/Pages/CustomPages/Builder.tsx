@@ -433,7 +433,7 @@ export default function CustomPagesBuilder({ page }: Props) {
                             <h1 style="font-size: 38px; margin: 18px 0 12px; font-weight: 800; line-height: 1.2;">Advanced Digital Dentistry in Dhaka</h1>
                             <p style="font-size: 16px; max-width: 620px; margin: 0 auto 24px; color: #fce7f3; line-height: 1.6;">Painless root canals, single-visit laser teeth whitening, and precision dental implants backed by certified specialists.</p>
                             <div>
-                                <a href="/book-an-appointment" style="background: #ffffff; color: #700030; font-weight: 800; padding: 13px 32px; border-radius: 30px; text-decoration: none; display: inline-block; box-shadow: 0 4px 18px rgba(0,0,0,0.18); font-size: 15px;">Book Appointment Now &rarr;</a>
+                                <a href="https://tdms.techdentalcare.com/serial?source=website&amp;embed=1" style="background: #ffffff; color: #700030; font-weight: 800; padding: 13px 32px; border-radius: 30px; text-decoration: none; display: inline-block; box-shadow: 0 4px 18px rgba(0,0,0,0.18); font-size: 15px;">Book Appointment Now &rarr;</a>
                             </div>
                         </section>
                     `,

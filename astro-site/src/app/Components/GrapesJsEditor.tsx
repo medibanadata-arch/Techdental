@@ -135,7 +135,7 @@ export default function GrapesJsEditor({
                             <h1 style="font-size: 34px; margin: 14px 0 10px; font-weight: 800; line-height: 1.2;">Advanced Digital Dentistry in Dhaka</h1>
                             <p style="font-size: 15px; max-width: 600px; margin: 0 auto 20px; color: #fce7f3; line-height: 1.6;">Painless root canals, single-visit laser teeth whitening, and precision dental implants backed by certified specialists.</p>
                             <div>
-                                <a href="/book-an-appointment" style="background: #ffffff; color: #800038; font-weight: bold; padding: 12px 26px; border-radius: 30px; text-decoration: none; display: inline-block; box-shadow: 0 4px 14px rgba(0,0,0,0.15);">Book Appointment Now</a>
+                                <a href="https://tdms.techdentalcare.com/serial?source=website&amp;embed=1" style="background: #ffffff; color: #800038; font-weight: bold; padding: 12px 26px; border-radius: 30px; text-decoration: none; display: inline-block; box-shadow: 0 4px 14px rgba(0,0,0,0.15);">Book Appointment Now</a>
                             </div>
                         </section>
                     `,

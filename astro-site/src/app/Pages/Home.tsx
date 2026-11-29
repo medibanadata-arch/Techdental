@@ -4,14 +4,13 @@ import { TopHeader } from "@/Components/TopHeader";
 import { GlobalFooter } from "@/Components/GlobalFooter";
 import Seo from "@/Components/Seo";
 import { BranchPickerModal } from "@/Components/BranchPickerModal";
-import { AppointmentModal } from "@/Components/AppointmentModal";
 import YouTubePlayer from "@/Components/YouTubePlayer";
 import { BRANCHES_DATA } from "@/data/dentalData";
 import type { BranchInfo } from "@/data/dentalData";
 import { getHomepageCopy } from "@/data/homepageCopy";
 import { getBranchStatus } from "@/utils/branchStatus";
 import { plainText } from "@/utils/plainText";
-import { HOTLINE, WHATSAPP, buildWhatsAppUrl } from "@/utils/contact";
+import { HOTLINE, WHATSAPP, BOOKING_URL, buildWhatsAppUrl, resolveBookingUrl } from "@/utils/contact";
 import type { PageProps } from '@inertiajs/core';
 
 interface HomeProps extends PageProps {
@@ -207,7 +206,6 @@ export default function Home({
     iconBg: "bg-blue-100",
   });
 
-  const [isAppointmentOpen, setIsAppointmentOpen] = useState(false);
   const [isBranchPickerOpen, setIsBranchPickerOpen] = useState(false);
 
   // Format branches dynamically
@@ -240,7 +238,7 @@ export default function Home({
             time: loc.time || data[key]?.time || "10:00 AM – 9:00 PM",
             phone: loc.phone || data[key]?.phone || HOTLINE,
             whatsapp: loc.whatsapp || data[key]?.whatsapp || WHATSAPP,
-            bookingUrl: loc.booking_url || data[key]?.bookingUrl || "/book-an-appointment",
+            bookingUrl: resolveBookingUrl(loc.booking_url || data[key]?.bookingUrl),
             callLabel: loc.call_label || data[key]?.callLabel || "Call",
             directionsLabel: loc.directions_label || data[key]?.directionsLabel || "Directions",
             whatsappLabel: loc.whatsapp_label || data[key]?.whatsappLabel || "WhatsApp",
@@ -477,9 +475,9 @@ export default function Home({
     } else if (ans.actionType === "whatsapp") {
       window.open(waUrl, "_blank");
     } else if (ans.actionUrl && ans.actionUrl.startsWith("http")) {
-      window.open(ans.actionUrl, "_blank");
+      window.open(resolveBookingUrl(ans.actionUrl), "_blank", "noopener,noreferrer");
     } else {
-      setIsAppointmentOpen(true);
+      window.open(BOOKING_URL, "_blank", "noopener,noreferrer");
     }
   };
 
@@ -657,7 +655,7 @@ export default function Home({
         reply: `টেক ডেন্টালের দক্ষ স্পেশালিস্ট সার্জন ও কনসালট্যান্টগণ আপনাকে নির্ভুল সেবা প্রদান করবেন। খরচ, ভিজিটিং সময় বা নির্দিষ্ট চিকিৎসার বিস্তারিত জানতে আমাদের হটলাইনে (${hotline}) সরাসরি কথা বলুন অথবা অনলাইনে অ্যাপয়েন্টমেন্ট নিশ্চিত করুন।`,
         actionType: "appointment",
         actionLabel: "অনলাইন সিরিয়াল নিন",
-        actionUrl: "/book-an-appointment",
+        actionUrl: BOOKING_URL,
       },
       timestamp: fallbackTime,
       bookingButtons: true,
@@ -871,7 +869,9 @@ export default function Home({
             )}
             {msg.bookingButtons && (
               <a
-                href="/book-an-appointment"
+                href={BOOKING_URL}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 bg-[#881337] hover:bg-[#6f0f2d] active:scale-95 text-white px-3.5 py-2 rounded-full text-[12px] sm:text-[13px] font-semibold shadow-xs transition align-middle ml-0.5"
               >
                 <i className="fa-regular fa-calendar-check text-[11px]" />
@@ -932,7 +932,7 @@ export default function Home({
     } else if (type === "WhatsApp") {
       window.open(waUrl, "_blank");
     } else if (type === "Book") {
-      setIsAppointmentOpen(true);
+      window.open(BOOKING_URL, "_blank", "noopener,noreferrer");
     }
   };
 
@@ -1580,14 +1580,6 @@ export default function Home({
         isOpen={isBranchPickerOpen}
         onClose={() => setIsBranchPickerOpen(false)}
         actionType="directions"
-      />
-
-      {/* APPOINTMENT BOOKING MODAL */}
-      <AppointmentModal
-        locations={locations}
-        isOpen={isAppointmentOpen}
-        onClose={() => setIsAppointmentOpen(false)}
-        defaultBranch={selectedBranch || "mirpur"}
       />
 
       {/* FULLSCREEN IMAGE LIGHTBOX PREVIEW MODAL */}

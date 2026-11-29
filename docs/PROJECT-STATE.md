@@ -291,3 +291,33 @@ Report: `docs/qc-old-to-new-2026-11-29.md`; raw data in `docs/qc-data/`.
   to real content prefixes so the 80 Maps artefacts 404 directly instead of hopping.
 - Open: the old Bengali homepage `/bn/home` has no new equivalent (no `/bn` route) - the
   only content gap left; custom-domain DNS still points at the old host.
+
+---
+
+## 11. Booking routing -> TDMS (29 Nov 2026)
+
+Every "Book" control on the site now opens the TDMS serial-booking flow directly:
+
+`https://tdms.techdentalcare.com/serial?source=website&embed=1`
+
+- Single source of truth: `BOOKING_URL` and `resolveBookingUrl()` in
+  `src/app/utils/contact.ts`. `resolveBookingUrl` maps empty, `#`, `#book`,
+  `/book-an-appointment`, `/bn/appointment`, `/appointment` to `BOOKING_URL`.
+- CTAs use a plain `<a href={BOOKING_URL} target="_blank" rel="noopener noreferrer">`,
+  never an Inertia `Link` (the destination is external). Covered components/pages:
+  `TopHeader`, `GlobalFooter` (CTA strip + quick links), `QuickActions`, `Home`
+  (branch pickers, AI chat actions), `Branch/PublicShow`, `Doctors/PublicIndex` +
+  `PublicSingle`, `Services/PublicSingle`, `About/PublicIndex`,
+  `CustomPages/Show` + `BestDentist`, `PriceList/PublicIndex`, `Team/PublicIndex`,
+  `Posts/Show`.
+- The old in-page appointment modals were removed (`AppointmentModal` is now unused).
+- `/book-an-appointment` and `/bn/appointment` are kept as real pages that embed the
+  same TDMS URL in a 720px iframe (`embed=1`) with an "open in a new tab" fallback, so
+  header/footer links and any inline copy still reach booking.
+- DB content links rewritten to `BOOKING_URL`: 194 cells across `medicines`, `posts`,
+  `services`, `locations`, `doctors`, `price_settings`, `home_content`. `locations.booking_url`
+  (4 rows), the nav-menu Appointment item, `home_content.footer_settings.cta_button_url`
+  and `ai_chat_replies` action URLs also point at `BOOKING_URL`. Only the appointment
+  page's own `pages.canonical_url` keeps the internal path.
+- `/page/appointment` 302s to `/book-an-appointment` like the other custom-page aliases.
+

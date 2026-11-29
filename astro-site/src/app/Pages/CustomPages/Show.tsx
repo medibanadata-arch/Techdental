@@ -1,12 +1,11 @@
 import React, { useState } from 'react';
 import { Link, usePage } from '@inertiajs/react';
 import { TopHeader } from "@/components/TopHeader";
-import { AppointmentModal } from "@/components/AppointmentModal";
 import { BranchPickerModal } from "@/components/BranchPickerModal";
 import { GlobalFooter } from "@/Components/GlobalFooter";
 import { plainText } from "@/utils/plainText";
 import Seo from "@/Components/Seo";
-import { HOTLINE_DISPLAY, HOTLINE_TEL } from "@/utils/contact";
+import { BOOKING_URL, HOTLINE_DISPLAY, HOTLINE_TEL } from "@/utils/contact";
 import {
     Calendar, Clock, ShieldCheck, MapPin, Phone,
     Share2, Check, Copy, ArrowRight, Edit3, ChevronRight,
@@ -42,7 +41,6 @@ export default function CustomPageShow({ item, locations = [], nav_menu }: Custo
     const { auth } = usePage().props as any;
     const copy = getWebsiteTexts(((usePage().props as any)?.site_settings?.website_texts));
     const [selectedBranch, setSelectedBranch] = useState("");
-    const [isAppointmentOpen, setIsAppointmentOpen] = useState(false);
     const [isBranchPickerOpen, setIsBranchPickerOpen] = useState(false);
     const [isCopied, setIsCopied] = useState(false);
 
@@ -208,25 +206,20 @@ export default function CustomPageShow({ item, locations = [], nav_menu }: Custo
                             <span>{HOTLINE_DISPLAY}</span>
                         </a>
 
-                        <Link
-                            href="/book-an-appointment"
+                        <a
+                            href={BOOKING_URL}
+                            target="_blank"
+                            rel="noopener noreferrer"
                             className="px-6 py-3 bg-white text-[#800038] hover:bg-rose-50 font-black text-xs rounded-xl shadow-md transition-all cursor-pointer flex items-center gap-1.5"
                         >
                             <span>{copy.custom_cta_button}</span>
                             <ArrowRight size={14} />
-                        </Link>
+                        </a>
                     </div>
                 </div>
             </main>
 
             {/* Modals for customer actions */}
-            <AppointmentModal
-                locations={locations}
-                isOpen={isAppointmentOpen}
-                onClose={() => setIsAppointmentOpen(false)}
-                defaultBranch={selectedBranch}
-            />
-
             <BranchPickerModal
                 locations={locations}
                 isOpen={isBranchPickerOpen}

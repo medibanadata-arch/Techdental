@@ -1,13 +1,12 @@
 import React, { useState } from "react";
 import { Link } from "@inertiajs/react";
 import { TopHeader } from "@/components/TopHeader";
-import { AppointmentModal } from "@/components/AppointmentModal";
 import { BranchPickerModal } from "@/components/BranchPickerModal";
 import { GlobalFooter } from "@/Components/GlobalFooter";
 import { plainText } from "@/utils/plainText";
 import Seo from "@/Components/Seo";
 import YouTubePlayer from "@/Components/YouTubePlayer";
-import { HOTLINE_DISPLAY, HOTLINE_TEL } from "@/utils/contact";
+import { BOOKING_URL, HOTLINE_DISPLAY, HOTLINE_TEL } from "@/utils/contact";
 import { 
   Play, Eye, Target, ShieldCheck, Zap, Check, Clock, Shield, 
   Phone, MapPin, Calendar, ChevronRight, Star, Award, Sparkles, 
@@ -110,7 +109,6 @@ const youTubeIdFrom = (url?: string): string => {
 
 export default function AboutPublicIndex({ content, doctors = [], management = [], locations = [], nav_menu, is_bn = false }: Props) {
   const [selectedBranch, setSelectedBranch] = useState("");
-  const [isAppointmentOpen, setIsAppointmentOpen] = useState(false);
   const [isBranchPickerOpen, setIsBranchPickerOpen] = useState(false);
   const [isVideoPlaying, setIsVideoPlaying] = useState(false);
 
@@ -386,13 +384,15 @@ export default function AboutPublicIndex({ content, doctors = [], management = [
             </div>
 
             <div className="pt-2 flex items-center gap-4 flex-wrap">
-              <Link
-                href="/book-an-appointment"
+              <a
+                href={BOOKING_URL}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="px-6 py-3 rounded-xl bg-[#800038] hover:bg-[#6b002f] text-white font-bold text-sm shadow-md hover:shadow-lg transition-all flex items-center gap-2 cursor-pointer"
               >
                 <Calendar size={16} />
                 <span>{L.bookAppointment}</span>
-              </Link>
+              </a>
 
               <a
                 href={HOTLINE_TEL}
@@ -456,12 +456,14 @@ export default function AboutPublicIndex({ content, doctors = [], management = [
                       <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
                     </Link>
 
-                    <Link
-                      href="/book-an-appointment"
+                    <a
+                      href={BOOKING_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
                       className="px-3.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-800 font-bold text-xs transition cursor-pointer"
                     >
                       {L.bookNow}
-                    </Link>
+                    </a>
                   </div>
                 </div>
               ))}
@@ -521,12 +523,14 @@ export default function AboutPublicIndex({ content, doctors = [], management = [
                   <span>Tech Dental, {d.branch || d.branch_location || 'Mirpur'}</span>
                 </p>
 
-                <Link
-                  href={`/book-an-appointment?doctor=${encodeURIComponent(d.name)}`}
+                <a
+                  href={BOOKING_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="relative z-10 mt-auto w-full py-2 bg-slate-50 hover:bg-[#800038] text-slate-700 hover:text-white rounded-xl text-xs font-bold transition-all border border-slate-200 hover:border-transparent cursor-pointer flex items-center justify-center"
                 >
                   {L.book}
-                </Link>
+                </a>
               </div>
             ))}
           </div>
@@ -761,27 +765,20 @@ export default function AboutPublicIndex({ content, doctors = [], management = [
               <span>{HOTLINE_DISPLAY}</span>
             </a>
 
-            <Link
-              href="/book-an-appointment"
+            <a
+              href={BOOKING_URL}
+              target="_blank"
+              rel="noopener noreferrer"
               className="px-8 py-3.5 bg-white hover:bg-rose-50 text-[#800038] rounded-xl font-bold text-sm shadow-lg hover:shadow-xl transition flex items-center gap-2 cursor-pointer"
             >
               <Calendar size={16} />
               <span>{L.makeAppointment} &rarr;</span>
-            </Link>
+            </a>
           </div>
         </div>
       </section>
 
-      {/* Appointment & Branch Pickers Modals */}
-      {isAppointmentOpen && (
-        <AppointmentModal
-          isOpen={isAppointmentOpen}
-          onClose={() => setIsAppointmentOpen(false)}
-          locations={locations}
-          selectedBranch={selectedBranch}
-        />
-      )}
-
+      {/* Branch Picker Modal */}
       {isBranchPickerOpen && (
         <BranchPickerModal
           isOpen={isBranchPickerOpen}

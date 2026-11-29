@@ -14,6 +14,7 @@ import {
   type Body,
 } from '../http';
 import { model } from '../../db';
+import { BOOKING_URL } from '@/utils/contact';
 
 /**
  * Site settings, header/footer configuration and website texts, ported from
@@ -65,7 +66,7 @@ const HEADER_FOOTER_DEFAULTS = () => {
     { label: 'Treatment Price List', url: '/tech-dental-treatment-price-list-bangladesh' },
     { label: 'Medicines & Care', url: '/medication' },
     { label: 'About Tech Dental', url: '/about-tech-dental' },
-    { label: 'Book Appointment', url: '/book-an-appointment' },
+    { label: 'Book Appointment', url: BOOKING_URL },
   ];
   const defaultBranches = [
     { name: 'Mirpur Branch', address: 'Shewrapara, Rokeya Sarani (Pillar 318)', url: '/mirpur-branch' },
@@ -197,7 +198,7 @@ const HEADER_FOOTER_DEFAULTS = () => {
     cta_subtext:
       'Consult with our specialist oral surgeons across Mirpur, Uttara, Badda, and Jatrabari branches.',
     cta_button_text: 'Make Appointment',
-    cta_button_url: '/book-an-appointment',
+    cta_button_url: BOOKING_URL,
   };
 
   return { headerSettings, footerSettings };

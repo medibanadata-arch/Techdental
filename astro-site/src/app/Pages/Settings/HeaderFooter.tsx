@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Head, router } from '@inertiajs/react';
 import AdminLayout from '@/Layouts/AdminLayout';
 import { GlobalFooter } from '@/Components/GlobalFooter';
+import { BOOKING_URL } from '@/utils/contact';
 import {
   LayoutTemplate,
   Globe,
@@ -131,7 +132,7 @@ export default function HeaderFooterAdmin({
       { label: 'Medicines & Care', url: '/medication' },
       { label: 'How to Pay', url: '/how-to-pay' },
       { label: 'About Tech Dental', url: '/about-tech-dental' },
-      { label: 'Book Appointment', url: '/book-an-appointment' },
+      { label: 'Book Appointment', url: BOOKING_URL },
     ];
     const defaultBranches: BranchItem[] = [
       { name: 'Mirpur Branch', address: 'Shewrapara, Rokeya Sarani (Pillar 318)', url: '/mirpur-branch' },
@@ -240,7 +241,7 @@ export default function HeaderFooterAdmin({
       { label: 'Treatment Price List', url: '/tech-dental-treatment-price-list-bangladesh' },
       { label: 'Medicines & Care', url: '/medication' },
       { label: 'About Tech Dental', url: '/about-tech-dental' },
-      { label: 'Book Appointment', url: '/book-an-appointment' },
+      { label: 'Book Appointment', url: BOOKING_URL },
     ]);
   };
 
@@ -1297,7 +1298,7 @@ export default function HeaderFooterAdmin({
                         type="text"
                         value={footerForm.cta_button_url || ''}
                         onChange={(e) => handleFooterChange('cta_button_url', e.target.value)}
-                        placeholder="/book-an-appointment"
+                        placeholder={BOOKING_URL}
                         className="w-full px-3 py-2 text-xs border border-gray-200 rounded-lg bg-white font-mono"
                       />
                     </div>

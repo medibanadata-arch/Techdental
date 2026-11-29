@@ -7,6 +7,7 @@ import {
     ThumbsUp, Send, Check, Copy, ExternalLink, Edit3
 } from 'lucide-react';
 import type { PageProps } from '@inertiajs/core';
+import { BOOKING_URL } from '@/utils/contact';
 
 interface Post {
     id: number;
@@ -224,12 +225,14 @@ export default function Show({ item }: Props) {
                                     Book a consultation with Dhaka's top certified digital smile design specialists today.
                                 </p>
                             </div>
-                            <Link
-                                href={route('appointments.index')}
+                            <a
+                                href={BOOKING_URL}
+                                target="_blank"
+                                rel="noopener noreferrer"
                                 className="block w-full text-center py-3 bg-white hover:bg-sky-50 text-sky-800 text-xs font-extrabold rounded-2xl shadow-sm transition-all"
                             >
                                 Book Appointment Now →
-                            </Link>
+                            </a>
                         </div>
 
                         {/* Widget 2: Article Highlights / Key Info */}

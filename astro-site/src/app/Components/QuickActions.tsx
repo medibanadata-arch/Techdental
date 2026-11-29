@@ -1,24 +1,22 @@
 import React from "react";
-import { Link } from "@inertiajs/react";
 import type { BranchInfo } from "@/data/dentalData";
-import { HOTLINE, WHATSAPP, buildWhatsAppUrl } from "@/utils/contact";
+import { HOTLINE, WHATSAPP, buildWhatsAppUrl, resolveBookingUrl } from "@/utils/contact";
 
 interface QuickActionsProps {
   currentBranch: BranchInfo;
   onOpenDirections: () => void;
-  onOpenBooking: () => void;
+  onOpenBooking?: () => void;
 }
 
 export const QuickActions: React.FC<QuickActionsProps> = ({
   currentBranch,
   onOpenDirections,
-  onOpenBooking,
 }) => {
   const callLabel = currentBranch.callLabel || 'Call';
   const directionsLabel = currentBranch.directionsLabel || 'Directions';
   const whatsappLabel = currentBranch.whatsappLabel || 'WhatsApp';
   const bookLabel = currentBranch.bookLabel || 'Book';
-  const bookingUrl = currentBranch.bookingUrl || '/book-an-appointment';
+  const bookingUrl = resolveBookingUrl(currentBranch.bookingUrl);
 
   const rawBranchName = currentBranch.shortName || currentBranch.name || 'Mirpur';
   const branchShort = rawBranchName.replace(/branch/gi, '').trim();
@@ -93,14 +91,10 @@ export const QuickActions: React.FC<QuickActionsProps> = ({
       </a>
 
       {/* 4. Book */}
-      <Link
+      <a
         href={bookingUrl}
-        onClick={(e) => {
-          if (bookingUrl === '#book' || bookingUrl === '/book-an-appointment' || !bookingUrl) {
-            e.preventDefault();
-            onOpenBooking();
-          }
-        }}
+        target="_blank"
+        rel="noopener noreferrer"
         className="flex flex-col items-center group cursor-pointer transition-transform duration-180 active:scale-95 no-underline"
         aria-label={`${bookLabel} Appointment`}
       >
@@ -114,7 +108,7 @@ export const QuickActions: React.FC<QuickActionsProps> = ({
         <span className="text-[13px] sm:text-sm font-bold text-slate-800 tracking-tight mt-1.5 transition-colors">
           {bookLabel}
         </span>
-      </Link>
+      </a>
     </nav>
   );
 };

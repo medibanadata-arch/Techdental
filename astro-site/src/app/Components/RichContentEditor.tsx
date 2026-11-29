@@ -934,7 +934,7 @@ export default function RichContentEditor({
                                         { label: 'Price List', path: '/tech-dental-treatment-price-list-bangladesh' },
                                         { label: 'Mirpur Branch', path: '/mirpur-branch' },
                                         { label: 'Uttara Branch', path: '/best-dentist-in-uttara' },
-                                        { label: 'Appointment', path: '/book-an-appointment' },
+                                        { label: 'Appointment', path: 'https://tdms.techdentalcare.com/serial?source=website&embed=1' },
                                         { label: 'Doctors', path: '/doctors' },
                                         { label: 'About Us', path: '/about-tech-dental' },
                                         { label: 'Blog & Guides', path: '/dentistry' },

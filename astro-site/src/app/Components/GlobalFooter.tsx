@@ -10,7 +10,7 @@ import {
   Sparkles
 } from 'lucide-react';
 
-import { HOTLINE_DISPLAY, WHATSAPP, WHATSAPP_INTL } from '@/utils/contact';
+import { HOTLINE_DISPLAY, WHATSAPP, WHATSAPP_INTL, BOOKING_URL, resolveBookingUrl } from '@/utils/contact';
 
 interface LinkItem {
   label: string;
@@ -63,7 +63,7 @@ export const GlobalFooter: React.FC<GlobalFooterProps> = ({ hideCtaStrip = false
     { label: 'Medicines & Care', url: '/medication' },
     { label: 'How to Pay', url: '/how-to-pay' },
     { label: 'About Tech Dental', url: '/about-tech-dental' },
-    { label: 'Book Appointment', url: '/book-an-appointment' },
+    { label: 'Book Appointment', url: BOOKING_URL },
   ];
   const quickLinks: LinkItem[] = Array.isArray(footerSettings.quick_links) && footerSettings.quick_links.length > 0
     ? footerSettings.quick_links
@@ -104,7 +104,7 @@ export const GlobalFooter: React.FC<GlobalFooterProps> = ({ hideCtaStrip = false
   const ctaTitle = footerSettings.cta_title || 'Ready to Restore Your Healthy Smile?';
   const ctaSubtext = footerSettings.cta_subtext || 'Consult with our specialist oral surgeons across Mirpur, Uttara, Badda, and Jatrabari branches.';
   const ctaButtonText = footerSettings.cta_button_text || 'Make Appointment';
-  const ctaButtonUrl = footerSettings.cta_button_url || '/book-an-appointment';
+  const ctaButtonUrl = resolveBookingUrl(footerSettings.cta_button_url);
 
   const cleanWaNumber = whatsapp.replace(/[^0-9]/g, '') || WHATSAPP_INTL;
 
@@ -156,14 +156,16 @@ export const GlobalFooter: React.FC<GlobalFooterProps> = ({ hideCtaStrip = false
                 <Phone size={15} />
                 <span>{hotline}</span>
               </a>
-              <Link
+              <a
                 href={ctaButtonUrl}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="px-6 py-3 rounded-xl bg-white hover:bg-rose-50 text-[#800038] font-black text-xs sm:text-sm shadow-md transition-all flex items-center gap-2 hover:shadow-lg active:scale-95"
               >
                 <Calendar size={15} />
                 <span>{ctaButtonText}</span>
                 <ArrowRight size={14} />
-              </Link>
+              </a>
             </div>
           </div>
         </div>

@@ -19,6 +19,7 @@ const REDIRECT_MAP: Record<string, string> = {
   jatrabari: '/best-dentist-jatrabari-en',
   about: '/about-tech-dental',
   blog: '/dentistry',
+  appointment: '/book-an-appointment',
 };
 
 const BEST_DENTIST_SLUGS = ['best-dentist-in-dhaka', 'best-dentist', 'best-dentist-in-dhaka-bangladesh'];

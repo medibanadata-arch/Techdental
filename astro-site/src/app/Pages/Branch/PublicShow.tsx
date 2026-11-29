@@ -6,7 +6,7 @@ import Seo from "@/Components/Seo";
 import { plainText } from "@/utils/plainText";
 import type { PageProps } from '@inertiajs/core';
 import { getBranchStatus, parseAllBranchShifts } from "@/utils/branchStatus";
-import { HOTLINE, WHATSAPP, buildWhatsAppUrl } from "@/utils/contact";
+import { HOTLINE, WHATSAPP, BOOKING_URL, buildWhatsAppUrl, resolveBookingUrl } from "@/utils/contact";
 import { useLanguage } from "@/utils/useLanguage";
 import { branchPath as branchPublicPath } from "../../../lib/publicPaths";
 import {
@@ -290,7 +290,7 @@ export default function BranchPublicShow({ branch, gallery = [], doctors = [], s
   const directionsLabel = branch?.directions_label || 'Directions';
   const whatsappLabel = branch?.whatsapp_label || 'WhatsApp';
   const bookLabel = branch?.book_label || 'Book';
-  const bookingUrl = branch?.booking_url || '/book-an-appointment';
+  const bookingUrl = resolveBookingUrl(branch?.booking_url);
 
   const branchStatus = React.useMemo(() => {
     return getBranchStatus({
@@ -850,10 +850,10 @@ export default function BranchPublicShow({ branch, gallery = [], doctors = [], s
                 </a>
               </li>
               <li>
-                <Link href={bookingUrl} className="bs-act book" aria-label={bookLabel} title={bookLabel}>
+                <a href={bookingUrl} target="_blank" rel="noopener noreferrer" className="bs-act book" aria-label={bookLabel} title={bookLabel}>
                   <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="3" /><path d="M8 2v4M16 2v4M3 10h18M9 15l2 2 4-4" /></svg>
                   <span className="bs-act-label">{bookLabel}</span>
-                </Link>
+                </a>
               </li>
             </ul>
 
@@ -958,13 +958,15 @@ export default function BranchPublicShow({ branch, gallery = [], doctors = [], s
                     >
                       <span>Profile</span>
                     </Link>
-                    <Link
-                      href="/book-an-appointment"
+                    <a
+                      href={BOOKING_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
                       className="flex-1 py-1.5 px-2 text-white text-[11px] font-bold rounded-lg transition-opacity hover:opacity-95 flex items-center justify-center shadow-2xs text-center"
                       style={{ backgroundColor: BRAND }}
                     >
                       <span>Book</span>
-                    </Link>
+                    </a>
                   </div>
                 </div>
               ))}
@@ -1210,14 +1212,16 @@ export default function BranchPublicShow({ branch, gallery = [], doctors = [], s
 
           {/* CTA & Collapsible More About Section */}
           <div className="flex flex-col gap-4">
-            <Link
-              href={branch.booking_url || "/book-an-appointment"}
+            <a
+              href={resolveBookingUrl(branch.booking_url)}
+              target="_blank"
+              rel="noopener noreferrer"
               className="w-full py-4 rounded-2xl text-white font-bold shadow-lg shadow-[#8B1538]/20 hover:opacity-95 transition-all flex justify-center items-center gap-2 text-base sm:text-lg text-center cursor-pointer active:scale-98"
               style={{ backgroundColor: BRAND }}
             >
               <CalendarCheck size={20} />
               <span>{branch.appointment_btn_label || "Book Now"}</span>
-            </Link>
+            </a>
 
             <div className="w-full border border-slate-200 bg-white rounded-2xl overflow-hidden shadow-sm">
               <h2 className="m-0">

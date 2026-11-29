@@ -1,7 +1,7 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import { Head, router } from '@inertiajs/react';
 import AdminLayout from '@/Layouts/AdminLayout';
-import { HOTLINE, WHATSAPP } from '@/utils/contact';
+import { HOTLINE, WHATSAPP, BOOKING_URL } from '@/utils/contact';
 import { branchPathFromSlug } from '../../../lib/publicPaths';
 import {
     MapPin,
@@ -159,7 +159,7 @@ export default function BranchAdminIndex({ branches = [], doctors = [], services
         landmark: selectedBranch?.landmark || '',
         phone: selectedBranch?.phone || '',
         whatsapp: selectedBranch?.whatsapp || '',
-        booking_url: selectedBranch?.booking_url || '',
+        booking_url: selectedBranch?.booking_url || BOOKING_URL,
         call_label: selectedBranch?.call_label || 'Call',
         directions_label: selectedBranch?.directions_label || 'Directions',
         whatsapp_label: selectedBranch?.whatsapp_label || 'WhatsApp',
@@ -196,7 +196,7 @@ export default function BranchAdminIndex({ branches = [], doctors = [], services
                 landmark: selectedBranch.landmark || '',
                 phone: selectedBranch.phone || '',
                 whatsapp: selectedBranch.whatsapp || '',
-                booking_url: selectedBranch.booking_url || '',
+                booking_url: selectedBranch.booking_url || BOOKING_URL,
                 call_label: selectedBranch.call_label || 'Call',
                 directions_label: selectedBranch.directions_label || 'Directions',
                 whatsapp_label: selectedBranch.whatsapp_label || 'WhatsApp',
@@ -719,7 +719,7 @@ export default function BranchAdminIndex({ branches = [], doctors = [], services
                                                 type="text"
                                                 value={form.booking_url}
                                                 onChange={(e) => setForm({ ...form, booking_url: e.target.value })}
-                                                placeholder="/book-an-appointment"
+                                                placeholder={BOOKING_URL}
                                                 className="w-full px-3 py-1.5 text-xs border border-gray-200 rounded-lg"
                                             />
                                             <p className="text-[10px] text-gray-400 mt-0.5">Booking page destination</p>

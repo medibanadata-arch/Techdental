@@ -10,6 +10,29 @@ export const HOTLINE = "09638000505";
 export const HOTLINE_DISPLAY = "09638-000505";
 export const HOTLINE_TEL = "tel:+8809638000505";
 
+/**
+ * Single booking destination for the whole site.
+ *
+ * Every "Book" button/link points at the TDMS serial-booking flow, and the
+ * `/book-an-appointment` page embeds the same URL. `embed=1` is what TDMS
+ * expects when the flow is shown inside an iframe.
+ */
+export const BOOKING_URL = "https://tdms.techdentalcare.com/serial?source=website&embed=1";
+
+/**
+ * Resolve a stored booking URL to the live booking destination.
+ *
+ * Database values and page defaults may still hold the old internal routes
+ * (`/book-an-appointment`, `/bn/appointment`, `#book`); those all resolve to
+ * BOOKING_URL so no Book CTA can point at a page that no longer books.
+ */
+export const resolveBookingUrl = (raw?: string | null): string => {
+  const value = String(raw || "").trim();
+  if (!value || value === "#" || value === "#book") return BOOKING_URL;
+  if (/^\/(bn\/)?(book-an-appointment|appointment)\/?(\?.*)?$/i.test(value)) return BOOKING_URL;
+  return value;
+};
+
 export const WHATSAPP = "01400786162";
 export const WHATSAPP_DISPLAY = "01400-786162";
 export const WHATSAPP_INTL = "8801400786162";

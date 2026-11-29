@@ -8,7 +8,7 @@ import { TopHeader } from "@/components/TopHeader";
 import { GlobalFooter } from "@/Components/GlobalFooter";
 import Seo from "@/Components/Seo";
 import { plainText } from "@/utils/plainText";
-import { WHATSAPP_URL } from "@/utils/contact";
+import { WHATSAPP_URL, BOOKING_URL } from "@/utils/contact";
 import type { PageProps } from '@inertiajs/core';
 import { getWebsiteTexts } from '@/data/websiteTexts';
 
@@ -186,10 +186,7 @@ export default function ServicesPublicSingle({
   const [mainImg, setMainImg] = useState<string>(
     item?.hero_main || "https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=1000&q=80"
   );
-  const [appointmentModalOpen, setAppointmentModalOpen] = useState(false);
-  const [appointmentDoctor, setAppointmentDoctor] = useState("");
   const [openFaq, setOpenFaq] = useState<number | null>(0);
-
   if (!item) return null;
 
   const L = isBn
@@ -496,13 +493,15 @@ export default function ServicesPublicSingle({
 
             {/* Buttons */}
             <div className="flex flex-col sm:flex-row gap-4">
-              <Link
-                href={`/book-an-appointment?service=${encodeURIComponent(title)}`}
+              <a
+                href={BOOKING_URL}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="flex-1 bg-[#e11d48] hover:bg-[#be123c] text-white font-semibold py-3.5 px-6 rounded-xl shadow-md transition flex justify-center items-center gap-2 cursor-pointer"
               >
                 <CalendarCheck size={18} />
                 <span>{L.book}</span>
-              </Link>
+              </a>
 
               <a
                 href={WHATSAPP_URL}
@@ -678,56 +677,6 @@ export default function ServicesPublicSingle({
         </div>
       </section>
       <GlobalFooter hideCtaStrip={true} />
-
-      {/* Appointment Modal */}
-      {appointmentModalOpen && (
-        <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 flex items-center justify-center p-4">
-          <div className="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl relative animate-in fade-in zoom-in-95 duration-200">
-            <button
-              type="button"
-              onClick={() => setAppointmentModalOpen(false)}
-              className="absolute top-4 right-4 text-slate-400 hover:text-slate-600 p-1 cursor-pointer"
-            >
-              ✕
-            </button>
-            <div className="flex items-center gap-3 mb-4">
-              <div className="w-10 h-10 rounded-full bg-pink-100 flex items-center justify-center text-pink-700 font-bold text-sm">
-                <CalendarCheck size={18} />
-              </div>
-              <div>
-                <h3 className="font-bold text-slate-800 text-base">{isBn ? 'অ্যাপয়েন্টমেন্ট নিন' : 'Book Appointment'}</h3>
-                <p className="text-xs text-pink-700 font-medium">{appointmentDoctor || title}</p>
-              </div>
-            </div>
-            <form onSubmit={(e) => { e.preventDefault(); setAppointmentModalOpen(false); alert(isBn ? 'অ্যাপয়েন্টমেন্ট অনুরোধ জমা হয়েছে! আমরা শীঘ্রই যোগাযোগ করব।' : 'Appointment request submitted! We will contact you shortly.'); }} className="space-y-3">
-              <div>
-                <label className="block text-xs font-semibold text-slate-600 mb-1">{isBn ? 'আপনার নাম' : 'Your Name'}</label>
-                <input type="text" required placeholder={isBn ? 'যেমন: তানভীর হাসান' : 'e.g. Tanvir Hasan'} className="w-full px-3 py-2 border border-slate-200 rounded-lg text-xs focus:ring-2 focus:ring-pink-600 focus:outline-none" />
-              </div>
-              <div>
-                <label className="block text-xs font-semibold text-slate-600 mb-1">{isBn ? 'ফোন নম্বর' : 'Phone Number'}</label>
-                <input type="tel" required placeholder="017XXXXXXXX" className="w-full px-3 py-2 border border-slate-200 rounded-lg text-xs focus:ring-2 focus:ring-pink-600 focus:outline-none" />
-              </div>
-              <div className="grid grid-cols-2 gap-3">
-                <div>
-                  <label className="block text-xs font-semibold text-slate-600 mb-1">{isBn ? 'তারিখ' : 'Date'}</label>
-                  <input type="date" required className="w-full px-3 py-2 border border-slate-200 rounded-lg text-xs focus:ring-2 focus:ring-pink-600 focus:outline-none" />
-                </div>
-                <div>
-                  <label className="block text-xs font-semibold text-slate-600 mb-1">{isBn ? 'সময়' : 'Time Slot'}</label>
-                  <select className="w-full px-3 py-2 border border-slate-200 rounded-lg text-xs focus:ring-2 focus:ring-pink-600 focus:outline-none">
-                    <option>{copy.service_time_1}</option>
-                    <option>{copy.service_time_2}</option>
-                  </select>
-                </div>
-              </div>
-              <button type="submit" className="w-full py-2.5 bg-pink-700 hover:bg-pink-800 text-white font-bold text-xs rounded-xl shadow-xs transition flex justify-center items-center gap-2 mt-3 cursor-pointer">
-                <CalendarCheck size={14} /> {isBn ? 'অ্যাপয়েন্টমেন্ট নিশ্চিত করুন' : 'Confirm Appointment'}
-              </button>
-            </form>
-          </div>
-        </div>
-      )}
     </div>
   );
 }

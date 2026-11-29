@@ -8,6 +8,7 @@ import { plainText } from "@/utils/plainText";
 import type { PageProps } from '@inertiajs/core';
 import { getWebsiteTexts } from '@/data/websiteTexts';
 import { assignMilestoneIcons, milestoneIconClass } from '@/utils/milestoneIcons';
+import { BOOKING_URL } from '@/utils/contact';
 
 interface Milestone {
   count: string;
@@ -292,13 +293,15 @@ export default function DoctorsPublicSingle({ item, hotline, locations = [], nav
 
             {/* 2 Action Buttons */}
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full mb-5">
-              <Link
-                href={`/book-an-appointment?doctor=${encodeURIComponent(item.name)}`}
+              <a
+                href={BOOKING_URL}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="w-full sm:w-auto flex-1 sm:flex-initial py-3 px-6 bg-[#c81e62] hover:bg-[#a8184f] active:scale-[0.99] text-white text-sm font-semibold rounded-xl transition-all flex items-center justify-center gap-2.5 shadow-sm cursor-pointer"
               >
                 <i className="far fa-calendar-check text-base"></i>
                 <span>{copy.doctor_book_now}</span>
-              </Link>
+              </a>
               <a
                 href={`tel:${item.hotline || hotline}`}
                 className="w-full sm:w-auto flex-1 sm:flex-initial py-3 px-6 bg-[#059669] hover:bg-[#047857] active:scale-[0.99] text-white text-sm font-semibold rounded-xl transition-all flex items-center justify-center gap-2.5 shadow-sm"

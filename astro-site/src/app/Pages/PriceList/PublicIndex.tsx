@@ -8,6 +8,7 @@ import { plainText } from "@/utils/plainText";
 import { SPECIAL_OFFERS_BN, SPECIAL_OFFERS_COPY } from "@/data/specialOffersBn";
 import { PATIENT_REVIEWS, REVIEWS_COPY } from "@/data/patientReviews";
 import type { PageProps } from '@inertiajs/core';
+import { BOOKING_URL } from "@/utils/contact";
 
 interface PriceRow {
   id: number;
@@ -407,12 +408,14 @@ export default function PriceListPublicIndex({
 
             <div className="mt-4 flex flex-col sm:flex-row items-center justify-between gap-2 rounded-xl bg-[#9c1c65] px-4 py-3">
               <p className="text-[11px] sm:text-xs font-semibold text-rose-50 text-center sm:text-left">{R.cta}</p>
-              <Link
-                href="/book-an-appointment"
+              <a
+                href={BOOKING_URL}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="shrink-0 rounded-lg bg-white px-3.5 py-1.5 text-[11px] font-bold text-[#9c1c65] hover:bg-rose-50 transition"
               >
                 {R.book}
-              </Link>
+              </a>
             </div>
           </div>
         </section>

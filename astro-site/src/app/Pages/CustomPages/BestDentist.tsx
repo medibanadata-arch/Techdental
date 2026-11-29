@@ -1,10 +1,10 @@
 import React, { useState } from "react";
-import { Link, router, usePage } from "@inertiajs/react";
+import { Link, usePage } from "@inertiajs/react";
 import { TopHeader } from "@/components/TopHeader";
 import { GlobalFooter } from "@/Components/GlobalFooter";
 import Seo from "@/Components/Seo";
 import { plainText } from "@/utils/plainText";
-import { HOTLINE_DISPLAY, HOTLINE_TEL } from "@/utils/contact";
+import { HOTLINE_DISPLAY, HOTLINE_TEL, BOOKING_URL } from "@/utils/contact";
 import {
   MapPin, Calendar, Clock, Award, Check, X,
   ChevronDown, Phone, HeartHandshake, ArrowRight,
@@ -174,8 +174,6 @@ export default function BestDentistPage({ item, doctors = [], locations = [], na
   const [currentLocation, setCurrentLocation] = useState("All");
   const [isMoreInfoOpen, setIsMoreInfoOpen] = useState(false);
   const [selectedDoctorForProfile, setSelectedDoctorForProfile] = useState<DoctorData | null>(null);
-  const [appointmentDoctorName, setAppointmentDoctorName] = useState<string | null>(null);
-  const [isToastVisible, setIsToastVisible] = useState(false);
 
   // Safe FAQs parsing from Page model (handles both array and stringified JSON)
   const safeFaqs = React.useMemo(() => {
@@ -258,21 +256,8 @@ export default function BestDentistPage({ item, doctors = [], locations = [], na
     (doc) => currentLocation === 'All' || doc.location.toLowerCase().includes(currentLocation.toLowerCase())
   );
 
-  const handleOpenAppointment = (name?: string) => {
-    if (name) {
-      router.visit(`/book-an-appointment?doctor=${encodeURIComponent(name)}`);
-    } else {
-      router.visit('/book-an-appointment');
-    }
-  };
-
-  const handleAppointmentSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    setAppointmentDoctorName(null);
-    setIsToastVisible(true);
-    setTimeout(() => {
-      setIsToastVisible(false);
-    }, 3500);
+  const handleOpenAppointment = () => {
+    window.open(BOOKING_URL, "_blank", "noopener,noreferrer");
   };
 
   return (
@@ -439,13 +424,15 @@ export default function BestDentistPage({ item, doctors = [], locations = [], na
                     <UserCheck size={13} />
                     <span>View Profile</span>
                   </a>
-                  <Link
-                    href={`/book-an-appointment?doctor=${encodeURIComponent(doc.name)}`}
+                  <a
+                    href={BOOKING_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="w-1/2 py-2 px-3 bg-[#800038] hover:bg-[#9a0044] text-white font-bold text-xs rounded-lg transition shadow-xs flex items-center justify-center gap-1.5 cursor-pointer text-center"
                   >
                     <CalendarCheck size={13} />
                     <span>Appointment</span>
-                  </Link>
+                  </a>
                 </div>
               </div>
             ))}
@@ -562,13 +549,15 @@ export default function BestDentistPage({ item, doctors = [], locations = [], na
               <span>{HOTLINE_DISPLAY}</span>
             </a>
 
-            <Link
-              href="/book-an-appointment"
+            <a
+              href={BOOKING_URL}
+              target="_blank"
+              rel="noopener noreferrer"
               className="px-6 py-2.5 bg-white text-[#800038] hover:bg-rose-50 font-black text-xs rounded-xl shadow-md transition-all cursor-pointer flex items-center gap-1.5"
             >
               <span>Book Appointment</span>
               <ArrowRight size={13} />
-            </Link>
+            </a>
           </div>
         </section>
       </main>
@@ -661,9 +650,8 @@ export default function BestDentistPage({ item, doctors = [], locations = [], na
                   <button
                     type="button"
                     onClick={() => {
-                      const docName = selectedDoctorForProfile.name;
                       setSelectedDoctorForProfile(null);
-                      handleOpenAppointment(docName);
+                      handleOpenAppointment();
                     }}
                     className="w-full py-2.5 bg-pink-700 hover:bg-pink-800 text-white font-bold text-xs rounded-xl shadow-xs transition flex justify-center items-center gap-2 cursor-pointer"
                   >
@@ -675,88 +663,6 @@ export default function BestDentistPage({ item, doctors = [], locations = [], na
           </div>
         </div>
       )}
-
-      {/* Appointment Modal */}
-      {appointmentDoctorName && (
-        <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 flex items-center justify-center p-4">
-          <div className="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl relative animate-in fade-in zoom-in-95 duration-200">
-            <button
-              type="button"
-              onClick={() => setAppointmentDoctorName(null)}
-              className="absolute top-4 right-4 text-slate-400 hover:text-slate-600 p-1 cursor-pointer"
-              aria-label="Close Appointment Modal"
-            >
-              <X size={18} />
-            </button>
-
-            <div className="flex items-center gap-3 mb-4">
-              <div className="w-10 h-10 rounded-full bg-pink-100 flex items-center justify-center text-pink-700 font-bold text-sm">
-                <CalendarCheck size={18} />
-              </div>
-              <div>
-                <h3 className="font-bold text-slate-800 text-base">Book Appointment</h3>
-                <p className="text-xs text-pink-700 font-medium">{appointmentDoctorName}</p>
-              </div>
-            </div>
-
-            <form onSubmit={handleAppointmentSubmit} className="space-y-3">
-              <div>
-                <label className="block text-xs font-semibold text-slate-600 mb-1">Your Name</label>
-                <input
-                  type="text"
-                  required
-                  placeholder="e.g. Tanvir Hasan"
-                  className="w-full px-3 py-2 border border-slate-200 rounded-lg text-xs focus:ring-2 focus:ring-pink-600 focus:outline-none"
-                />
-              </div>
-              <div>
-                <label className="block text-xs font-semibold text-slate-600 mb-1">Phone Number</label>
-                <input
-                  type="tel"
-                  required
-                  placeholder="017XXXXXXXX"
-                  className="w-full px-3 py-2 border border-slate-200 rounded-lg text-xs focus:ring-2 focus:ring-pink-600 focus:outline-none"
-                />
-              </div>
-              <div className="grid grid-cols-2 gap-3">
-                <div>
-                  <label className="block text-xs font-semibold text-slate-600 mb-1">Date</label>
-                  <input
-                    type="date"
-                    required
-                    className="w-full px-3 py-2 border border-slate-200 rounded-lg text-xs focus:ring-2 focus:ring-pink-600 focus:outline-none"
-                  />
-                </div>
-                <div>
-                  <label className="block text-xs font-semibold text-slate-600 mb-1">Time Slot</label>
-                  <select className="w-full px-3 py-2 border border-slate-200 rounded-lg text-xs focus:ring-2 focus:ring-pink-600 focus:outline-none">
-                    <option>4:00 PM - 6:00 PM</option>
-                    <option>6:00 PM - 8:00 PM</option>
-                  </select>
-                </div>
-              </div>
-              <button
-                type="submit"
-                className="w-full py-2.5 bg-pink-700 hover:bg-pink-800 text-white font-bold text-xs rounded-xl shadow-xs transition flex justify-center items-center gap-2 mt-3 cursor-pointer"
-              >
-                <CalendarCheck size={14} /> Confirm Appointment Request
-              </button>
-            </form>
-          </div>
-        </div>
-      )}
-
-      {/* Notification Toast */}
-      <div
-        className={`fixed bottom-5 right-5 bg-emerald-800 text-white px-4 py-3 rounded-2xl shadow-xl flex items-center gap-3 transition-all duration-300 z-50 ${isToastVisible ? "translate-y-0 opacity-100" : "translate-y-20 opacity-0 pointer-events-none"
-          }`}
-      >
-        <ShieldCheck size={20} className="text-emerald-200" />
-        <div>
-          <h4 className="font-bold text-xs">Appointment Requested!</h4>
-          <p className="text-[11px] text-emerald-100">We will confirm your appointment shortly.</p>
-        </div>
-      </div>
 
       {/* Global Footer */}
       <GlobalFooter hideCtaStrip={true} />
