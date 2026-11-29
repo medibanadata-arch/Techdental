@@ -321,3 +321,29 @@ Every "Book" control on the site now opens the TDMS serial-booking flow directly
   page's own `pages.canonical_url` keeps the internal path.
 - `/page/appointment` 302s to `/book-an-appointment` like the other custom-page aliases.
 
+---
+
+## 12. Legal pages content (29 Nov 2026)
+
+`/page/privacy-policy` and `/page/terms-of-service` now carry full content written
+from an audit of what the live site actually does. Both are stored in `pages.content`
+(HTML), render through `CustomPages/Show`, and are linked from the footer and sitemap.
+
+- Privacy Policy (~1,850 words, 13 sections): who we are (4 branches, hotline, WhatsApp,
+  email), data collected (TDMS booking, complaint box fields, AI chat query + IP,
+  server logs), no first-party visitor cookies (only the `td_admin_session` staff
+  cookie), third-party table (TDMS, YouTube, Google Fonts, Google Maps, Unsplash,
+  Facebook, WhatsApp), international transfers, retention periods, security, rights,
+  children, marketing, changes, contact.
+- Terms of Service (~1,700 words, 18 sections): medical disclaimer and emergencies,
+  appointment confirmation, cancellation/rescheduling/no-show, fees and payment methods,
+  treatment outcomes and warranty wording, patient responsibilities, acceptable use,
+  AI assistant limits, IP, third-party services, privacy link, disclaimers, liability,
+  indemnity, Bangladesh law / Dhaka courts, changes, contact.
+- `seo_title`, `meta_desc`, `canonical_url` (`/page/privacy-policy`,
+  `/page/terms-of-service`) and `updated_at` are set; `robots_index/follow` remain on.
+- `/privacy-policy` and `/terms-of-service` still 301 to the `/page/...` canonical URLs.
+- Open: no Bengali version yet (the `pages` table has no `content_bn` column and
+  `/bn/page/<slug>` is not routed).
+
+
