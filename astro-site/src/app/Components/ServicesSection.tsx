@@ -79,7 +79,8 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
                 <div className="flex items-center gap-2.5 flex-1 min-w-0 pr-2">
                   <img
                     src={image}
-                    alt={name}
+                    alt={`${name} at Tech Dental`}
+                    title={`${name} at Tech Dental`}
                     className="w-11 h-11 rounded-lg object-cover shrink-0 border border-slate-200 bg-slate-100"
                     loading="lazy"
                     onError={(e: any) => {

@@ -190,7 +190,8 @@ export default function DoctorsPublicIndex({ data = [], settings, locations = []
                 <div className="w-full h-56 sm:h-60 mb-4 rounded-lg overflow-hidden bg-slate-100 relative">
                   <img
                     src={doc.img}
-                    alt={doc.name}
+                    alt={`${doc.name} — ${doc.designation || doc.spec || 'Dental Surgeon'} at Tech Dental ${doc.branch || doc.branch_location || 'Dhaka'}`}
+                    title={`${doc.name} — ${doc.designation || doc.spec || 'Dental Surgeon'} at Tech Dental ${doc.branch || doc.branch_location || 'Dhaka'}`}
                     className="w-full h-full object-cover object-[center_20%]"
                     onError={(e: any) => { e.currentTarget.onerror = null; e.currentTarget.src = 'https://placehold.co/400x500/f1f5f9/64748b?text=Doctor+Photo'; }}
                   />

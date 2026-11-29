@@ -590,7 +590,8 @@ export default function MedicinesPublicSingle({
               <div className="md:col-span-5 flex flex-col items-center justify-center space-y-3 w-full mx-auto">
                 <img
                   src={item.image?.replace(/^\/public\//, '/')}
-                  alt={`${displayName} Packaging`}
+                  alt={`${displayName} — medicine box and packaging`}
+                  title={`${displayName} — medicine box and packaging`}
                   className="w-full h-auto max-h-[360px] object-contain hover:scale-[1.03] transition-transform duration-300"
                   onError={(e: any) => {
                     e.currentTarget.onerror = null;
@@ -793,7 +794,7 @@ export default function MedicinesPublicSingle({
                 </div>
                 <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                   <div className="flex items-start gap-3.5 text-left w-full sm:w-auto">
-                    <img src={item.author.img || 'https://ui-avatars.com/api/?name=Dr.+Aysha+Siddika&background=881337&color=fff&size=160'} alt={authorName} className="w-12 h-12 rounded-full object-cover shrink-0 ring-2 ring-[#fdf2f4] shadow-2xs mt-0.5" />
+                    <img src={item.author.img || 'https://ui-avatars.com/api/?name=Dr.+Aysha+Siddika&background=881337&color=fff&size=160'} alt={`${authorName} — dental specialist at Tech Dental`} title={`${authorName} — dental specialist at Tech Dental`} className="w-12 h-12 rounded-full object-cover shrink-0 ring-2 ring-[#fdf2f4] shadow-2xs mt-0.5" />
                     <div className="space-y-1 text-xs">
                       <h4 className="font-extrabold text-slate-900 text-sm">
                         {authorName}
@@ -876,7 +877,7 @@ export default function MedicinesPublicSingle({
                         {displayGallery.map((g, i) => (
                           <div key={i} className="flex flex-col items-center text-center space-y-2">
                             <div className="w-full h-48 sm:h-56 bg-slate-50 border border-slate-200/80 rounded-xl p-3 flex items-center justify-center overflow-hidden">
-                              <img src={g.src} alt={g.caption} className="max-h-full max-w-full object-contain" />
+                              <img src={g.src} alt={g.caption || `${displayName} — medicine packaging photo ${i + 1}`} title={g.caption || `${displayName} — medicine packaging photo ${i + 1}`} className="max-h-full max-w-full object-contain" />
                             </div>
                             <p className="text-[11px] text-slate-500 font-medium">{displayName}</p>
                           </div>

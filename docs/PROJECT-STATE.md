@@ -385,3 +385,52 @@ templates used wide fixed-height frames with `object-cover`, which cropped rough
   were already correct and were left alone.
 
 
+
+---
+
+## 14. Categorised sitemaps, image SEO audit, service page restore (29 Nov 2026)
+
+### Sitemap index by category
+
+`/sitemap.xml` is now a sitemap index. Each section has its own file under
+`/sitemaps/` so Search Console reports coverage per category:
+
+| File | URLs |
+| --- | --- |
+| `/sitemaps/pages.xml` | 16 |
+| `/sitemaps/services.xml` | 42 |
+| `/sitemaps/branches.xml` | 8 |
+| `/sitemaps/doctors.xml` | 13 |
+| `/sitemaps/team.xml` | 13 |
+| `/sitemaps/blog.xml` | 72 |
+| `/sitemaps/medicines.xml` | 51 |
+
+Total 215 URLs, no duplicates, and 302 unique `<image:image>` entries. All image
+URLs return 200 with an image content type. `src/lib/sitemap.ts` builds every
+section; `/sitemaps/[category].xml.ts` serves it.
+
+### Image alt and title audit
+
+- Added `src/app/utils/imageAlt.ts`: hand-written alt text for the 20 service
+  hero artworks (based on what each image actually shows) plus brand/sterilisation
+  images, with a readable filename fallback.
+- Every public `<img>` now has a descriptive alt and a matching title: services,
+  service listing, branches, doctors, team, blog, medicines, gallery, about,
+  how-to-pay, patient rights, header/footer logos and the AI chat.
+- Database rich HTML: 103 `<img>` tags gained a `title` attribute and 3 empty
+  `alt` values in blog posts were filled in.
+- Crawl of all 215 sitemap pages: 382 unique uploaded images used, 0 broken,
+  0 missing alt, 0 missing title.
+
+### Unused images removed
+
+162 files (5.44 MB) under `astro-site/public/uploads/` had no reference in the
+database, source code or public HTML. They were archived to
+`unused-images-20261129-172411.zip` outside the repo and deleted.
+
+### Service page design restored
+
+The earlier thumbnail move and square image frames were reverted at the user's
+request: `/service/<slug>` is back to the original `h-80 sm:h-96 md:h-[450px]`
+hero with the three thumbnails under it in the left column, and `/our-services`
+cards are back to `h-32 sm:h-48 md:h-56`. Alt/title improvements were kept.

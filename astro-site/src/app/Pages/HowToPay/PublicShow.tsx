@@ -403,7 +403,8 @@ export default function HowToPayPublicShow({
                       {m.image ? (
                         <img
                           src={m.image}
-                          alt={m.name}
+                          alt={`${m.name} — payment method accepted at Tech Dental`}
+                          title={`${m.name} — payment method accepted at Tech Dental`}
                           className="w-full h-full object-contain aspect-square select-none pointer-events-none"
                         />
                       ) : (
@@ -514,7 +515,8 @@ export default function HowToPayPublicShow({
                           {m.image ? (
                             <img
                               src={m.image}
-                              alt={m.name}
+                              alt={`${m.name} — payment method accepted at Tech Dental`}
+                              title={`${m.name} — payment method accepted at Tech Dental`}
                               className="w-4 h-4 rounded-[3px] object-contain shrink-0"
                             />
                           ) : (

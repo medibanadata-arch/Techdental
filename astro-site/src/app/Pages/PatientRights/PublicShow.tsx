@@ -333,7 +333,8 @@ export default function PatientRightsPublicShow({
             {settings.author_image ? (
               <img
                 src={settings.author_image}
-                alt={authorName}
+                alt={`${authorName} — dental specialist at Tech Dental`}
+                title={`${authorName} — dental specialist at Tech Dental`}
                 className="w-16 h-16 rounded-full object-cover"
               />
             ) : (

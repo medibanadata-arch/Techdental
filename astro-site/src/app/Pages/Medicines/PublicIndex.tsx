@@ -186,7 +186,8 @@ export default function MedicinesPublicIndex({
                   <div className="w-full h-36 bg-slate-100 overflow-hidden relative border-b border-slate-100">
                     <img
                       src={item.image?.replace(/^\/public\//, '/')}
-                      alt={displayName}
+                      alt={`${displayName} — medicine box and packaging`}
+                      title={`${displayName} — medicine box and packaging`}
                       loading="lazy"
                       className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
                       onError={(e: any) => { e.currentTarget.onerror = null; e.currentTarget.src = 'https://placehold.co/600x400/f1f5f9/64748b?text=' + encodeURIComponent(displayName); }}
@@ -253,7 +254,7 @@ export default function MedicinesPublicIndex({
             {/* Modal Body */}
             <div className="p-5 space-y-4 text-xs text-slate-600 max-h-[65vh] overflow-y-auto">
               <div className="w-full h-44 rounded-xl overflow-hidden bg-slate-100 border border-slate-200/80">
-                <img src={modalItem.image} alt="Medicine Photo" className="w-full h-full object-cover" />
+                <img src={modalItem.image} alt={`${modalItem.name || 'Medicine'} — medicine box and packaging`} title={`${modalItem.name || 'Medicine'} — medicine box and packaging`} className="w-full h-full object-cover" />
               </div>
 
               <div>

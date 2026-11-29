@@ -439,7 +439,8 @@ export default function BlogPublicSingle({
                 <div className="flex items-center gap-2">
                   <img
                     src={authorAvatar}
-                    alt={authorName}
+                    alt={`${authorName} — author at Tech Dental`}
+                    title={`${authorName} — author at Tech Dental`}
                     className="w-6 h-6 rounded-full border border-gray-300 object-cover"
                   />
                   <span className="text-[#881337] font-semibold">{authorName}</span>
@@ -470,7 +471,12 @@ export default function BlogPublicSingle({
           <div className="flex flex-col lg:flex-row gap-6 sm:gap-8 mb-6 sm:mb-8 w-full">
             {/* Featured Image (Left) */}
             <div className={`w-full ${showIntroBox ? 'lg:w-1/2' : ''} rounded-xl overflow-hidden border border-gray-200 shadow-sm bg-white`}>
-              <img src={post.img} alt={activeTitle} className="w-full h-auto object-cover aspect-video sm:aspect-[2/1]" />
+              <img
+                src={post.img}
+                alt={`${activeTitle} — Tech Dental dentistry article`}
+                title={`${activeTitle} — Tech Dental dentistry article`}
+                className="w-full h-auto object-cover aspect-video sm:aspect-[2/1]"
+              />
             </div>
 
             {/* Introduction Box (Right) */}
@@ -685,7 +691,8 @@ export default function BlogPublicSingle({
                 <div className="shrink-0 mx-auto sm:mx-0">
                   <img
                     src={authorAvatar}
-                    alt={authorName}
+                    alt={`${authorName} — author at Tech Dental`}
+                    title={`${authorName} — author at Tech Dental`}
                     className="w-[80px] h-[80px] rounded-full object-cover border-2 border-gray-200 shadow-sm p-0.5 bg-white"
                   />
                 </div>
@@ -713,7 +720,7 @@ export default function BlogPublicSingle({
                         <div key={r.id} className="group">
                           <Link href={`/dentistry/${r.slug}`} className="block">
                             {r.img && (
-                              <img src={r.img} alt={rTitle} className="w-full h-44 object-cover mb-3 border border-gray-200 rounded-lg group-hover:opacity-95 transition" />
+                              <img src={r.img} alt={`${rTitle} — Tech Dental dentistry article`} title={`${rTitle} — Tech Dental dentistry article`} className="w-full h-44 object-cover mb-3 border border-gray-200 rounded-lg group-hover:opacity-95 transition" />
                             )}
                             <h4 className="font-bold text-gray-900 text-[16px] group-hover:text-[#881337] transition-colors mb-2 leading-snug">{rTitle}</h4>
                             {rExcerpt && (

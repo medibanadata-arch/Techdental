@@ -521,7 +521,8 @@ export const TopHeader: React.FC<TopHeaderProps> = ({
             {activeLogo ? (
               <img
                 src={activeLogo}
-                alt="Tech Dental Logo"
+                alt="Tech Dental Care logo — dental clinic in Dhaka, Bangladesh"
+                title="Tech Dental Care — dental clinic in Dhaka, Bangladesh"
                 className="h-7 sm:h-9 md:h-10 lg:h-11 w-auto max-w-[150px] sm:max-w-[190px] md:max-w-[230px] object-contain transition-transform duration-200 group-hover:scale-[1.03]"
               />
             ) : (
@@ -729,7 +730,8 @@ export const TopHeader: React.FC<TopHeaderProps> = ({
                   {activeLogo ? (
                     <img
                       src={activeLogo}
-                      alt="Tech Dental Logo"
+                      alt="Tech Dental Care logo — dental clinic in Dhaka, Bangladesh"
+                      title="Tech Dental Care — dental clinic in Dhaka, Bangladesh"
                       className="h-8 max-h-9 w-auto max-w-[170px] object-contain"
                     />
                   ) : (

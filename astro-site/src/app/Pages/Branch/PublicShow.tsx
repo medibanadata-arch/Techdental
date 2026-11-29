@@ -4,6 +4,7 @@ import { TopHeader } from "@/Components/TopHeader";
 import { GlobalFooter } from "@/Components/GlobalFooter";
 import Seo from "@/Components/Seo";
 import { plainText } from "@/utils/plainText";
+import { imageAlt } from "@/utils/imageAlt";
 import type { PageProps } from '@inertiajs/core';
 import { getBranchStatus, parseAllBranchShifts } from "@/utils/branchStatus";
 import { HOTLINE, WHATSAPP, BOOKING_URL, buildWhatsAppUrl, resolveBookingUrl } from "@/utils/contact";
@@ -283,6 +284,11 @@ export default function BranchPublicShow({ branch, gallery = [], doctors = [], s
   const rawBranchName = branch?.short_name || branch?.name || 'Mirpur';
   const cleanBranch = rawBranchName.replace(/branch/gi, '').trim();
   const branchName = `${cleanBranch} Branch`;
+  const galleryAlt = (index: number) => {
+    const item: any = safeGallery[index];
+    const curated = item && typeof item === 'object' ? item.alt || item.title : '';
+    return curated || imageAlt(galleryImages[index], `${branchName} dental clinic photo ${index + 1}`);
+  };
   const hotline = branch?.phone || HOTLINE;
   const waUrl = buildWhatsAppUrl(branch?.whatsapp || WHATSAPP);
   const mapUrl = branch?.map_url || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(branch?.address || '')}`;
@@ -801,7 +807,8 @@ export default function BranchPublicShow({ branch, gallery = [], doctors = [], s
                 >
                   <img
                     src={src}
-                    alt={(gallery[i] as any)?.alt || `${branchName} photo ${i + 1}`}
+                    alt={galleryAlt(i)}
+                    title={galleryAlt(i)}
                     loading={i === 0 ? 'eager' : 'lazy'}
                   />
                 </button>
@@ -922,7 +929,8 @@ export default function BranchPublicShow({ branch, gallery = [], doctors = [], s
                   <div className="relative w-full h-[130px] sm:h-[145px] rounded-xl overflow-hidden mb-2.5 bg-slate-100">
                     <img
                       src={doc.img || 'https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&q=80&w=400'}
-                      alt={doc.name}
+                      alt={`${doc.name} — ${doc.designation || 'Dental Surgeon'} at Tech Dental ${branchName}`}
+                      title={`${doc.name} — ${doc.designation || 'Dental Surgeon'} at Tech Dental ${branchName}`}
                       className="w-full h-full object-cover object-[center_20%]"
                     />
                   </div>
@@ -993,7 +1001,8 @@ export default function BranchPublicShow({ branch, gallery = [], doctors = [], s
                     >
                       <img
                         src={svcImage(svc)}
-                        alt=""
+                        alt={imageAlt(svcImage(svc), `${serviceName(svc)} at Tech Dental`)}
+                        title={imageAlt(svcImage(svc), `${serviceName(svc)} at Tech Dental`)}
                         loading="lazy"
                         className="w-[72px] h-[72px] rounded-[16px] object-cover bg-[#fbeaf0]"
                       />
@@ -1020,7 +1029,8 @@ export default function BranchPublicShow({ branch, gallery = [], doctors = [], s
                   >
                     <img
                       src={svcImage(featuredService)}
-                      alt={serviceName(featuredService)}
+                      alt={imageAlt(svcImage(featuredService), `${serviceName(featuredService)} at Tech Dental`)}
+                      title={imageAlt(svcImage(featuredService), `${serviceName(featuredService)} at Tech Dental`)}
                       className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                     />
                     <div
@@ -1064,7 +1074,8 @@ export default function BranchPublicShow({ branch, gallery = [], doctors = [], s
                   <div className="aspect-square rounded-t-2xl overflow-hidden bg-slate-100">
                     <img
                       src={svcImage(svc)}
-                      alt={serviceName(svc)}
+                      alt={imageAlt(svcImage(svc), `${serviceName(svc)} at Tech Dental`)}
+                      title={imageAlt(svcImage(svc), `${serviceName(svc)} at Tech Dental`)}
                       className="w-full h-full object-cover transition-transform duration-300 group-active:scale-105"
                       loading="lazy"
                     />
@@ -1383,7 +1394,8 @@ export default function BranchPublicShow({ branch, gallery = [], doctors = [], s
                 >
                   <img
                     src={src}
-                    alt={`${branchName} thumbnail ${idx + 1}`}
+                    alt={galleryAlt(idx)}
+                    title={galleryAlt(idx)}
                     className="w-full h-full object-cover"
                   />
                   {idx === lightboxIndex && (
@@ -1440,7 +1452,8 @@ export default function BranchPublicShow({ branch, gallery = [], doctors = [], s
               {/* Active Image */}
               <img
                 src={galleryImages[lightboxIndex] || galleryImages[0] || ''}
-                alt={`${branchName} photo ${lightboxIndex + 1}`}
+                alt={galleryAlt(lightboxIndex)}
+                title={galleryAlt(lightboxIndex)}
                 className="max-h-full max-w-full object-contain rounded-lg shadow-2xl transition-all duration-300"
               />
 
@@ -1492,7 +1505,8 @@ export default function BranchPublicShow({ branch, gallery = [], doctors = [], s
                   >
                     <img
                       src={src}
-                      alt={`Thumbnail ${idx + 1}`}
+                      alt={galleryAlt(idx)}
+                      title={galleryAlt(idx)}
                       className="w-full h-full object-cover"
                       loading="lazy"
                     />

@@ -225,7 +225,7 @@ export default function PostLayoutTemplate({ post, loading, error }: PostLayoutT
             <div className="flex flex-wrap items-center gap-3 pt-6">
               <div className="flex items-center gap-2 bg-slate-900 text-white px-4 py-2 rounded-full text-xs font-bold shadow-md">
                 {post.author_avatar ? (
-                  <img src={post.author_avatar} alt="Author" className="w-5 h-5 rounded-full object-cover border border-slate-700" />
+                  <img src={post.author_avatar} alt={`${post.author_name || 'Dental specialist'} — author at Tech Dental`} title={`${post.author_name || 'Dental specialist'} — author at Tech Dental`} className="w-5 h-5 rounded-full object-cover border border-slate-700" />
                 ) : (
                   <User className="w-3.5 h-3.5" />
                 )}
@@ -250,7 +250,8 @@ export default function PostLayoutTemplate({ post, loading, error }: PostLayoutT
               <div className="absolute inset-0 bg-gradient-to-t from-slate-900/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
               <img
                 src={post.cover_image}
-                alt={post.title}
+                alt={`${post.title} — Tech Dental dentistry article`}
+                title={`${post.title} — Tech Dental dentistry article`}
                 className="w-full h-auto object-cover max-h-[550px] transform group-hover:scale-[1.02] transition-transform duration-700 ease-in-out"
               />
             </div>

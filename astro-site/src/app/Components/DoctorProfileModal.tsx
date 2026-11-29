@@ -50,7 +50,8 @@ export const DoctorProfileModal: React.FC<DoctorProfileModalProps> = ({
         <div className="flex items-center gap-3.5 mb-3.5">
           <img
             src={doctor.img}
-            alt={doctor.name}
+            alt={`${doctor.name} — ${doctor.spec || doctor.designation || 'Dental Surgeon'} at Tech Dental`}
+            title={`${doctor.name} — ${doctor.spec || doctor.designation || 'Dental Surgeon'} at Tech Dental`}
             className="w-[75px] h-[75px] rounded-full object-cover border-2 border-primary-maroon shrink-0 shadow-sm"
           />
           <div className="min-w-0">

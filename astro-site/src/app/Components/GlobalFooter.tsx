@@ -177,7 +177,7 @@ export const GlobalFooter: React.FC<GlobalFooterProps> = ({ hideCtaStrip = false
         <div className="space-y-4">
           <div className="flex items-center gap-2.5">
             {brandLogoImage ? (
-              <img src={brandLogoImage} alt={brandName} className="h-9 w-auto object-contain rounded-lg" />
+              <img src={brandLogoImage} alt={`${brandName} logo — dental clinic in Dhaka`} title={`${brandName} — dental clinic in Dhaka`} className="h-9 w-auto object-contain rounded-lg" />
             ) : (
               <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-[#800038] to-[#b81d52] flex items-center justify-center text-white font-black text-sm shadow-md shrink-0">
                 {brandLogoText}

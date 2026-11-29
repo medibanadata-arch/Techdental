@@ -251,7 +251,8 @@ export default function DoctorsPublicSingle({ item, hotline, locations = [], nav
             <div className="w-full aspect-[4/3] md:aspect-[3/4] rounded-2xl overflow-hidden shadow-sm border border-slate-100 relative bg-slate-50">
               <img
                 src={item.img}
-                alt={item.name}
+                alt={`${item.name} — ${item.designation || item.spec || 'Dental Surgeon'} at Tech Dental ${item.branch || 'Dhaka'}`}
+                title={`${item.name} — ${item.designation || item.spec || 'Dental Surgeon'} at Tech Dental ${item.branch || 'Dhaka'}`}
                 className="w-full h-full object-cover object-[center_20%]"
                 onError={(e: any) => { e.currentTarget.onerror = null; e.currentTarget.src = `https://placehold.co/400x533/f1f5f9/64748b?text=${encodeURIComponent(item.name)}`; }}
               />

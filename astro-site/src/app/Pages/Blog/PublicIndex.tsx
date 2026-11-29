@@ -161,7 +161,8 @@ export default function BlogPublicIndex({ posts = [], locations = [], nav_menu, 
                   <div className="relative aspect-[16/9] overflow-hidden bg-gray-200">
                     <img
                       src={p.img}
-                      alt={activeTitle}
+                      alt={`${activeTitle} — Tech Dental dentistry article`}
+                      title={`${activeTitle} — Tech Dental dentistry article`}
                       className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                     />
                   </div>

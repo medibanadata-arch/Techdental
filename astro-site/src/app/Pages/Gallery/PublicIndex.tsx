@@ -17,7 +17,7 @@ interface GalleryProps extends PageProps {
 export default function GalleryPublicIndex({ locations = [], nav_menu, featured_images = [], videos = [] }: GalleryProps) {
   const [selectedBranch, setSelectedBranch] = useState("");
   const [activeTab, setActiveTab] = useState<"all" | "images" | "videos">("all");
-  const [previewImage, setPreviewImage] = useState<{ src: string; title?: string; index: number } | null>(null);
+  const [previewImage, setPreviewImage] = useState<{ src: string; title?: string; alt?: string; index: number } | null>(null);
   const [previewVideo, setPreviewVideo] = useState<{ videoId: string; title?: string } | null>(null);
   const page = usePage();
   const copy = getWebsiteTexts((page.props as any)?.site_settings?.website_texts);
@@ -64,6 +64,7 @@ export default function GalleryPublicIndex({ locations = [], nav_menu, featured_
         setPreviewImage({
           src: prevItem.src || (prevItem as any).image || (prevItem as any).url,
           title: prevItem.title && prevItem.title !== "Homepage" ? prevItem.title : "",
+          alt: (prevItem as any).alt || (prevItem.title && prevItem.title !== "Homepage" ? prevItem.title : ""),
           index: newIdx,
         });
       } else if (e.key === "ArrowRight") {
@@ -72,6 +73,7 @@ export default function GalleryPublicIndex({ locations = [], nav_menu, featured_
         setPreviewImage({
           src: nextItem.src || (nextItem as any).image || (nextItem as any).url,
           title: nextItem.title && nextItem.title !== "Homepage" ? nextItem.title : "",
+          alt: (nextItem as any).alt || (nextItem.title && nextItem.title !== "Homepage" ? nextItem.title : ""),
           index: newIdx,
         });
       }
@@ -182,13 +184,14 @@ export default function GalleryPublicIndex({ locations = [], nav_menu, featured_
                 return (
                   <div
                     key={item.id || idx}
-                    onClick={() => setPreviewImage({ src: imgSrc, title, index: idx })}
+                    onClick={() => setPreviewImage({ src: imgSrc, title, alt: item.alt || title, index: idx })}
                     className="relative rounded-2xl overflow-hidden shadow-xs border border-slate-200/90 bg-slate-100 aspect-[4/3] group cursor-pointer transition-all duration-300 hover:shadow-lg hover:-translate-y-1"
                     title={copy.gallery_click_image}
                   >
                     <img
                       src={imgSrc}
-                      alt={title || "Gallery"}
+                      alt={item.alt || title || "Tech Dental Care clinic photo in Dhaka"}
+                      title={item.alt || title || "Tech Dental Care clinic photo in Dhaka"}
                       className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 pointer-events-none"
                       loading="lazy"
                     />
@@ -230,7 +233,8 @@ export default function GalleryPublicIndex({ locations = [], nav_menu, featured_
                 >
                   <img
                     src={`https://img.youtube.com/vi/${item.videoId}/hqdefault.jpg`}
-                    alt={item.title}
+                    alt={item.title ? `${item.title} — Tech Dental video` : "Tech Dental Care dental treatment video"}
+                    title={item.title ? `${item.title} — Tech Dental video` : "Tech Dental Care dental treatment video"}
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 opacity-90 group-hover:opacity-100 pointer-events-none"
                     loading="lazy"
                   />
@@ -284,7 +288,8 @@ export default function GalleryPublicIndex({ locations = [], nav_menu, featured_
             <div className="relative flex items-center justify-center bg-black/60 max-h-[75vh] min-h-[280px]">
               <img
                 src={previewImage.src}
-                alt={previewImage.title || "Gallery"}
+                alt={previewImage.alt || previewImage.title || "Tech Dental Care clinic photo in Dhaka"}
+                title={previewImage.alt || previewImage.title || "Tech Dental Care clinic photo in Dhaka"}
                 className="max-h-[75vh] w-auto object-contain mx-auto select-none"
               />
             </div>

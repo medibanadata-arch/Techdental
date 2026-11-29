@@ -74,7 +74,8 @@ const ProfileCard: React.FC<{
     <div className={`relative ${photoSizes[size]}`}>
       <img
         src={member.image}
-        alt={member.name}
+        alt={`${member.name} — ${member.role} at Tech Dental`}
+        title={`${member.name} — ${member.role} at Tech Dental`}
         loading="lazy"
         className="h-full w-full rounded-full object-cover"
         style={{ transform: 'scale(1.07)' }}

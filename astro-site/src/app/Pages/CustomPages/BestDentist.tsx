@@ -341,7 +341,8 @@ export default function BestDentistPage({ item, doctors = [], locations = [], na
                   <a href={`/doctors/${doc.slug || doc.id}`} className="block w-full h-52 sm:h-56 mb-4 rounded-xl overflow-hidden bg-slate-100 relative group">
                     <img
                       src={doc.image}
-                      alt={doc.name}
+                      alt={`${doc.name} — ${doc.designation || doc.specialty || 'Dental Surgeon'} at Tech Dental`}
+                      title={`${doc.name} — ${doc.designation || doc.specialty || 'Dental Surgeon'} at Tech Dental`}
                       className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-300"
                       onError={(e: any) => {
                         e.target.src = "https://images.unsplash.com/photo-1622253692010-333f2da6031d?q=80&w=800&auto=format&fit=crop";
@@ -580,7 +581,8 @@ export default function BestDentistPage({ item, doctors = [], locations = [], na
               <div className="w-full md:w-1/3 shrink-0">
                 <img
                   src={selectedDoctorForProfile.image}
-                  alt={selectedDoctorForProfile.name}
+                  alt={`${selectedDoctorForProfile.name} — ${selectedDoctorForProfile.designation || selectedDoctorForProfile.specialty || 'Dental Surgeon'} at Tech Dental`}
+                  title={`${selectedDoctorForProfile.name} — ${selectedDoctorForProfile.designation || selectedDoctorForProfile.specialty || 'Dental Surgeon'} at Tech Dental`}
                   className="w-full h-64 object-cover object-top rounded-2xl shadow-sm border border-slate-200"
                 />
                 <div className="mt-3 bg-pink-50 rounded-xl p-3 text-center border border-pink-100">

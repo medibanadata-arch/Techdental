@@ -81,7 +81,7 @@ export default function TeamPublicSingle({ member, locations = [], nav_menu }: P
               <div className="md:col-span-4 flex justify-start">
                 <div className="relative p-3 rounded-sm bg-white/5 shadow-2xl" style={{ border: '1px solid rgba(197,160,89,0.8)' }}>
                   <div className="w-44 h-44 sm:w-52 sm:h-52 overflow-hidden bg-white rounded-sm shadow-inner">
-                    <img src={member.image} alt={`${member.name} - ${member.role}`} className="w-full h-full object-cover object-top" />
+                    <img src={member.image} alt={`${member.name} — ${member.role} at Tech Dental`} title={`${member.name} — ${member.role} at Tech Dental`} className="w-full h-full object-cover object-top" />
                   </div>
                 </div>
               </div>

@@ -43,7 +43,8 @@ export const GuidesSection: React.FC<GuidesSectionProps> = ({ posts = [], onSele
               <div className="flex items-center gap-2 mb-1.5 flex-wrap">
                 <img
                   src={authorAvatar}
-                  alt={authorName}
+                  alt={`${authorName} — author at Tech Dental`}
+                  title={`${authorName} — author at Tech Dental`}
                   onError={(e) => {
                     const target = e.target as HTMLImageElement;
                     target.src = defaultAvatar;
@@ -80,7 +81,8 @@ export const GuidesSection: React.FC<GuidesSectionProps> = ({ posts = [], onSele
                   <a href={postLink} className="block w-full h-full">
                     <img
                       src={thumbUrl}
-                      alt={guide.title}
+                      alt={`${guide.title} — Tech Dental dentistry article`}
+                      title={`${guide.title} — Tech Dental dentistry article`}
                       onError={(e) => {
                         const target = e.target as HTMLImageElement;
                         target.src = defaultThumb;

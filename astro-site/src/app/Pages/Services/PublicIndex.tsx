@@ -5,6 +5,7 @@ import { GlobalFooter } from "@/Components/GlobalFooter";
 import Seo from "@/Components/Seo";
 import type { PageProps } from '@inertiajs/core';
 import { getWebsiteTexts } from '@/data/websiteTexts';
+import { imageAlt } from '@/utils/imageAlt';
 
 interface ServiceItem {
   id: number;
@@ -93,10 +94,11 @@ export default function ServicesPublicIndex({ services = [], locations = [], nav
               href={serviceLink(s)}
               className="service-card bg-white rounded-xl shadow-xs border border-gray-100 flex flex-col overflow-hidden transition-all duration-300 hover:shadow-2xl hover:-translate-y-1 group"
             >
-              <div className="card-img-wrapper aspect-square w-full relative bg-gray-100 overflow-hidden">
+              <div className="card-img-wrapper h-32 sm:h-48 md:h-56 w-full relative bg-gray-100 overflow-hidden">
                 <img
                   src={s.hero_main || "https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&q=80&w=800"}
-                  alt={isBn ? (s.title_bn || s.title) : s.title}
+                  alt={imageAlt(s.hero_main, `${isBn ? (s.title_bn || s.title) : s.title} at Tech Dental`)}
+                  title={imageAlt(s.hero_main, `${isBn ? (s.title_bn || s.title) : s.title} at Tech Dental`)}
                   loading="lazy"
                   onError={(e) => {
                     (e.target as HTMLImageElement).src = "https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&q=80&w=800";

@@ -328,7 +328,8 @@ export default function AboutPublicIndex({ content, doctors = [], management = [
                     img.onerror = null;
                     img.src = content.video_thumb || 'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1000&q=80';
                   }}
-                  alt="Tech Dental clinic tour video thumbnail"
+                  alt="Tech Dental Care clinic tour video thumbnail"
+                  title="Take a tour of the Tech Dental Care clinic in Dhaka"
                   className="w-full h-[320px] sm:h-[420px] object-cover transition-transform duration-700 group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-black/30 to-transparent flex flex-col justify-between p-6">
@@ -432,7 +433,8 @@ export default function AboutPublicIndex({ content, doctors = [], management = [
                     <div className="w-full h-52 overflow-hidden rounded-2xl mb-6 relative">
                       <img 
                         src={card.img} 
-                        alt={card.title} 
+                        alt={`${card.title} at Tech Dental`} 
+                        title={`${card.title} at Tech Dental`} 
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" 
                       />
                       <div className="absolute top-3 left-3 bg-[#800038]/90 text-white text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider backdrop-blur-xs">
@@ -504,6 +506,7 @@ export default function AboutPublicIndex({ content, doctors = [], management = [
                   <img
                     src={d.img || "https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=400&q=80"}
                     alt={`${d.name} — ${d.designation || 'Dental Surgeon'} at Tech Dental ${d.branch || 'Mirpur'}`}
+                    title={`${d.name} — ${d.designation || 'Dental Surgeon'} at Tech Dental ${d.branch || 'Mirpur'}`}
                     loading="lazy"
                     className="relative w-32 h-32 rounded-full object-cover border-4 border-white shadow-md group-hover:border-rose-100 transition-colors duration-300"
                   />
@@ -596,6 +599,7 @@ export default function AboutPublicIndex({ content, doctors = [], management = [
                         <img 
                           src={card.img} 
                           alt={`${card.title} at Tech Dental — ${card.tag || 'advanced dental technology'}`}
+                          title={`${card.title} at Tech Dental — ${card.tag || 'advanced dental technology'}`}
                           loading="lazy"
                           className="w-full h-full object-cover group-hover/card:scale-105 transition-transform duration-500" 
                         />
@@ -640,7 +644,8 @@ export default function AboutPublicIndex({ content, doctors = [], management = [
           <div className="md:w-1/3 p-3 rounded-2xl border border-rose-100 shadow-md bg-white">
             <img 
               src={content.team_banner || "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=800&q=80"} 
-              alt="Tech Dental Team Collaboration" 
+              alt="Tech Dental Care team collaborating at the clinic in Dhaka" 
+              title="Tech Dental Care team collaborating at the clinic in Dhaka" 
               className="w-full h-64 object-cover rounded-xl" 
             />
           </div>
@@ -682,7 +687,8 @@ export default function AboutPublicIndex({ content, doctors = [], management = [
                   <div className="w-32 h-32 rounded-full overflow-hidden mb-6 border-4 border-rose-50 shadow-md">
                     <img 
                       src={card.img} 
-                      alt={card.title} 
+                      alt={`${card.title} at Tech Dental`} 
+                      title={`${card.title} at Tech Dental`} 
                       className="w-full h-full object-cover" 
                     />
                   </div>
@@ -721,7 +727,7 @@ export default function AboutPublicIndex({ content, doctors = [], management = [
               return (
                 <div key={member.id} className="flex flex-col items-center bg-slate-50/70 p-8 rounded-3xl border border-slate-200/70">
                   <Link href={memberUrl} className="w-40 h-40 rounded-full overflow-hidden mb-5 border-4 border-white shadow-md block group cursor-pointer">
-                    <img src={member.image} alt={member.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+                    <img src={member.image} alt={`${member.name} — ${member.role} at Tech Dental`} title={`${member.name} — ${member.role} at Tech Dental`} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
                   </Link>
                   <Link href={memberUrl} className="no-underline">
                     <h3 className="font-extrabold text-xl text-[#800038] hover:text-[#5e0029] transition-colors mb-1">{member.name}</h3>

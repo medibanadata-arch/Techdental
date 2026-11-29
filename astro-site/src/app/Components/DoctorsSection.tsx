@@ -86,7 +86,8 @@ export const DoctorsSection: React.FC<DoctorsSectionProps> = ({
             <a href={`/doctors/${doc.slug || doc.id}`} className="w-16 h-16 rounded-full overflow-hidden my-2.5 border-2 border-[#fdf2f4] shadow-xs group-hover:scale-105 transition-transform duration-300 block">
               <img
                 src={doc.img}
-                alt={doc.name}
+                alt={`${doc.name} — ${doc.spec || 'Dental Surgeon'} at Tech Dental ${doc.branchTitle || doc.branch || 'Dhaka'}`}
+                title={`${doc.name} — ${doc.spec || 'Dental Surgeon'} at Tech Dental ${doc.branchTitle || doc.branch || 'Dhaka'}`}
                 className="w-full h-full object-cover"
                 loading="lazy"
               />

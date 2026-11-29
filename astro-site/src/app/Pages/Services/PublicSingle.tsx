@@ -8,6 +8,7 @@ import { TopHeader } from "@/components/TopHeader";
 import { GlobalFooter } from "@/Components/GlobalFooter";
 import Seo from "@/Components/Seo";
 import { plainText } from "@/utils/plainText";
+import { imageAlt } from "@/utils/imageAlt";
 import { WHATSAPP_URL, BOOKING_URL } from "@/utils/contact";
 import type { PageProps } from '@inertiajs/core';
 import { getWebsiteTexts } from '@/data/websiteTexts';
@@ -425,11 +426,36 @@ export default function ServicesPublicSingle({
       <section className="w-full px-4 sm:px-8 lg:px-16 py-8 lg:py-10 mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
 
-          {/* Left: Main image */}
-          <div>
-            <div className="w-full aspect-square max-w-[640px] mx-auto rounded-3xl overflow-hidden shadow-lg bg-gray-100">
-              <img src={mainImg} alt={title} className="w-full h-full object-cover transition-all duration-300" />
+          {/* Left: Images */}
+          <div className="space-y-4">
+            <div className="w-full h-80 sm:h-96 md:h-[450px] rounded-3xl overflow-hidden shadow-lg bg-gray-100">
+              <img
+                src={mainImg}
+                alt={imageAlt(mainImg, `${title} at Tech Dental`)}
+                title={imageAlt(mainImg, `${title} at Tech Dental`)}
+                className="w-full h-full object-cover transition-all duration-300"
+              />
             </div>
+
+            {displayThumbs.length > 1 && (
+              <div className="grid grid-cols-3 gap-4">
+                {displayThumbs.slice(1, 4).map((img, i) => (
+                  <div
+                    key={i}
+                    onClick={() => setMainImg(img)}
+                    className={`h-24 sm:h-32 rounded-2xl overflow-hidden cursor-pointer border-2 transition ${mainImg === img ? 'border-[#f43f5e]' : 'border-transparent hover:border-[#f43f5e]'
+                      }`}
+                  >
+                    <img
+                      src={img}
+                      alt={imageAlt(img, `${title} — treatment photo ${i + 1} at Tech Dental`)}
+                      title={imageAlt(img, `${title} — treatment photo ${i + 1} at Tech Dental`)}
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                ))}
+              </div>
+            )}
           </div>
 
           {/* Right: Content */}
@@ -498,22 +524,6 @@ export default function ServicesPublicSingle({
                 <span>{L.whatsapp}</span>
               </a>
             </div>
-
-            {/* Gallery thumbnails (switch the main image) */}
-            {displayThumbs.length > 1 && (
-              <div className="grid grid-cols-3 gap-3 sm:gap-4 mt-6">
-                {displayThumbs.slice(1, 4).map((img, i) => (
-                  <div
-                    key={i}
-                    onClick={() => setMainImg(img)}
-                    className={`aspect-square rounded-2xl overflow-hidden cursor-pointer border-2 transition ${mainImg === img ? 'border-[#f43f5e]' : 'border-transparent hover:border-[#f43f5e]'
-                      }`}
-                  >
-                    <img src={img} alt={`${title} view ${i + 1}`} className="w-full h-full object-cover" />
-                  </div>
-                ))}
-              </div>
-            )}
           </div>
         </div>
       </section>
@@ -544,7 +554,8 @@ export default function ServicesPublicSingle({
                   <div className="w-full aspect-[4/3] mb-6 rounded-2xl overflow-hidden bg-white border border-gray-100 shrink-0 flex items-center justify-center mt-2">
                     <img
                       src={card.img}
-                      alt={card.title}
+                      alt={imageAlt(card.img, `${card.title} — ${title} at Tech Dental`)}
+                      title={imageAlt(card.img, `${card.title} — ${title} at Tech Dental`)}
                       className="w-full h-full object-contain"
                     />
                   </div>
@@ -578,7 +589,8 @@ export default function ServicesPublicSingle({
                   <div className="w-full aspect-square rounded-2xl overflow-hidden bg-white border border-gray-100 relative flex items-center justify-center">
                     <img
                       src={img}
-                      alt={isBn ? `চিকিৎসার আগে ও পরে ${i + 1}` : `Before and after case ${i + 1}`}
+                      alt={imageAlt(img, `${title} before and after result ${i + 1} at Tech Dental`)}
+                      title={imageAlt(img, `${title} before and after result ${i + 1} at Tech Dental`)}
                       className="w-full h-full object-contain"
                     />
                   </div>

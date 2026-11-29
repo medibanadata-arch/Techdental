@@ -103,7 +103,8 @@ export const ChatYouTubeEmbed: React.FC<{ videoId: string; title?: string; watch
           {/* Thumbnail */}
           <img
             src={`https://img.youtube.com/vi/${videoId}/hqdefault.jpg`}
-            alt={title || "YouTube video"}
+            alt={title ? `${title} — Tech Dental video` : "Tech Dental Care dental treatment video"}
+            title={title ? `${title} — Tech Dental video` : "Tech Dental Care dental treatment video"}
             className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
             loading="lazy"
             onError={(e: any) => {
@@ -181,7 +182,7 @@ export default function Home({
   const modalChatScrollRef = useRef<HTMLDivElement>(null);
 
   // Gallery & Video Preview State
-  const [previewImage, setPreviewImage] = useState<{ src: string; title?: string; branch?: string; index: number } | null>(null);
+  const [previewImage, setPreviewImage] = useState<{ src: string; title?: string; alt?: string; branch?: string; index: number } | null>(null);
   const [chatImagePreview, setChatImagePreview] = useState<{ url: string; alt?: string } | null>(null);
   const [playingVideo, setPlayingVideo] = useState<string | number | null>(null);
   const [isVideosExpanded, setIsVideosExpanded] = useState(false);
@@ -370,6 +371,7 @@ export default function Home({
         setPreviewImage({
           src: prevItem.src || prevItem.image || prevItem.url,
           title: prevItem.title || "",
+          alt: prevItem.alt || prevItem.title || "",
           index: newIdx,
         });
       } else if (e.key === "ArrowRight") {
@@ -378,6 +380,7 @@ export default function Home({
         setPreviewImage({
           src: nextItem.src || nextItem.image || nextItem.url,
           title: nextItem.title || "",
+          alt: nextItem.alt || nextItem.title || "",
           index: newIdx,
         });
       }
@@ -862,6 +865,7 @@ export default function Home({
                 <img
                   src={msg.answer.image.url}
                   alt={msg.answer.image.alt || "দাঁতের ফাঁকা অংশের চিকিৎসায় কম্পোজিট ভিনিয়ার খরচ"}
+                  title={msg.answer.image.alt || "দাঁতের ফাঁকা অংশের চিকিৎসায় কম্পোজিট ভিনিয়ার খরচ"}
                   className="block h-auto w-full"
                   loading="lazy"
                 />
@@ -1066,7 +1070,8 @@ export default function Home({
                   {ai_settings?.bot_avatar ? (
                     <img
                       src={ai_settings.bot_avatar}
-                      alt={ai_settings.bot_name || "Tech Dental Agent"}
+                      alt={ai_settings.bot_name || "Tech Dental AI assistant"}
+                      title={ai_settings.bot_name || "Tech Dental AI assistant"}
                       className="w-10 h-10 rounded-2xl object-cover shadow-xs border border-slate-100 shrink-0"
                     />
                   ) : (
@@ -1286,7 +1291,7 @@ export default function Home({
           {/* 8 images on every breakpoint: 2 columns on mobile, 4 on desktop */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
             {displayedImages.map((item: any, idx: number) => {
-              const titleBadge = item.badge || item.title || copy.gallery_alt_fallback;
+              const titleBadge = item.alt || item.title || copy.gallery_alt_fallback;
               const imgSrc = item.src || item.image || item.url || "";
 
               return (
@@ -1296,6 +1301,7 @@ export default function Home({
                     setPreviewImage({
                       src: imgSrc,
                       title: item.title || "",
+                      alt: item.alt || item.title || "",
                       index: idx,
                     });
                   }}
@@ -1305,6 +1311,7 @@ export default function Home({
                   <img
                     src={imgSrc}
                     alt={titleBadge}
+                    title={titleBadge}
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 pointer-events-none"
                     loading="lazy"
                   />
@@ -1374,7 +1381,8 @@ export default function Home({
                     >
                       <img
                         src={`https://img.youtube.com/vi/${item.videoId}/hqdefault.jpg`}
-                        alt={item.title}
+                        alt={item.title ? `${item.title} — Tech Dental video` : "Tech Dental Care dental treatment video"}
+                        title={item.title ? `${item.title} — Tech Dental video` : "Tech Dental Care dental treatment video"}
                         className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 opacity-90 group-hover:opacity-100"
                         loading="lazy"
                       />
@@ -1647,7 +1655,8 @@ export default function Home({
           >
             <img
               src={previewImage.src}
-              alt={previewImage.title || "Tech Dental Image"}
+              alt={previewImage.alt || previewImage.title || "Tech Dental clinic photo"}
+              title={previewImage.alt || previewImage.title || "Tech Dental clinic photo"}
               className="max-w-full max-h-[78vh] object-contain rounded-2xl shadow-2xl select-none"
             />
             <div className="mt-3.5 flex items-center justify-end w-full px-2 text-white/90 text-sm">
@@ -1677,6 +1686,7 @@ export default function Home({
           <img
             src={chatImagePreview.url}
             alt={chatImagePreview.alt || "খরচের চার্ট"}
+            title={chatImagePreview.alt || "খরচের চার্ট"}
             className="max-w-full max-h-[92vh] w-auto object-contain rounded-2xl shadow-2xl select-none"
             onClick={(e) => e.stopPropagation()}
           />
@@ -1695,7 +1705,8 @@ export default function Home({
                 {ai_settings?.bot_avatar ? (
                   <img
                     src={ai_settings.bot_avatar}
-                    alt={ai_settings.bot_name || "Tech Dental Agent"}
+                    alt={ai_settings.bot_name || "Tech Dental AI assistant"}
+                    title={ai_settings.bot_name || "Tech Dental AI assistant"}
                     className="w-10 h-10 rounded-2xl object-cover shadow-xs border border-slate-100 shrink-0"
                   />
                 ) : (

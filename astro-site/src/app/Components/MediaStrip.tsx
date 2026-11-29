@@ -321,7 +321,8 @@ export const MediaStrip: React.FC<MediaStripProps> = ({ initialImages }) => {
               >
                 <img
                   src={img.src}
-                  alt={img.alt || img.title || `Tech Dental Photo ${index + 1}`}
+                  alt={img.alt || img.title || "Tech Dental Care clinic photo in Dhaka"}
+                  title={img.alt || img.title || "Tech Dental Care clinic photo in Dhaka"}
                   className="w-full h-full object-cover transition-transform duration-500 group-hover/card:scale-105 pointer-events-none"
                   loading={index < 2 ? "eager" : "lazy"}
                   decoding={index === 0 ? "sync" : "async"}
@@ -377,7 +378,8 @@ export const MediaStrip: React.FC<MediaStripProps> = ({ initialImages }) => {
                 >
                   <img
                     src={item.src}
-                    alt={item.title || `Thumbnail ${idx + 1}`}
+                    alt={item.alt || item.title || "Tech Dental Care clinic photo in Dhaka"}
+                    title={item.alt || item.title || "Tech Dental Care clinic photo in Dhaka"}
                     className="w-full h-full object-cover"
                   />
                   {idx === selectedModalIndex && (
@@ -429,7 +431,8 @@ export const MediaStrip: React.FC<MediaStripProps> = ({ initialImages }) => {
               {/* Active Image */}
               <img
                 src={images[selectedModalIndex].src}
-                alt={images[selectedModalIndex].alt || "Tech Dental Photo View"}
+                alt={images[selectedModalIndex].alt || images[selectedModalIndex].title || "Tech Dental Care clinic photo in Dhaka"}
+                title={images[selectedModalIndex].alt || images[selectedModalIndex].title || "Tech Dental Care clinic photo in Dhaka"}
                 className="max-h-full max-w-full object-contain rounded-lg shadow-2xl transition-all duration-300"
               />
 
@@ -476,7 +479,8 @@ export const MediaStrip: React.FC<MediaStripProps> = ({ initialImages }) => {
                   >
                     <img
                       src={item.src}
-                      alt={`Thumbnail ${idx + 1}`}
+                      alt={item.alt || item.title || "Tech Dental Care clinic photo in Dhaka"}
+                      title={item.alt || item.title || "Tech Dental Care clinic photo in Dhaka"}
                       className="w-full h-full object-cover"
                       loading="lazy"
                     />
