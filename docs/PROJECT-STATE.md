@@ -517,3 +517,21 @@ Bangla badge on `/bn/...` links. It is linked from the footer quick links.
 - `src/lib/pages/sitemap.ts` reuses `buildSitemap()` and maps each path to a real
   title from the database (service, doctor, team, post, medicine, page).
 
+### Live verification (29 Nov 2026, deploy d65a5059)
+
+Checked on `https://astro-production-a6c53551.up.railway.app`:
+
+- `/sitemap` returns 200 with 216 internal links in 7 category groups and 71
+  Bangla badges.
+- All 216 sitemap URLs return 200 (local crawl), and the live crawl of the same
+  216 pages found 382 unique upload images with 0 broken, 0 missing `alt` and
+  0 missing `title`.
+- `/home` contains all four `maps.app.goo.gl` directions links; `/mirpur-branch`
+  and `/best-dentist-in-badda` use the same short links.
+- Header parents render at `font-weight: 700`; dropdown cards are `250px` wide
+  with `white-space: nowrap`, so every doctor name is one line (measured 40px
+  per item).
+- `/sitemap.xml` returns 7 child sitemaps: pages 17, services 42, branches 8,
+  doctors 13, team 13, blog 72, medicines 51 = 216 URLs.
+
+
