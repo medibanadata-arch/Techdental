@@ -5,8 +5,6 @@ import { GlobalFooter } from "@/Components/GlobalFooter";
 import Seo from "@/Components/Seo";
 import type { PageProps } from '@inertiajs/core';
 import { getWebsiteTexts } from '@/data/websiteTexts';
-import { LEADERSHIP_MESSAGES } from '@/data/leadershipMessages';
-import { BOOKING_URL } from '@/utils/contact';
 
 interface Member {
   id: number;
@@ -174,65 +172,7 @@ export default function TeamPublicIndex({ members = [], locations = [], nav_menu
         </div>
       </section>
 
-      {/* 2. Leadership messages (carried over from the old message pages) */}
-      <section id="leadership-messages" className="bg-white py-14 md:py-[84px]">
-        <div className="mx-auto w-full max-w-[1180px] px-3.5 md:px-14">
-          <SectionHeading>
-            {isBn ? 'আমাদের নেতৃত্বের বার্তা' : 'Messages from Our Leadership'}
-          </SectionHeading>
-          <p className="mx-auto -mt-4 mb-10 max-w-[760px] text-center text-[14.5px] leading-[1.75] text-[#5b4a4d] md:mb-14 md:text-[16px]">
-            {isBn
-              ? 'টেক ডেন্টালের প্রধান নির্বাহী কর্মকর্তা, মেডিকেল ডিরেক্টর ও মানবসম্পদ প্রধানের পক্ষ থেকে আমাদের রোগী, সহকর্মী ও শুভাকাঙ্ক্ষীদের প্রতি বার্তা।'
-              : 'A word from the Chief Executive Officer, the Medical Director and the Head of Human Resources to our patients, colleagues and well-wishers.'}
-          </p>
-
-          <div className="grid gap-6 md:gap-8">
-            {LEADERSHIP_MESSAGES.map((msg) => {
-              const paragraphs = isBn ? msg.paragraphsBn : msg.paragraphs;
-              return (
-                <article
-                  key={msg.id}
-                  className="rounded-2xl border border-[#B08A4A]/30 bg-[#FAF5EF] p-6 shadow-[0_1px_2px_rgba(42,29,32,0.05)] md:p-9"
-                >
-                  <h3 className="text-[20px] font-semibold leading-tight text-[#6E0B1B] md:text-[24px]" style={lora}>
-                    {isBn ? msg.titleBn : msg.title}
-                  </h3>
-                  <span className="mt-4 block h-[2px] w-16" style={{ background: goldLine }} />
-                  <div className="mt-5 space-y-4">
-                    {paragraphs.map((p, i) => (
-                      <p key={i} className="text-[14.5px] leading-[1.85] text-[#3a2c2f] md:text-[15.5px]">
-                        {p}
-                      </p>
-                    ))}
-                  </div>
-                  <div className="mt-6 border-t border-[#B08A4A]/25 pt-4">
-                    <p className="text-[15px] font-semibold text-[#2A1D20] md:text-[16px]" style={lora}>
-                      {msg.name}
-                    </p>
-                    <p className="text-[12.5px] font-medium uppercase tracking-[0.6px] text-[#6E0B1B] md:text-[13px]">
-                      {isBn ? msg.roleBn : msg.role}
-                    </p>
-                  </div>
-                </article>
-              );
-            })}
-          </div>
-
-          <div className="mt-10 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-[14px] md:text-[15px]">
-            <Link href={isBn ? '/bn/doctor' : '/doctors'} className="border-b border-[#B08A4A]/70 pb-0.5 font-semibold text-[#6E0B1B] hover:border-[#6E0B1B]">
-              {isBn ? 'আমাদের ডেন্টিস্টদের সঙ্গে পরিচিত হোন' : 'Meet our dental surgeons'}
-            </Link>
-            <Link href={isBn ? '/bn/about-tech-dental-en' : '/about-tech-dental'} className="border-b border-[#B08A4A]/70 pb-0.5 font-semibold text-[#6E0B1B] hover:border-[#6E0B1B]">
-              {isBn ? 'টেক ডেন্টাল সম্পর্কে' : 'About Tech Dental'}
-            </Link>
-            <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className="border-b border-[#B08A4A]/70 pb-0.5 font-semibold text-[#6E0B1B] hover:border-[#6E0B1B]">
-              {isBn ? 'অ্যাপয়েন্টমেন্ট নিন' : 'Book an appointment'}
-            </a>
-          </div>
-        </div>
-      </section>
-
-      {/* 3. CEO Assistant */}
+      {/* 2. CEO Assistant */}
       <section className="bg-white py-14 md:py-[84px]">
         <div className="mx-auto w-full max-w-[1432px] px-3.5 md:px-14">
           <SectionHeading>{copy.team_ceo_heading}</SectionHeading>
@@ -244,7 +184,7 @@ export default function TeamPublicIndex({ members = [], locations = [], nav_menu
         </div>
       </section>
 
-      {/* 4. Digital Marketing Team */}
+      {/* 3. Digital Marketing Team */}
       <section className="bg-[#FAF5EF] py-14 md:py-[84px]">
         <div className="mx-auto w-full max-w-[1432px] px-3.5 md:px-14">
           <SectionHeading>{copy.team_marketing_heading}</SectionHeading>
@@ -258,7 +198,7 @@ export default function TeamPublicIndex({ members = [], locations = [], nav_menu
         </div>
       </section>
 
-      {/* 5. Call Center Team */}
+      {/* 4. Call Center Team */}
       <section className="bg-white py-14 md:py-[84px]">
         <div className="mx-auto w-full max-w-[1432px] px-3.5 md:px-14">
           <SectionHeading>{copy.team_call_heading}</SectionHeading>
