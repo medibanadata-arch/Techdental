@@ -434,3 +434,17 @@ The earlier thumbnail move and square image frames were reverted at the user's
 request: `/service/<slug>` is back to the original `h-80 sm:h-96 md:h-[450px]`
 hero with the three thumbnails under it in the left column, and `/our-services`
 cards are back to `h-32 sm:h-48 md:h-56`. Alt/title improvements were kept.
+
+### Live verification (29 Nov 2026, deploy 0fc03923)
+
+Checked on `https://astro-production-a6c53551.up.railway.app`:
+
+- `/sitemap.xml` is the index; all 7 child sitemaps return 200 (215 URLs).
+- 302 unique `<image:image>` URLs all return 200 with an image content type.
+- Crawl of all 215 sitemap pages: 382 unique uploaded images, 0 broken,
+  0 missing `alt`, 0 missing `title`.
+- `/service/<slug>` shows the restored `h-80 sm:h-96 md:h-[450px]` hero with
+  three thumbnails beneath it; `/our-services` cards are back to
+  `h-32 sm:h-48 md:h-56`.
+- Deleted upload files return 404 and are no longer referenced.
+- Canonicals and `robots.txt` still point at `https://techdentalcare.com`.
