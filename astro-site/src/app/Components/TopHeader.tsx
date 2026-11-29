@@ -42,6 +42,7 @@ const DrawerMenuItem: React.FC<DrawerMenuItemProps> = ({
 }) => {
   const [openChildKey, setOpenChildKey] = useState<string | number | null>(null);
   const hasChildren = Array.isArray(item.children) && item.children.length > 0;
+  const isLinkable = Boolean(item.url && item.url !== '#');
 
   const handleToggle = (e: React.MouseEvent) => {
     if (hasChildren) {
@@ -54,7 +55,7 @@ const DrawerMenuItem: React.FC<DrawerMenuItemProps> = ({
   return (
     <div className="relative group/item">
       <div
-        onClick={hasChildren ? handleToggle : undefined}
+        onClick={hasChildren && !isLinkable ? handleToggle : undefined}
         className={`flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs transition-all cursor-pointer ${
           depth === 0
             ? 'text-slate-800 hover:text-sky-600 hover:bg-sky-50/80 font-extrabold'
@@ -64,9 +65,9 @@ const DrawerMenuItem: React.FC<DrawerMenuItemProps> = ({
         }`}
       >
         <a
-          href={hasChildren ? '#' : (item.url || '#')}
+          href={item.url || '#'}
           onClick={(e) => {
-            if (hasChildren) {
+            if (hasChildren && !isLinkable) {
               handleToggle(e);
             } else {
               onClose();
@@ -418,12 +419,23 @@ export const TopHeader: React.FC<TopHeaderProps> = ({
     }
     return [
       { title: 'Doctors', url: '/doctors', level: 0 },
+      { title: 'Dr. Aysha Siddika', url: '/doctors/dr-aysha-siddika', level: 1 },
+      { title: 'Dr. Sayera Tabussum Elmee', url: '/doctors/dr-sayera-tabassum-elmee', level: 1 },
+      { title: 'Dr. Roquaya Akhter', url: '/doctors/dr-roquaya-akhter', level: 1 },
+      { title: 'Dr. Hasna Hena Bhuiyan Nishi', url: '/doctors/dr-hasna-hena-bhuiy-nishi', level: 1 },
+      { title: 'Dr Afsana Mim', url: '/doctors/dr-afsana-mim', level: 1 },
       { title: 'Branch', url: '#', level: 0 },
       { title: 'Mirpur', url: '/mirpur-branch', level: 1 },
       { title: 'Uttara', url: '/best-dentist-in-uttara', level: 1 },
       { title: 'Badda', url: '/best-dentist-in-badda', level: 1 },
       { title: 'Jatrabari', url: '/best-dentist-jatrabari-en', level: 1 },
       { title: 'Services', url: '/our-services', level: 0 },
+      { title: 'Broken Teeth Treatment', url: '/service/broken-tooth-restoration-cost-bd-en', level: 1 },
+      { title: 'Composite Fillings', url: '/service/composite-filling-cost-bd', level: 1 },
+      { title: 'Dental Bridge', url: '/service/dental-bridge-cost-bangladesh-en', level: 1 },
+      { title: 'Dental Implants', url: '/service/dental-implants-cost-in-bangladesh', level: 1 },
+      { title: 'Direct Composite Veneers', url: '/service/direct-composite-veneers-teeth', level: 1 },
+      { title: 'Flexible Dentures', url: '/service/flexible-denture-cost-bd', level: 1 },
       { title: 'Price List', url: priceListPath(false), level: 0 },
       { title: 'Blog', url: '#', level: 0 },
       { title: 'Dental', url: '/dentistry', level: 1 },
@@ -576,6 +588,12 @@ export const TopHeader: React.FC<TopHeaderProps> = ({
 
                 if (hasChildren) {
                   const isOpen = openDropdown === item.title;
+                  const isLinkable = Boolean(item.url && item.url !== '#');
+                  const parentClass = `inline-flex items-center text-[14px] lg:text-[15px] font-bold transition-colors no-underline py-1 relative ${
+                    isItemActive || isOpen
+                      ? "text-blue-600 font-bold"
+                      : "text-slate-700 hover:text-blue-600"
+                  }`;
                   return (
                     <div
                       key={item.id || item.title}
@@ -583,25 +601,44 @@ export const TopHeader: React.FC<TopHeaderProps> = ({
                       onMouseEnter={() => setOpenDropdown(item.title)}
                       onMouseLeave={() => setOpenDropdown(null)}
                     >
-                      <button
-                        type="button"
-                        onClick={() => setOpenDropdown(isOpen ? null : item.title)}
-                        className={`inline-flex items-center gap-1 text-[14px] lg:text-[15px] font-medium transition-colors cursor-pointer select-none py-1 relative ${
-                          isItemActive || isOpen
-                            ? "text-blue-600 font-semibold"
-                            : "text-slate-700 hover:text-blue-600"
-                        }`}
-                      >
-                        <span>{item.title}</span>
-                        <ChevronDown
-                          className={`w-3.5 h-3.5 transition-transform duration-200 ${
-                            isOpen ? "rotate-180 text-blue-600" : "text-slate-500 group-hover:text-blue-600"
-                          }`}
-                        />
-                        {(isItemActive || isOpen) && (
-                          <span className="absolute -bottom-1 left-0 right-0 h-[2.5px] bg-blue-600 rounded-full" />
+                      <div className="flex items-center gap-0.5">
+                        {isLinkable ? (
+                          <Link
+                            href={item.url}
+                            onClick={() => setOpenDropdown(null)}
+                            className={parentClass}
+                          >
+                            <span>{item.title}</span>
+                            {(isItemActive || isOpen) && (
+                              <span className="absolute -bottom-1 left-0 right-0 h-[2.5px] bg-blue-600 rounded-full" />
+                            )}
+                          </Link>
+                        ) : (
+                          <button
+                            type="button"
+                            onClick={() => setOpenDropdown(isOpen ? null : item.title)}
+                            className={`${parentClass} cursor-pointer select-none`}
+                          >
+                            <span>{item.title}</span>
+                            {(isItemActive || isOpen) && (
+                              <span className="absolute -bottom-1 left-0 right-0 h-[2.5px] bg-blue-600 rounded-full" />
+                            )}
+                          </button>
                         )}
-                      </button>
+                        <button
+                          type="button"
+                          onClick={() => setOpenDropdown(isOpen ? null : item.title)}
+                          className="p-0.5 text-slate-500 hover:text-blue-600 transition-colors cursor-pointer"
+                          aria-label={`Toggle ${item.title} sub-menu`}
+                          aria-expanded={isOpen}
+                        >
+                          <ChevronDown
+                            className={`w-3.5 h-3.5 transition-transform duration-200 ${
+                              isOpen ? "rotate-180 text-blue-600" : "group-hover:text-blue-600"
+                            }`}
+                          />
+                        </button>
+                      </div>
 
                       {/* Dropdown Card matching demo image */}
                       <div
@@ -611,7 +648,7 @@ export const TopHeader: React.FC<TopHeaderProps> = ({
                             : "opacity-0 invisible -translate-y-1.5 pointer-events-none"
                         }`}
                       >
-                        <div className="bg-white border border-slate-100 rounded-2xl shadow-xl p-2 min-w-[190px] ring-1 ring-black/5">
+                        <div className="bg-white border border-slate-100 rounded-2xl shadow-xl p-2 min-w-[250px] w-max ring-1 ring-black/5">
                           {item.children.map((child: any) => {
                             const isChildActive = pathWithoutBn === child.url || pathWithoutBn.startsWith(child.url + '/');
                             return (
@@ -619,7 +656,7 @@ export const TopHeader: React.FC<TopHeaderProps> = ({
                                 key={child.id || child.title}
                                 href={child.url}
                                 onClick={() => setOpenDropdown(null)}
-                                className={`block px-3.5 py-2.5 text-sm font-medium rounded-xl transition-colors no-underline ${
+                                className={`block whitespace-nowrap px-3.5 py-2.5 text-sm font-medium rounded-xl transition-colors no-underline ${
                                   isChildActive
                                     ? "text-blue-600 bg-blue-50/70 font-semibold"
                                     : "text-slate-700 hover:text-slate-950 hover:bg-slate-50"
@@ -639,9 +676,9 @@ export const TopHeader: React.FC<TopHeaderProps> = ({
                   <Link
                     key={item.id || item.title}
                     href={item.url}
-                    className={`inline-flex items-center text-[14px] lg:text-[15px] font-medium transition-colors no-underline py-1 relative ${
+                    className={`inline-flex items-center text-[14px] lg:text-[15px] font-bold transition-colors no-underline py-1 relative ${
                       isItemActive
-                        ? "text-blue-600 font-semibold"
+                        ? "text-blue-600 font-bold"
                         : "text-slate-700 hover:text-blue-600"
                     }`}
                   >

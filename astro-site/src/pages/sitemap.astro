@@ -1,0 +1,13 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Page from '../app/wrappers/Sitemap_PublicIndexPage';
+import { pagePayload } from '../lib/shared';
+import { sitemapPageProps } from '../lib/pages/sitemap';
+
+const { seo, ...props } = sitemapPageProps();
+const page = pagePayload('Sitemap/PublicIndex', props, '/sitemap');
+---
+
+<BaseLayout seo={seo} lang="en">
+  <Page client:load page={page} />
+</BaseLayout>

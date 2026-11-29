@@ -168,6 +168,9 @@ function pagesCategory(): SitemapEntry[] {
     .filter(Boolean);
   list.add('/gallery', null, '0.6', {}, galleryImages, 'monthly');
 
+  // Human-readable sitemap page that lists every URL by category.
+  list.add('/sitemap', null, '0.3', {}, [], 'monthly');
+
   // Public custom pages. Core slugs already have their own routes.
   const CORE_PAGE_SLUGS = new Set([
     'home', 'blog', 'services', 'price-list', 'doctors', 'medicines', 'branches',

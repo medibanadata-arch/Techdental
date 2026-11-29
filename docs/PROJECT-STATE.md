@@ -448,3 +448,72 @@ Checked on `https://astro-production-a6c53551.up.railway.app`:
   `h-32 sm:h-48 md:h-56`.
 - Deleted upload files return 404 and are no longer referenced.
 - Canonicals and `robots.txt` still point at `https://techdentalcare.com`.
+
+## 15. Media cleanup, Maps directions, header dropdowns, HTML sitemap (29 Nov 2026)
+
+### Media library cleanup
+
+The database media table still listed files that no longer existed under
+`public/uploads`, and many filenames were raw Gemini/phone exports.
+
+- 34 unreferenced media rows removed (33 unused + 1 `picsum.photos` test row).
+- 193 files deleted (6.82 MB): 33 unused media files, 150 unused medicine
+  images, 4 old doctor photos, 4 unused post covers and 2 unused logos.
+- Archive: `deleted-media-20261129-174735.zip` plus a text list, stored outside
+  the repo. Database backup: `database.backup-media-20261129-174735.sqlite`.
+- 110 remaining media rows rewritten with descriptive SEO `title`, `alt_text`
+  and a real `file_name` (doctor/team names, curated clinic descriptions, and
+  "<service> — dental treatment illustration at Tech Dental" for type images).
+- Media row 162 now points at the existing
+  `/uploads/images/types/type-braces-ceramic-1200x900.webp`.
+- Result: 110 media rows, 441 upload files, 0 `Gemini_Generated_Image_*`
+  titles/alts, 0 empty alt values.
+
+### Google Maps directions
+
+All four branches now use the official Google Maps share links supplied by the
+owner, so the Directions button opens the verified Tech Dental listing:
+
+| Branch | Directions link |
+| --- | --- |
+| Mirpur | `https://maps.app.goo.gl/JVtg66MtTumQuXVg7` |
+| Uttara | `https://maps.app.goo.gl/PDhr54CTvosQCDtY7` |
+| Badda | `https://maps.app.goo.gl/wBrgA91uKSpNCnjM7` |
+| Jatrabari | `https://maps.app.goo.gl/X6i3wZ9SaFS9hH9h8` |
+
+The links live in `locations.map_url`, `BranchPickerModal.tsx` fallbacks and
+`dentalData.ts`, so the homepage modal, branch pages and every quick-action
+button share the same URL. Review links keep the verified place IDs
+(`ChIJ3eBg9dLHVTcRXT43h-ceSkU`, `ChIJCVanUwLFVTcRc2KJ62bFm0o`,
+`ChIJxT9V5DHHVTcRg3gMO0JjcTE`, `ChIJQYL9ycS5VTcRyTVzCEPpsZQ`). Badda and
+Jatrabari addresses were corrected to the Google Business listings
+(`Hazi Abdur Rashid Mension, Uttar Badda Bazar` and `31/C, Shaheed Faruk Road`).
+
+### Header dropdowns for Doctors and Services
+
+`nav_menus.items_json` now nests:
+
+- Doctors (links to `/doctors`) → 5 doctors: Aysha Siddika and Sayera Tabussum
+  Elmee from Mirpur, then Roquaya Akhter (Uttara), Hasna Hena Bhuiyan Nishi
+  (Badda) and Afsana Mim (Jatrabari).
+- Services (links to `/our-services`) → the first 6 published services.
+
+`TopHeader.tsx` renders a parent with children as a clickable link plus a
+separate chevron toggle, so the dropdown works like Branch but the label still
+navigates. The mobile drawer parent link also navigates; only the chevron
+expands its sub-menu. Desktop menu labels are bold, and dropdown items use
+`whitespace-nowrap` with a `w-max` card so long doctor names such as
+"Dr. Sayera Tabussum Elmee" stay on one line.
+
+### HTML sitemap
+
+`/sitemap` is a human-readable page listing every URL by category (Main pages,
+Dental services, Branches, Doctors, Team, Dentistry articles, Medicines) with a
+Bangla badge on `/bn/...` links. It is linked from the footer quick links.
+
+- 216 links, all returning 200 on the local server.
+- `/sitemap` itself is included in `/sitemaps/pages.xml` (now 17 URLs), so the
+  total across all category files is 216.
+- `src/lib/pages/sitemap.ts` reuses `buildSitemap()` and maps each path to a real
+  title from the database (service, doctor, team, post, medicine, page).
+

@@ -63,6 +63,7 @@ export const GlobalFooter: React.FC<GlobalFooterProps> = ({ hideCtaStrip = false
     { label: 'Medicines & Care', url: '/medication' },
     { label: 'How to Pay', url: '/how-to-pay' },
     { label: 'About Tech Dental', url: '/about-tech-dental' },
+    { label: 'Sitemap', url: '/sitemap' },
     { label: 'Book Appointment', url: BOOKING_URL },
   ];
   const quickLinks: LinkItem[] = Array.isArray(footerSettings.quick_links) && footerSettings.quick_links.length > 0
