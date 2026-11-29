@@ -424,6 +424,7 @@ export const TopHeader: React.FC<TopHeaderProps> = ({
       { title: 'Dr. Roquaya Akhter', url: '/doctors/dr-roquaya-akhter', level: 1 },
       { title: 'Dr. Hasna Hena Bhuiyan Nishi', url: '/doctors/dr-hasna-hena-bhuiy-nishi', level: 1 },
       { title: 'Dr Afsana Mim', url: '/doctors/dr-afsana-mim', level: 1 },
+      { title: 'See All', url: '/doctors', level: 1 },
       { title: 'Branch', url: '#', level: 0 },
       { title: 'Mirpur', url: '/mirpur-branch', level: 1 },
       { title: 'Uttara', url: '/best-dentist-in-uttara', level: 1 },
@@ -436,6 +437,7 @@ export const TopHeader: React.FC<TopHeaderProps> = ({
       { title: 'Scaling & Polishing', url: '/service/teeth-scaling-polishing-price-bd', level: 1 },
       { title: 'Tooth Extraction', url: '/service/tooth-extraction-cost-bangaldesh', level: 1 },
       { title: 'Braces', url: '/service/teeth-braces-cost-bangladesh', level: 1 },
+      { title: 'See All', url: '/our-services', level: 1 },
       { title: 'Price List', url: priceListPath(false), level: 0 },
       { title: 'Blog', url: '#', level: 0 },
       { title: 'Dental', url: '/dentistry', level: 1 },
@@ -651,19 +653,25 @@ export const TopHeader: React.FC<TopHeaderProps> = ({
                         <div className="bg-white border border-slate-100 rounded-2xl shadow-xl p-2 min-w-[250px] w-max ring-1 ring-black/5">
                           {item.children.map((child: any) => {
                             const isChildActive = pathWithoutBn === child.url || pathWithoutBn.startsWith(child.url + '/');
+                            const isSeeAll = String(child.title || '').trim().toLowerCase() === 'see all';
                             return (
-                              <Link
-                                key={child.id || child.title}
-                                href={child.url}
-                                onClick={() => setOpenDropdown(null)}
-                                className={`block whitespace-nowrap px-3.5 py-2.5 text-sm font-medium rounded-xl transition-colors no-underline ${
-                                  isChildActive
-                                    ? "text-blue-600 bg-blue-50/70 font-semibold"
-                                    : "text-slate-700 hover:text-slate-950 hover:bg-slate-50"
-                                }`}
-                              >
-                                {child.title}
-                              </Link>
+                              <React.Fragment key={child.id || child.title}>
+                                {isSeeAll && <div className="my-1 border-t border-slate-100" />}
+                                <Link
+                                  href={child.url}
+                                  onClick={() => setOpenDropdown(null)}
+                                  className={`block whitespace-nowrap px-3.5 py-2.5 text-sm rounded-xl transition-colors no-underline ${
+                                    isSeeAll
+                                      ? "font-bold text-blue-600 hover:bg-blue-50/70 hover:text-blue-700"
+                                      : isChildActive
+                                        ? "text-blue-600 bg-blue-50/70 font-semibold"
+                                        : "text-slate-700 font-medium hover:text-slate-950 hover:bg-slate-50"
+                                  }`}
+                                >
+                                  {child.title}
+                                  {isSeeAll && <span aria-hidden="true"> →</span>}
+                                </Link>
+                              </React.Fragment>
                             );
                           })}
                         </div>

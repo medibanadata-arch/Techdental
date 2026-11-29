@@ -501,6 +501,8 @@ Jatrabari addresses were corrected to the Google Business listings
   to `/service/tooth-filling-cost-bd`, `dental-bridge-cost-bangladesh-en`,
   `direct-composite-veneers-teeth`, `teeth-scaling-polishing-price-bd`,
   `tooth-extraction-cost-bangaldesh` and `teeth-braces-cost-bangladesh`).
+  Both dropdowns end with a "See All" link (`/doctors`, `/our-services`) after
+  a divider, styled bold blue.
 
 `TopHeader.tsx` renders a parent with children as a clickable link plus a
 separate chevron toggle, so the dropdown works like Branch but the label still
