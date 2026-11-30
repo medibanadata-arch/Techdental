@@ -1,6 +1,6 @@
 import React, { useState, useMemo, useEffect, useRef } from "react";
 import { usePage } from "@inertiajs/react";
-import { ChevronDown, ChevronLeft, ChevronRight, X } from "lucide-react";
+import { ChevronDown, ChevronLeft, ChevronRight, X, Sparkles, Clock, ShieldCheck, BadgeCheck } from "lucide-react";
 import { TopHeader } from "@/components/TopHeader";
 import { GlobalFooter } from "@/Components/GlobalFooter";
 import Seo from "@/Components/Seo";
@@ -8,6 +8,9 @@ import { plainText } from "@/utils/plainText";
 import { imageAlt } from "@/utils/imageAlt";
 import { WHATSAPP_URL, BOOKING_URL } from "@/utils/contact";
 import type { PageProps } from '@inertiajs/core';
+
+/** One icon per hero feature row, in the order the four features are shown. */
+const FeatureIcons = [Sparkles, Clock, ShieldCheck, BadgeCheck];
 
 interface ServiceItem {
   id: number;
@@ -563,153 +566,172 @@ export default function ServicesPublicSingle({
         languageUrls={language_urls}
       />
 
-      {/* HERO SECTION */}
-      <section
-        className="w-full px-5 pb-10 pt-0 min-[900px]:px-10 min-[900px]:pb-16 min-[900px]:pt-[72px]"
-        style={{ background: '#5B1233', color: '#fff' }}
-      >
-        <div className="mx-auto grid max-w-[1100px] grid-cols-1 gap-7 min-[900px]:grid-cols-[1.1fr_.9fr] min-[900px]:items-center min-[900px]:gap-14 min-[1200px]:grid-cols-[1fr_1.35fr] min-[1200px]:gap-8">
-          <div className="order-2 min-[900px]:order-1">
-            <p className="m-0 text-[13px] font-bold uppercase tracking-[0.08em]" style={{ color: '#F9B4C2' }}>
+      {/* HERO SECTION — branch-page layout: photo left, details right */}
+      <section className="w-full px-5 pb-9 pt-4 min-[900px]:px-10 min-[900px]:pb-16 min-[900px]:pt-10">
+        <div className="mx-auto grid max-w-[1100px] grid-cols-1 gap-6 min-[900px]:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] min-[900px]:items-stretch min-[900px]:gap-14">
+          {/* Photo carousel */}
+          <div
+            className="relative aspect-square overflow-hidden rounded-3xl bg-[#F8E9EE] min-[900px]:aspect-auto min-[900px]:h-full"
+            aria-roledescription="carousel"
+            aria-label={`${title} photos`}
+            onMouseEnter={() => setHeroPaused(true)}
+            onMouseLeave={() => setHeroPaused(false)}
+            onTouchStart={(event) => {
+              heroTouchX.current = event.touches[0].clientX;
+              setHeroPaused(true);
+            }}
+            onTouchEnd={(event) => {
+              if (heroTouchX.current !== null) {
+                const delta = event.changedTouches[0].clientX - heroTouchX.current;
+                if (Math.abs(delta) > 40) {
+                  setSlideIndex((prev) => (prev + (delta < 0 ? 1 : -1) + heroImages.length) % heroImages.length);
+                }
+              }
+              heroTouchX.current = null;
+              setHeroPaused(false);
+            }}
+          >
+            <div
+              className="absolute inset-0 flex"
+              style={{
+                transform: `translateX(-${slideIndex * 100}%)`,
+                transition: 'transform .6s cubic-bezier(.2,.7,.2,1)',
+              }}
+            >
+              {heroImages.map((img, i) => (
+                <img
+                  key={img}
+                  src={img}
+                  alt={imageAlt(img, `${title} — treatment photo ${i + 1} at Tech Dental`)}
+                  title={imageAlt(img, `${title} — treatment photo ${i + 1} at Tech Dental`)}
+                  className="h-full w-full flex-none object-cover"
+                  loading={i === 0 ? 'eager' : 'lazy'}
+                />
+              ))}
+            </div>
+            <button
+              type="button"
+              onClick={() => setLightbox({ images: heroImages, index: slideIndex })}
+              className="absolute inset-0 h-full w-full cursor-zoom-in"
+              aria-label={`Enlarge ${title} photo`}
+            />
+            {heroImages.length > 1 && (
+              <>
+                <button
+                  type="button"
+                  onClick={() => setSlideIndex((prev) => (prev - 1 + heroImages.length) % heroImages.length)}
+                  className="absolute left-3.5 top-1/2 hidden h-10 w-10 -translate-y-1/2 place-items-center rounded-full bg-white/95 text-[#1B1620] shadow-[0_4px_14px_rgba(20,6,12,.16)] transition hover:scale-105 hover:bg-white min-[900px]:left-[18px] min-[900px]:grid"
+                  aria-label="Previous photo"
+                >
+                  <ChevronLeft size={20} />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setSlideIndex((prev) => (prev + 1) % heroImages.length)}
+                  className="absolute right-3.5 top-1/2 hidden h-10 w-10 -translate-y-1/2 place-items-center rounded-full bg-white/95 text-[#1B1620] shadow-[0_4px_14px_rgba(20,6,12,.16)] transition hover:scale-105 hover:bg-white min-[900px]:right-[18px] min-[900px]:grid"
+                  aria-label="Next photo"
+                >
+                  <ChevronRight size={20} />
+                </button>
+                <div className="pointer-events-none absolute bottom-4 left-1/2 flex -translate-x-1/2 gap-1.5">
+                  {heroImages.map((img, i) => (
+                    <i
+                      key={`${img}-dot`}
+                      className="h-[7px] rounded-full transition-all duration-300"
+                      style={{
+                        width: slideIndex === i ? 20 : 7,
+                        background: slideIndex === i ? '#fff' : 'rgba(255,255,255,.6)',
+                      }}
+                    />
+                  ))}
+                </div>
+              </>
+            )}
+          </div>
+
+          {/* Details */}
+          <div className="max-[899px]:text-center min-[900px]:self-center">
+            <span
+              className="inline-flex items-center rounded-full px-3.5 py-[7px] text-[12px] font-bold uppercase tracking-[0.06em]"
+              style={{ background: '#FBF1F4', color: '#8B1538', border: '1px solid #F1DFE6' }}
+            >
               {heroEyebrow}
-            </p>
+            </span>
             <h1
-              className="mb-3.5 mt-2.5 font-bold leading-[1.05] tracking-[-0.01em]"
-              style={{ fontSize: 'clamp(34px, 5.6vw, 58px)' }}
+              className="mb-3 mt-3 font-semibold leading-[1.06] tracking-[-0.01em]"
+              style={{ fontSize: 'clamp(34px, 8.5vw, 58px)', color: '#1B1620' }}
             >
               {heroTitle}
             </h1>
-            <div className="mb-5 hidden max-w-[460px] min-[900px]:block">
-              <p className="text-[17px] leading-relaxed" style={{ color: '#F3D5DC' }}>
-                {leadSentence || `Advanced ${shortName || 'dental care'} with modern equipment and specialist dentists at Tech Dental, Dhaka.`}
-              </p>
-            </div>
-            <div className="mb-6 flex items-baseline gap-2.5">
-              <b className="font-bold leading-none" style={{ fontSize: 'clamp(34px, 5vw, 46px)' }}>
+            <p
+              className="m-0 max-w-[500px] text-[15px] leading-relaxed max-[899px]:mx-auto min-[900px]:text-[17px]"
+              style={{ color: '#5B6475' }}
+            >
+              {leadSentence || `Advanced ${shortName || 'dental care'} with modern equipment and specialist dentists at Tech Dental, Dhaka.`}
+            </p>
+            <div className="mt-4 flex items-baseline gap-2.5 max-[899px]:justify-center">
+              <b className="font-bold leading-none" style={{ fontSize: 'clamp(30px, 4vw, 40px)', color: '#8B1538' }}>
                 {item.price || '৳ 35,000'}
               </b>
-              <span className="text-sm" style={{ color: '#F3D5DC' }}>
+              <span className="text-sm" style={{ color: '#6B6573' }}>
                 {isBn ? L.startingPrice : (item.price_suffix || L.startingPrice)}
               </span>
             </div>
-            <div className="flex flex-wrap gap-2.5">
+            <div className="mt-5 flex flex-wrap gap-2.5">
               <a
                 href={BOOKING_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[52px] flex-1 items-center justify-center rounded-full px-4 text-base font-bold text-white transition hover:brightness-110 min-[900px]:flex-none min-[900px]:px-7"
-                style={{ background: '#E11D48' }}
+                className="inline-flex h-[52px] flex-1 items-center justify-center gap-2.5 rounded-2xl border border-[#8B1538] bg-[#8B1538] px-6 text-[15px] font-semibold text-white transition hover:-translate-y-px hover:border-[#6E102C] hover:bg-[#6E102C] min-[640px]:flex-none"
               >
-                <span className="min-[900px]:hidden">{isBn ? 'বুক করুন' : 'Book'}</span>
-                <span className="hidden min-[900px]:inline">{L.book}</span>
+                <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="17" rx="3" />
+                  <path d="M8 2v4M16 2v4M3 10h18M9 15l2 2 4-4" />
+                </svg>
+                <span className="min-[640px]:hidden">{isBn ? 'বুক করুন' : 'Book'}</span>
+                <span className="hidden min-[640px]:inline">{isBn ? 'অ্যাপয়েন্টমেন্ট নিন' : 'Book Appointment'}</span>
               </a>
               <a
                 href={WHATSAPP_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[52px] flex-1 items-center justify-center rounded-full px-4 text-base font-bold text-white transition hover:brightness-110 min-[900px]:flex-none min-[900px]:px-7"
-                style={{ background: '#0F766E' }}
+                className="inline-flex h-[52px] flex-1 items-center justify-center gap-2.5 rounded-2xl border border-[#E3DDE0] bg-white px-6 text-[15px] font-medium text-[#1B1B22] transition hover:-translate-y-px hover:border-[#25D366] hover:text-[#128C4A] min-[640px]:flex-none"
               >
+                <svg viewBox="0 0 24 24" className="h-5 w-5" fill="currentColor" style={{ color: '#25D366' }} aria-hidden="true">
+                  <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
+                </svg>
                 {L.whatsapp}
               </a>
             </div>
+            {features.length > 0 && (
+              <ul className="mt-5 list-none border-t p-0 text-left" style={{ borderColor: '#E8E6EC' }}>
+                {features.map((f, i) => {
+                  const Icon = (FeatureIcons[i % FeatureIcons.length] || FeatureIcons[0]) as React.ComponentType<{ size?: number; strokeWidth?: number; className?: string; style?: React.CSSProperties }>;
+                  return (
+                    <li
+                      key={`${f.title}-${i}`}
+                      className="flex gap-3.5 border-b py-4"
+                      style={{ borderColor: '#E8E6EC' }}
+                    >
+                      <Icon size={22} strokeWidth={1.8} className="mt-0.5 flex-none" style={{ color: '#8A1538' }} />
+                      <div className="min-w-0 flex-1">
+                        <div className="text-[13px] font-semibold" style={{ color: '#6B6573' }}>
+                          {f.title}
+                        </div>
+                        <div className="text-[16px] font-bold leading-snug" style={{ color: '#1B1620' }}>
+                          {f.sub}
+                        </div>
+                      </div>
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
           </div>
-
-          {heroImages.length > 0 && (
-            <div
-              className="order-1 -mx-5 min-[900px]:order-2 min-[900px]:mx-0"
-              aria-roledescription="carousel"
-              aria-label={`${title} photos`}
-            >
-              <div
-                className="relative aspect-square w-full cursor-zoom-in overflow-hidden rounded-none min-[900px]:aspect-[4/3] min-[900px]:rounded-xl"
-                onMouseEnter={() => setHeroPaused(true)}
-                onMouseLeave={() => setHeroPaused(false)}
-                onTouchStart={(event) => {
-                  heroTouchX.current = event.touches[0].clientX;
-                  setHeroPaused(true);
-                }}
-                onTouchEnd={(event) => {
-                  if (heroTouchX.current !== null) {
-                    const delta = event.changedTouches[0].clientX - heroTouchX.current;
-                    if (Math.abs(delta) > 40) {
-                      setSlideIndex((prev) => (prev + (delta < 0 ? 1 : -1) + heroImages.length) % heroImages.length);
-                    }
-                  }
-                  heroTouchX.current = null;
-                  setHeroPaused(false);
-                }}
-              >
-                <div
-                  className="flex h-full"
-                  style={{
-                    transform: `translateX(-${slideIndex * 100}%)`,
-                    transition: 'transform .6s cubic-bezier(.2,.7,.2,1)',
-                  }}
-                >
-                  {heroImages.map((img, i) => (
-                    <img
-                      key={img}
-                      src={img}
-                      alt={imageAlt(img, `${title} — treatment photo ${i + 1} at Tech Dental`)}
-                      title={imageAlt(img, `${title} — treatment photo ${i + 1} at Tech Dental`)}
-                      className="h-full w-full flex-none object-cover"
-                      loading={i === 0 ? 'eager' : 'lazy'}
-                    />
-                  ))}
-                </div>
-                <button
-                  type="button"
-                  onClick={() => setLightbox({ images: heroImages, index: slideIndex })}
-                  className="absolute inset-0 h-full w-full cursor-zoom-in"
-                  aria-label={`Enlarge ${title} photo`}
-                />
-                <span
-                  className="pointer-events-none absolute bottom-3 right-3 rounded-lg px-2.5 py-1.5 text-xs text-white"
-                  style={{ background: 'rgba(27,18,32,.6)' }}
-                >
-                  {slideIndex + 1} / {heroImages.length}
-                </span>
-              </div>
-              {heroImages.length > 1 && (
-                <div className="mt-3.5 flex justify-center gap-2">
-                  {heroImages.map((img, i) => (
-                    <button
-                      key={img}
-                      type="button"
-                      onClick={() => setSlideIndex(i)}
-                      aria-label={`Show photo ${i + 1}`}
-                      aria-current={slideIndex === i}
-                      className="relative h-2 rounded-full p-0 transition-all duration-300 after:absolute after:-inset-x-1 after:-inset-y-[18px] after:content-['']"
-                      style={{
-                        width: slideIndex === i ? 24 : 8,
-                        background: slideIndex === i ? '#F9B4C2' : 'rgba(243,213,220,.45)',
-                      }}
-                    />
-                  ))}
-                </div>
-              )}
-            </div>
-          )}
         </div>
       </section>
 
       <main className="mx-auto max-w-[1100px] px-5">
-        {/* INFO CARDS */}
-        {features.length > 0 && (
-          <div className="relative mt-5 grid grid-cols-2 gap-2.5 min-[900px]:-mt-11 min-[900px]:grid-cols-4 min-[900px]:gap-4">
-            {features.map((f, i) => (
-              <div
-                key={i}
-                className="rounded-2xl bg-white p-4"
-                style={{ boxShadow: '0 8px 24px rgba(91,18,51,.08)' }}
-              >
-                <b className="block text-[15px] font-bold leading-snug">{f.title}</b>
-                <span className="text-sm leading-snug" style={{ color: '#5B6475' }}>{f.sub}</span>
-              </div>
-            ))}
-          </div>
-        )}
 
         {/* PRICING SECTION */}
         {pricingCards.length > 0 && (

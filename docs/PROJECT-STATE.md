@@ -152,11 +152,14 @@ Only the last **10 messages** of the current conversation are sent, each truncat
 - Legacy QC: 342/342 old URLs return 200, 0 title mismatches.
 - Branch pages: EN/BN switch, bilingual SEO, compact fonts, "More About Mirpur" /
   "… ব্রাঞ্চ সম্পর্কে বিস্তারিত", FAQ tabs show only their own category.
-- Branch hero now matches the service-detail hero: full-bleed `#5B1233` band from
-  under the header, text left / photo carousel right (1:1 mobile, 4:3 desktop) with
-  counter, dots and lightbox, plus four white info cards (Location, Landmark,
-  Opening Hours, Hotline) that half-overlap the band by 44px on desktop and sit
-  below it on mobile. The rest of the branch page is unchanged.
+- Service-detail hero now uses the branch-page layout: large photo carousel on the
+  left (square on mobile, content-height on desktop, rounded 28px, arrows + dots +
+  lightbox) and details on the right — category pill, H1, lead, starting price,
+  Book Appointment / WhatsApp buttons and the four feature rows (Aesthetic Result,
+  Treatment Time, Durability, Warranty) with icons. On mobile the photo sits above
+  the centred details. The old maroon band and the half-overlap info cards were
+  removed; pricing, results, reviews and FAQ sections below are unchanged. The
+  branch page itself keeps its original hero.
 - "Last Updated" is computed at render time (Nov 2026 / নভেম্বর ২০২৬, rolls over).
 - Gap-teeth image shows only for gap-teeth cost answers (verified local + live).
 - Chat: persona = তানিয়া, greeting, gap cost → image, broken tooth → no image,
@@ -638,27 +641,30 @@ images and the "More About" accordion.
 The markup and styles are scoped to `.td-footer` in `src/styles/app.css`, so
 they cannot leak into page sections.
 
-- Left blush panel `#F7C9BB`: the transparent TECH DENTAL header logo
-  (`/uploads/images/tech-dental-header-logo.webp`) with no tile, background or
-  shadow behind it, the serif "Care that doesn't hurt." headline,
-  "Emergency & Support" copy and three round icon buttons (call, WhatsApp,
-  email) using the exact Tabler outline glyphs from the mockup, painted white
-  on the crimson / green / ink tiles.
-- The footer spans the full viewport width: the blush panel is
-  `clamp(360px, 28vw, 540px)` and the columns fill the rest, with no 1200px
-  cap; the bottom bar is full width too.
+- Whole footer background is the blush `#F7C9BB` (left panel, link columns and
+  bottom bar), not white. The left column carries the transparent TECH DENTAL
+  header logo (`/uploads/images/tech-dental-header-logo.webp`) with no tile,
+  background or shadow behind it, then "Emergency & Support" copy and three
+  round icon buttons (call, WhatsApp, email) using the exact Tabler outline
+  glyphs from the mockup, painted white on the crimson / green / ink tiles.
+  The old "Care that doesn't hurt." headline was removed.
+- The footer spans the full viewport width: the left column is
+  `clamp(360px, 28vw, 540px)` and the link columns fill the rest, with no
+  1200px cap; the bottom bar is full width too.
+- On mobile/tablet the logo is centred and the stack order is: logo → Quick
+  Links → Our Branches → Popular Services → Emergency & Support → bottom bar.
 - Right side: three columns — Quick Links, Our Branches, Popular Services —
   with serif crimson headings and a 5px bar, chevron links and branch
   addresses. All four columns stack on mobile, exactly as the mockup.
 - Popular Services mirrors the header Services menu (Fillings, Fiber Bridge,
   Veneers, Scaling & Polishing, Tooth Extraction, Braces) plus Dental Implants
   and Root Canal Treatment, each linking to its service page.
-- Bottom bar `#FCFAFA`: Facebook, Patient Rights, Complaint Box, Privacy Policy,
-  Terms of Service, then the copyright line under a hairline divider.
+- Bottom bar (same blush, hairline divider): Facebook, Patient Rights,
+  Complaint Box, Privacy Policy, Terms of Service, then the copyright line.
 - Headings use a self-hosted Fraunces 600 (`/fonts/fraunces/…woff2`) to match
   the mockup; body copy stays Inter/SolaimanLipi. The optional CTA ribbon is
   still supported but stays hidden unless `show_cta_strip` is true (currently
-  false), so the footer starts exactly at the blush panel.
+  false), so the footer begins immediately after page content.
 - Verified locally at 1440px and 390px (`document.scrollWidth === innerWidth`,
   no overflow) and on 13 representative EN/BN pages: the new footer, the
   favicon logo and Popular Services are present, with no NUL bytes.

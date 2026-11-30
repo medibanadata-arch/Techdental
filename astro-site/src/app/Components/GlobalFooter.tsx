@@ -213,8 +213,8 @@ export const GlobalFooter: React.FC<GlobalFooterProps> = ({ hideCtaStrip = false
 
       <div className="td-footer">
         <div className="td-main">
-          {/* Left blush panel */}
-          <div className="td-panel">
+          {/* Left column: brand + emergency support */}
+          <div className="td-left">
             <div className="td-brand">
               {brandLogoImage ? (
                 <a href="/" className="td-brand-logo" aria-label={`${brandName} home`}>
@@ -230,33 +230,29 @@ export const GlobalFooter: React.FC<GlobalFooterProps> = ({ hideCtaStrip = false
               )}
             </div>
 
-            <h2>
-              Care that
-              <br />
-              doesn&apos;t hurt.
-            </h2>
+            <div className="td-support">
+              <h4>{supportTitle}</h4>
+              <p>{supportSubtext}</p>
 
-            <h4>{supportTitle}</h4>
-            <p>{supportSubtext}</p>
-
-            <div className="td-icons">
-              <a className="td-ib call" href={`tel:${hotline.replace(/[^0-9]/g, '')}`} aria-label="Call us">
-                <PhoneCallIcon />
-              </a>
-              {whatsapp && (
-                <a
-                  className="td-ib wa"
-                  href={`https://wa.me/${cleanWaNumber}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="WhatsApp direct help"
-                >
-                  <WhatsAppIcon />
+              <div className="td-icons">
+                <a className="td-ib call" href={`tel:${hotline.replace(/[^0-9]/g, '')}`} aria-label="Call us">
+                  <PhoneCallIcon />
                 </a>
-              )}
-              <a className="td-ib mail" href={`mailto:${email}`} aria-label="Email us">
-                <MailIcon />
-              </a>
+                {whatsapp && (
+                  <a
+                    className="td-ib wa"
+                    href={`https://wa.me/${cleanWaNumber}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="WhatsApp direct help"
+                  >
+                    <WhatsAppIcon />
+                  </a>
+                )}
+                <a className="td-ib mail" href={`mailto:${email}`} aria-label="Email us">
+                  <MailIcon />
+                </a>
+              </div>
             </div>
           </div>
 

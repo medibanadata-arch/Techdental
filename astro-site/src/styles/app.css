@@ -1268,7 +1268,7 @@ figure.wp-caption figcaption,
   --td-text: #4a3a3a;
   --td-muted: #8a7a7a;
   width: 100%;
-  background: #fff;
+  background: var(--td-blush);
   color: var(--td-text);
   font-family: 'Inter', 'SolaimanLipi', 'Segoe UI', Roboto, Arial, sans-serif;
   font-size: 15px;
@@ -1287,8 +1287,8 @@ figure.wp-caption figcaption,
 
 .td-main { display: grid; grid-template-columns: clamp(360px, 28vw, 540px) 1fr; }
 
-/* Left blush panel */
-.td-panel { background: var(--td-blush); color: #5a1f2e; padding: 44px 40px; display: flex; flex-direction: column; }
+/* Left column (brand + emergency support) */
+.td-left { color: #5a1f2e; padding: 44px 40px; display: flex; flex-direction: column; }
 .td-brand { display: flex; align-items: center; margin-bottom: 26px; }
 .td-brand-logo { display: inline-flex; align-items: center; }
 .td-brand-img { display: block; height: 56px; width: auto; max-width: 100%; background: transparent; border-radius: 0; box-shadow: none; }
@@ -1299,10 +1299,9 @@ figure.wp-caption figcaption,
   box-shadow: 0 4px 10px rgba(163, 32, 79, 0.22);
 }
 .td-brand b { font-family: 'Fraunces', Georgia, 'Times New Roman', serif; font-weight: 600; font-size: 24px; line-height: 1.1; letter-spacing: -0.01em; }
-.td-panel h2 { font-family: 'Fraunces', Georgia, 'Times New Roman', serif; font-weight: 600; font-size: 34px; line-height: 1.1; margin-bottom: 34px; letter-spacing: -0.01em; }
-.td-panel h4 { color: var(--td-crimson-dark); font-family: 'Fraunces', Georgia, 'Times New Roman', serif; font-weight: 600; font-size: 18px; display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
-.td-panel h4::before { content: ""; width: 5px; height: 18px; border-radius: 3px; background: currentColor; flex: none; }
-.td-panel p { font-size: 14px; line-height: 1.55; color: #6b3a47; margin: 0 0 18px; }
+.td-footer .td-support h4 { color: var(--td-crimson-dark); font-family: 'Fraunces', Georgia, 'Times New Roman', serif; font-weight: 600; font-size: 18px; display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+.td-footer .td-support h4::before { content: ""; width: 5px; height: 18px; border-radius: 3px; background: currentColor; flex: none; }
+.td-support p { font-size: 14px; line-height: 1.55; color: #6b3a47; margin: 0 0 18px; }
 .td-icons { display: flex; gap: 14px; }
 .td-ib {
   width: 64px; height: 64px; border-radius: 18px; display: inline-flex;
@@ -1336,7 +1335,7 @@ figure.wp-caption figcaption,
 .td-branch span { font-size: 13px; color: var(--td-muted); }
 
 /* Bottom bar */
-.td-bar { background: #fcfafa; border-top: 1px solid #eee; }
+.td-bar { background: transparent; border-top: 1px solid rgba(90, 31, 46, .14); }
 .td-bar-in {
   padding: 22px 52px 20px;
   display: flex; flex-direction: column; align-items: center; gap: 16px;
@@ -1344,14 +1343,15 @@ figure.wp-caption figcaption,
 }
 .td-bar nav { display: flex; justify-content: center; gap: 8px 24px; flex-wrap: wrap; color: var(--td-text); }
 .td-bar nav a:hover { color: var(--td-crimson); }
-.td-copy { width: 100%; padding-top: 16px; border-top: 1px solid #eee; }
+.td-copy { width: 100%; padding-top: 16px; border-top: 1px solid rgba(90, 31, 46, .14); }
 
-/* Tablet */
+/* Tablet: one column — logo, then link columns, then emergency & support */
 @media (max-width: 1000px) {
-  .td-main { grid-template-columns: 1fr; }
-  .td-panel { padding: 36px 32px; }
-  .td-panel h2 { margin-bottom: 24px; }
-  .td-body { padding: 36px 32px; }
+  .td-main { display: flex; flex-direction: column; }
+  .td-left { display: contents; }
+  .td-brand { order: 1; padding: 36px 32px 0; margin-bottom: 0; }
+  .td-body { order: 2; padding: 26px 32px 32px; }
+  .td-support { order: 3; padding: 0 32px 36px; }
   .td-cols { grid-template-columns: 1fr 1fr; }
   .td-cols > div:last-child { grid-column: 1 / -1; }
   .td-bar-in { padding: 20px 32px 18px; }
@@ -1360,8 +1360,8 @@ figure.wp-caption figcaption,
 /* Mobile */
 @media (max-width: 620px) {
   .td-cols { grid-template-columns: 1fr; gap: 28px; }
-  .td-panel { padding: 30px 22px; }
-  .td-body { padding: 30px 22px; }
-  .td-panel h2 { font-size: 30px; }
+  .td-brand { padding: 30px 22px 0; justify-content: center; }
+  .td-body { padding: 24px 22px 28px; }
+  .td-support { padding: 0 22px 30px; }
   .td-bar-in { padding: 20px 22px 18px; }
 }
