@@ -577,6 +577,35 @@ sans-serif face; the serif (Times New Roman / Lora) stack has been removed.
 - `Inter` has no Bengali glyphs and its `unicode-range` is Latin-only, so Bangla
   text continues to render in SolaimanLipi — no mixed fonts.
 
+### Service page redesign, tooth-filling mockup (30 Nov 2026)
+
+All 20 service detail pages (English and Bangla) now use the layout from the
+owner's `tooth-filling.html` mockup while keeping the existing database content,
+images and the "More About" accordion.
+
+- `src/app/Pages/Services/PublicSingle.tsx` hero is maroon `#5B1233` with a
+  pink `#F9B4C2` category eyebrow, Inter bold title, short-description lead,
+  starting price, crimson `#E11D48` Book Appointment button (still
+  `BOOKING_URL`) and teal `#0F766E` WhatsApp button.
+- The right column is a square autoplay carousel (4s, pauses on hover/touch and
+  for `prefers-reduced-motion`) built from `hero_main` + `hero_thumbs`, with
+  arrow-free dots, a photo counter, swipe support and a full-screen lightbox
+  (Esc / arrow keys / swipe / prev-next buttons). Every image keeps its
+  descriptive `alt` and `title`.
+- The four `features` render as white info cards that overlap the hero on
+  desktop; `pricing_cards` render as the mockup's image-less white list with the
+  popular row in blush `#FDE4E8` and crimson prices; `results` render as the
+  swipeable "Real cases" gallery (mobile scroll row, 3-column grid on desktop)
+  that opens the same lightbox. Case photos use `object-contain` so the printed
+  BEFORE/AFTER labels are never cropped.
+- Headings are Inter (no DM Serif import), body text stays Inter/SolaimanLipi.
+  The "More About" accordion and FAQ keep their previous markup and behaviour,
+  now aligned to the same 1100px column.
+- Verified locally with the React renderer at 1440px and 390px (via CDP device
+  emulation): `document.scrollWidth === innerWidth`, no horizontal overflow,
+  and all 40 English/Bangla service URLs return 200 with the new hero and the
+  More About section.
+
 ### Live verification (29 Nov 2026, deploy d65a5059)
 
 Checked on `https://astro-production-a6c53551.up.railway.app`:

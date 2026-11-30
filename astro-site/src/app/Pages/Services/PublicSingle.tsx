@@ -1,9 +1,6 @@
-import React, { useState, useMemo } from "react";
-import { Link, usePage } from "@inertiajs/react";
-import {
-  ChevronDown, MapPin, Clock, Award, ShieldCheck,
-  Check, ArrowRight, Phone, CalendarCheck, UserCheck, Star
-} from "lucide-react";
+import React, { useState, useMemo, useEffect, useRef } from "react";
+import { usePage } from "@inertiajs/react";
+import { ChevronDown, ChevronLeft, ChevronRight, X } from "lucide-react";
 import { TopHeader } from "@/components/TopHeader";
 import { GlobalFooter } from "@/Components/GlobalFooter";
 import Seo from "@/Components/Seo";
@@ -11,7 +8,6 @@ import { plainText } from "@/utils/plainText";
 import { imageAlt } from "@/utils/imageAlt";
 import { WHATSAPP_URL, BOOKING_URL } from "@/utils/contact";
 import type { PageProps } from '@inertiajs/core';
-import { getWebsiteTexts } from '@/data/websiteTexts';
 
 interface ServiceItem {
   id: number;
@@ -57,22 +53,6 @@ interface Props extends PageProps {
   is_bn?: boolean;
   language_urls?: { en: string; bn: string | null };
 }
-
-type TabKey = 'details' | 'doctors' | 'branches' | 'review' | 'faq';
-
-const FeatureIcon: React.FC<{ index: number; className?: string }> = ({ index, className }) => {
-  const paths = [
-    "M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z", // smile — aesthetic
-    "M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z", // clock — treatment time
-    "M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z", // shield/ribbon — durability
-    "M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z", // badge — warranty
-  ];
-  return (
-    <svg className={className || "w-4 h-4 sm:w-5 sm:h-5"} fill="none" stroke="currentColor" viewBox="0 0 24 24">
-      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d={paths[Math.min(index, paths.length - 1)]} />
-    </svg>
-  );
-};
 
 const BN_FEATURE_TITLES: Record<string, string> = {
   'Comfortable': 'আরামদায়ক',
@@ -179,15 +159,64 @@ export default function ServicesPublicSingle({
 }: Props) {
   const page = usePage();
   const siteUrl = String((page.props as any)?.site_url || 'https://techdentalcare.com').replace(/\/+$/, '');
-  const copy = getWebsiteTexts((page.props as any)?.site_settings?.website_texts);
   const isBn = Boolean(is_bn);
 
   const [selectedBranch, setSelectedBranch] = useState("");
   const [seoOpen, setSeoOpen] = useState(false);
-  const [mainImg, setMainImg] = useState<string>(
-    item?.hero_main || "https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=1000&q=80"
-  );
   const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const [slideIndex, setSlideIndex] = useState(0);
+  const [heroPaused, setHeroPaused] = useState(false);
+  const [lightbox, setLightbox] = useState<{ images: string[]; index: number } | null>(null);
+  const heroTouchX = useRef<number | null>(null);
+  const lightboxTouchX = useRef<number | null>(null);
+
+  const galleryKey = (path: string) => path
+    .split('/')
+    .pop()!
+    .toLowerCase()
+    .replace(/-\d+x\d+(?=\.[a-z0-9]+$)/, '');
+
+  const heroImages = Array.from(
+    new Map(
+      [item?.hero_main, ...(Array.isArray(item?.hero_thumbs) ? item!.hero_thumbs : [])]
+        .filter(Boolean)
+        .map((path) => [galleryKey(path as string), path as string]),
+    ).values(),
+  );
+
+  // Hero carousel autoplay, paused on hover, inside the lightbox and for
+  // visitors who prefer reduced motion.
+  useEffect(() => {
+    if (heroPaused || lightbox || heroImages.length < 2) return;
+    if (typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const timer = window.setInterval(() => {
+      setSlideIndex((prev) => (prev + 1) % heroImages.length);
+    }, 3500);
+    return () => window.clearInterval(timer);
+  }, [heroPaused, lightbox, heroImages.length]);
+
+  // Lightbox: keyboard navigation (Esc / arrows) and background scroll lock.
+  useEffect(() => {
+    if (!lightbox) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setLightbox(null);
+      if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+        setLightbox((current) => {
+          if (!current) return current;
+          const step = event.key === 'ArrowRight' ? 1 : -1;
+          return { ...current, index: (current.index + step + current.images.length) % current.images.length };
+        });
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [lightbox]);
+
   if (!item) return null;
 
   const L = isBn
@@ -272,55 +301,6 @@ export default function ServicesPublicSingle({
     ? `${shortName} এর ধরন ও মূল্য`
     : `Types of ${shortName} with prices`;
 
-  const galleryKey = (path: string) => path
-    .split('/')
-    .pop()!
-    .toLowerCase()
-    .replace(/-\d+x\d+(?=\.[a-z0-9]+$)/, '');
-
-  const displayThumbs = Array.from(
-    new Map(
-      [item.hero_main, ...(Array.isArray(item.hero_thumbs) ? item.hero_thumbs : [])]
-        .filter(Boolean)
-        .map((path) => [galleryKey(path as string), path as string]),
-    ).values(),
-  );
-
-  const tabs: { key: TabKey; label: string }[] = [
-    { key: 'details', label: L.details },
-    { key: 'doctors', label: L.doctors },
-    { key: 'branches', label: L.branches },
-    ...(reviews.length > 0 ? [{ key: 'review' as TabKey, label: L.review }] : []),
-    ...(faqs.length > 0 ? [{ key: 'faq' as TabKey, label: L.faq }] : []),
-  ];
-
-  const displayDoctors = doctors.slice(0, 2).length ? doctors.slice(0, 2) : [
-    {
-      id: 1,
-      name: "Dr. Aysha Siddika",
-      degree: "BDS, PGT (Oral & Maxillofacial Surgery)",
-      designation: "Assistant Medical Director",
-      branch: "Mirpur",
-      bmdc: "7897",
-      visiting_time: "4.00 PM – 9.00 PM",
-      experience: "8 Years",
-      specialty: "Root Canal, Aesthetic & Kids Dentistry",
-      image: "https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=600&q=80"
-    },
-    {
-      id: 2,
-      name: "Dr. Afsana Haque Joty",
-      degree: "BDS (DU), PGT (Paediatric Dentistry)",
-      designation: "Branch In Charge & Senior Surgeon",
-      branch: "Mirpur",
-      bmdc: "11071",
-      visiting_time: "4.00 PM – 8.00 PM",
-      experience: "5.5 Years",
-      specialty: "Paediatric Dentistry, Crown & Root Canal",
-      image: "https://images.unsplash.com/photo-1594824432258-0056637b77ab?auto=format&fit=crop&w=600&q=80"
-    }
-  ];
-
   const pagePath = isBn
     ? `/bn/service/${item.slug_bn || item.slug}`
     : `/service/${item.slug}`;
@@ -399,7 +379,7 @@ export default function ServicesPublicSingle({
   }, [isBn, title, shortName, pageDesc, pagePath, faqs, item, siteUrl]);
 
   return (
-    <div className="min-h-screen bg-white text-gray-800 antialiased font-sans" style={{ fontFamily: "'Inter', 'SolaimanLipi', 'Noto Sans Bengali', 'Hind Siliguri', sans-serif" }}>
+    <div className="min-h-screen antialiased" style={{ fontFamily: "'Inter', 'SolaimanLipi', 'Noto Sans Bengali', 'Hind Siliguri', sans-serif", background: '#F8F9FC', color: '#1B1220' }}>
       <Seo
         title={pageTitle}
         description={pageDesc}
@@ -423,187 +403,298 @@ export default function ServicesPublicSingle({
       />
 
       {/* HERO SECTION */}
-      <section className="w-full px-4 sm:px-8 lg:px-16 py-8 lg:py-10 mx-auto">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
-
-          {/* Left: Images */}
-          <div className="space-y-4">
-            <div className="w-full h-80 sm:h-96 md:h-[450px] rounded-3xl overflow-hidden shadow-lg bg-gray-100">
-              <img
-                src={mainImg}
-                alt={imageAlt(mainImg, `${title} at Tech Dental`)}
-                title={imageAlt(mainImg, `${title} at Tech Dental`)}
-                className="w-full h-full object-cover transition-all duration-300"
-              />
-            </div>
-
-            {displayThumbs.length > 1 && (
-              <div className="grid grid-cols-3 gap-4">
-                {displayThumbs.slice(1, 4).map((img, i) => (
-                  <div
-                    key={i}
-                    onClick={() => setMainImg(img)}
-                    className={`h-24 sm:h-32 rounded-2xl overflow-hidden cursor-pointer border-2 transition ${mainImg === img ? 'border-[#f43f5e]' : 'border-transparent hover:border-[#f43f5e]'
-                      }`}
-                  >
-                    <img
-                      src={img}
-                      alt={imageAlt(img, `${title} — treatment photo ${i + 1} at Tech Dental`)}
-                      title={imageAlt(img, `${title} — treatment photo ${i + 1} at Tech Dental`)}
-                      className="w-full h-full object-cover"
-                    />
-                  </div>
-                ))}
-              </div>
-            )}
-          </div>
-
-          {/* Right: Content */}
-          <div className="flex flex-col justify-center">
-            {item.category && (
-              <span className="inline-block bg-rose-50 text-[#8f163b] text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full mb-3 w-fit border border-rose-100">
-                {L.category}
-              </span>
-            )}
-
-            <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-gray-900 leading-tight mb-4">
+      <section
+        className="w-full px-5 pb-10 pt-7 lg:px-10 lg:pb-16 lg:pt-[72px]"
+        style={{ background: '#5B1233', color: '#fff' }}
+      >
+        <div className="mx-auto grid max-w-[1100px] grid-cols-1 gap-7 lg:grid-cols-[1.1fr_.9fr] lg:items-center lg:gap-14">
+          <div>
+            <p className="m-0 text-[13px] font-bold uppercase tracking-[0.08em]" style={{ color: '#F9B4C2' }}>
+              {L.category}
+            </p>
+            <h1
+              className="mb-3.5 mt-2.5 font-bold leading-[1.05] tracking-[-0.01em]"
+              style={{ fontSize: 'clamp(34px, 5.6vw, 58px)' }}
+            >
               {title}
             </h1>
-
-            <div className="flex items-baseline gap-2 mb-6">
-              <span className="text-3xl sm:text-4xl font-bold text-[#e11d48]">
-                {item.price || "৳ 35,000"}
-              </span>
-              <span className="text-gray-500 text-sm font-medium">
-                {isBn ? L.startingPrice : (item.price_suffix || "Starting Price")}
+            <p className="mb-5 max-w-[460px] text-[17px] leading-relaxed" style={{ color: '#F3D5DC' }}>
+              {shortDesc || `Advanced ${shortName || 'dental care'} with modern equipment and specialist dentists at Tech Dental, Dhaka.`}
+            </p>
+            <div className="mb-6 flex items-baseline gap-2.5">
+              <b className="font-bold leading-none" style={{ fontSize: 'clamp(34px, 5vw, 46px)' }}>
+                {item.price || '৳ 35,000'}
+              </b>
+              <span className="text-sm" style={{ color: '#F3D5DC' }}>
+                {isBn ? L.startingPrice : (item.price_suffix || L.startingPrice)}
               </span>
             </div>
-
-            {(isBn || !detailsLead) && (
-              <p className="text-gray-600 mb-8 leading-relaxed">
-                {shortDesc || "A titanium implant replaces the root of a missing tooth and holds a natural-looking crown. It feels, looks and works like your own tooth, with no need to grind down healthy neighbours."}
-              </p>
-            )}
-
-            {/* Features Grid */}
-            {features.length > 0 && (
-              <div className="grid grid-cols-2 gap-2 sm:gap-4 mb-10">
-                {features.map((f, i) => (
-                  <div key={i} className="flex items-center gap-2 sm:gap-4 p-2.5 sm:p-4 rounded-2xl border border-gray-100 bg-gray-50/50">
-                    <div className="bg-[#ffe4e6] p-1.5 sm:p-2 rounded-full text-[#e11d48] shrink-0">
-                      <FeatureIcon index={i} />
-                    </div>
-                    <div>
-                      <p className="font-semibold text-gray-900 text-[12px] sm:text-sm leading-tight">{f.title}</p>
-                      <p className="text-[10px] sm:text-xs text-gray-500 mt-0.5 sm:mt-1 leading-tight">{f.sub}</p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            )}
-
-            {/* Buttons */}
-            <div className="flex flex-col sm:flex-row gap-4">
+            <div className="flex flex-wrap gap-2.5">
               <a
                 href={BOOKING_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex-1 bg-[#e11d48] hover:bg-[#be123c] text-white font-semibold py-3.5 px-6 rounded-xl shadow-md transition flex justify-center items-center gap-2 cursor-pointer"
+                className="inline-flex min-h-[52px] flex-1 items-center justify-center rounded-full px-7 text-base font-bold text-white transition hover:brightness-110 sm:flex-none"
+                style={{ background: '#E11D48' }}
               >
-                <CalendarCheck size={18} />
-                <span>{L.book}</span>
+                {L.book}
               </a>
-
               <a
                 href={WHATSAPP_URL}
                 target="_blank"
-                rel="noreferrer"
-                className="flex-1 bg-[#128C7E] hover:bg-[#075E54] text-white font-semibold py-3.5 px-6 rounded-xl shadow-md transition flex justify-center items-center gap-2"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-[52px] flex-1 items-center justify-center rounded-full px-7 text-base font-bold text-white transition hover:brightness-110 sm:flex-none"
+                style={{ background: '#0F766E' }}
               >
-                <Phone size={18} />
-                <span>{L.whatsapp}</span>
+                {L.whatsapp}
               </a>
             </div>
           </div>
+
+          {heroImages.length > 0 && (
+            <div
+              className="mx-auto w-full max-w-[460px] lg:mx-0 lg:ml-auto"
+              aria-roledescription="carousel"
+              aria-label={`${title} photos`}
+            >
+              <div
+                className="relative w-full cursor-zoom-in overflow-hidden rounded-xl"
+                style={{ aspectRatio: '1 / 1', background: '#7F1D45' }}
+                onMouseEnter={() => setHeroPaused(true)}
+                onMouseLeave={() => setHeroPaused(false)}
+                onTouchStart={(event) => {
+                  heroTouchX.current = event.touches[0].clientX;
+                  setHeroPaused(true);
+                }}
+                onTouchEnd={(event) => {
+                  if (heroTouchX.current !== null) {
+                    const delta = event.changedTouches[0].clientX - heroTouchX.current;
+                    if (Math.abs(delta) > 40) {
+                      setSlideIndex((prev) => (prev + (delta < 0 ? 1 : -1) + heroImages.length) % heroImages.length);
+                    }
+                  }
+                  heroTouchX.current = null;
+                  setHeroPaused(false);
+                }}
+              >
+                <div
+                  className="flex h-full"
+                  style={{
+                    transform: `translateX(-${slideIndex * 100}%)`,
+                    transition: 'transform .6s cubic-bezier(.2,.7,.2,1)',
+                  }}
+                >
+                  {heroImages.map((img, i) => (
+                    <img
+                      key={img}
+                      src={img}
+                      alt={imageAlt(img, `${title} — treatment photo ${i + 1} at Tech Dental`)}
+                      title={imageAlt(img, `${title} — treatment photo ${i + 1} at Tech Dental`)}
+                      className="h-full w-full flex-none object-cover"
+                      loading={i === 0 ? 'eager' : 'lazy'}
+                    />
+                  ))}
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setLightbox({ images: heroImages, index: slideIndex })}
+                  className="absolute inset-0 h-full w-full cursor-zoom-in"
+                  aria-label={`Enlarge ${title} photo`}
+                />
+                <span
+                  className="pointer-events-none absolute bottom-3 right-3 rounded-lg px-2.5 py-1.5 text-xs text-white"
+                  style={{ background: 'rgba(27,18,32,.6)' }}
+                >
+                  {slideIndex + 1} / {heroImages.length} · Tap to enlarge
+                </span>
+              </div>
+              {heroImages.length > 1 && (
+                <div className="mt-3.5 flex justify-center gap-2">
+                  {heroImages.map((img, i) => (
+                    <button
+                      key={img}
+                      type="button"
+                      onClick={() => setSlideIndex(i)}
+                      aria-label={`Show photo ${i + 1}`}
+                      aria-current={slideIndex === i}
+                      className="relative h-2 rounded-full p-0 transition-all duration-300 after:absolute after:-inset-x-1 after:-inset-y-[18px] after:content-['']"
+                      style={{
+                        width: slideIndex === i ? 24 : 8,
+                        background: slideIndex === i ? '#F9B4C2' : 'rgba(243,213,220,.45)',
+                      }}
+                    />
+                  ))}
+                </div>
+              )}
+            </div>
+          )}
         </div>
       </section>
 
-      {/* PRICING SECTION */}
-      {pricingCards.length > 0 && (
-        <section className="bg-gray-50 py-8 lg:py-10 border-y border-gray-200">
-          <div className="w-full px-4 sm:px-8 lg:px-16 mx-auto">
-            <div className="text-left md:text-center max-w-3xl mx-auto mb-8">
-              <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">
-                {pricingHeading}
-              </h2>
-            </div>
+      <main className="mx-auto max-w-[1100px] px-5 pb-6">
+        {/* INFO CARDS */}
+        {features.length > 0 && (
+          <div className="relative mt-5 grid grid-cols-2 gap-2.5 lg:-mt-9 lg:grid-cols-4 lg:gap-4">
+            {features.map((f, i) => (
+              <div
+                key={i}
+                className="rounded-2xl bg-white p-4"
+                style={{ boxShadow: '0 8px 24px rgba(91,18,51,.08)' }}
+              >
+                <b className="block text-[15px] font-bold leading-snug">{f.title}</b>
+                <span className="text-sm leading-snug" style={{ color: '#5B6475' }}>{f.sub}</span>
+              </div>
+            ))}
+          </div>
+        )}
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        {/* PRICING SECTION */}
+        {pricingCards.length > 0 && (
+          <>
+            <h2
+              className="mb-4 mt-11 text-center font-bold leading-tight"
+              style={{ fontSize: 'clamp(28px, 4vw, 40px)' }}
+            >
+              {pricingHeading}
+            </h2>
+            <div
+              className="mx-auto max-w-[800px] overflow-hidden rounded-[20px] bg-white"
+              style={{ boxShadow: '0 8px 24px rgba(91,18,51,.08)' }}
+            >
               {pricingCards.map((card, i) => (
                 <div
                   key={i}
-                  className={`bg-white rounded-3xl p-8 shadow-sm flex flex-col relative ${card.popular ? 'border-2 border-[#f43f5e]' : 'border border-gray-100'
-                    }`}
+                  className="flex items-center justify-between gap-3 border-b px-5 py-5 last:border-b-0 lg:px-7 lg:py-6"
+                  style={{
+                    borderColor: '#F1E2E6',
+                    background: card.popular ? '#FDE4E8' : undefined,
+                  }}
                 >
-                  {card.popular && (
-                    <div className="absolute -top-3 left-8 bg-[#ffe4e6] text-[#e11d48] text-xs font-bold px-3 py-1 rounded-full z-10">
-                      {L.popular}
-                    </div>
-                  )}
-
-                  <div className="w-full aspect-[4/3] mb-6 rounded-2xl overflow-hidden bg-white border border-gray-100 shrink-0 flex items-center justify-center mt-2">
-                    <img
-                      src={card.img}
-                      alt={imageAlt(card.img, `${card.title} — ${title} at Tech Dental`)}
-                      title={imageAlt(card.img, `${card.title} — ${title} at Tech Dental`)}
-                      className="w-full h-full object-contain"
-                    />
+                  <div>
+                    <b className="text-[17px] font-bold">{card.title}</b>
+                    {card.popular && (
+                      <small className="block text-xs font-bold" style={{ color: '#BE123C' }}>{L.popular}</small>
+                    )}
+                    {card.note && (
+                      <small className="block text-xs font-semibold" style={{ color: '#5B6475' }}>{card.note}</small>
+                    )}
                   </div>
-
-                  <h3 className="text-xl font-bold text-gray-900 mb-6">{card.title}</h3>
-
-                  <div className="mb-8 flex-grow">
-                    <div className="flex items-baseline gap-1">
-                      <span className="text-3xl font-bold text-[#e11d48]">{card.price}</span>
-                    </div>
-                    {card.note ? <span className="text-gray-500 text-sm">{card.note}</span> : null}
-                  </div>
+                  <span className="whitespace-nowrap text-2xl font-bold lg:text-[26px]" style={{ color: '#BE123C' }}>
+                    {card.price}
+                  </span>
                 </div>
               ))}
             </div>
-          </div>
-        </section>
-      )}
+          </>
+        )}
 
-      {/* RESULTS SECTION */}
-      {results.length > 0 && (
-        <section className="pt-8 pb-3 bg-white">
-          <div className="w-full px-4 sm:px-8 lg:px-16 mx-auto">
-            <div className="text-center mb-6">
-              <h2 className="text-3xl sm:text-4xl font-bold text-gray-900">{L.results}</h2>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 mb-2">
+        {/* RESULTS SECTION */}
+        {results.length > 0 && (
+          <>
+            <h2
+              className="mb-4 mt-11 font-bold leading-tight"
+              style={{ fontSize: 'clamp(28px, 4vw, 40px)' }}
+            >
+              {L.results}
+            </h2>
+            <div
+              className="-mx-5 flex gap-3 overflow-x-auto px-5 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:mx-0 lg:grid lg:grid-cols-3 lg:gap-6 lg:overflow-visible lg:px-0"
+              style={{ scrollSnapType: 'x mandatory' }}
+            >
               {results.map((img, i) => (
-                <div key={i} className="group">
-                  <div className="w-full aspect-square rounded-2xl overflow-hidden bg-white border border-gray-100 relative flex items-center justify-center">
-                    <img
-                      src={img}
-                      alt={imageAlt(img, `${title} before and after result ${i + 1} at Tech Dental`)}
-                      title={imageAlt(img, `${title} before and after result ${i + 1} at Tech Dental`)}
-                      className="w-full h-full object-contain"
-                    />
-                  </div>
-                </div>
+                <button
+                  key={i}
+                  type="button"
+                  onClick={() => setLightbox({ images: results, index: i })}
+                  className="relative aspect-[4/3] w-[min(280px,80%)] flex-none cursor-zoom-in overflow-hidden rounded-[20px] lg:w-auto"
+                  style={{ background: '#FDE4E8', scrollSnapAlign: 'start' }}
+                  aria-label={`Enlarge ${title} real case ${i + 1}`}
+                >
+                  <img
+                    src={img}
+                    alt={imageAlt(img, `${title} before and after result ${i + 1} at Tech Dental`)}
+                    title={imageAlt(img, `${title} before and after result ${i + 1} at Tech Dental`)}
+                    className="h-full w-full object-contain"
+                    loading="lazy"
+                  />
+                </button>
               ))}
             </div>
+          </>
+        )}
+      </main>
+
+      {/* LIGHTBOX */}
+      {lightbox && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Photo viewer"
+          className="fixed inset-0 z-[100] flex items-center justify-center px-3 pb-12 pt-14"
+          style={{ background: 'rgba(27,18,32,.92)' }}
+          onClick={(event) => {
+            if (event.target === event.currentTarget) setLightbox(null);
+          }}
+        >
+          <img
+            src={lightbox.images[lightbox.index]}
+            alt={imageAlt(lightbox.images[lightbox.index], `${title} — enlarged photo ${lightbox.index + 1} at Tech Dental`)}
+            title={imageAlt(lightbox.images[lightbox.index], `${title} — enlarged photo ${lightbox.index + 1} at Tech Dental`)}
+            className="max-h-full max-w-full rounded-lg object-contain"
+            style={{ touchAction: 'pan-y' }}
+            onClick={(event) => event.stopPropagation()}
+            onTouchStart={(event) => { lightboxTouchX.current = event.touches[0].clientX; }}
+            onTouchEnd={(event) => {
+              if (lightboxTouchX.current === null) return;
+              const delta = event.changedTouches[0].clientX - lightboxTouchX.current;
+              if (Math.abs(delta) > 40) {
+                setLightbox((current) => current
+                  ? { ...current, index: (current.index + (delta < 0 ? 1 : -1) + current.images.length) % current.images.length }
+                  : current);
+              }
+              lightboxTouchX.current = null;
+            }}
+          />
+          <button
+            type="button"
+            onClick={() => setLightbox(null)}
+            className="absolute right-2.5 top-2.5 flex h-12 w-12 items-center justify-center rounded-full text-white transition hover:bg-white/25"
+            style={{ background: 'rgba(255,255,255,.14)' }}
+            aria-label="Close photo viewer"
+          >
+            <X size={24} />
+          </button>
+          <button
+            type="button"
+            onClick={() => setLightbox((current) => current
+              ? { ...current, index: (current.index - 1 + current.images.length) % current.images.length }
+              : current)}
+            className="absolute left-2.5 top-1/2 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full text-white transition hover:bg-white/25"
+            style={{ background: 'rgba(255,255,255,.14)' }}
+            aria-label="Previous photo"
+          >
+            <ChevronLeft size={28} />
+          </button>
+          <button
+            type="button"
+            onClick={() => setLightbox((current) => current
+              ? { ...current, index: (current.index + 1) % current.images.length }
+              : current)}
+            className="absolute right-2.5 top-1/2 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full text-white transition hover:bg-white/25"
+            style={{ background: 'rgba(255,255,255,.14)' }}
+            aria-label="Next photo"
+          >
+            <ChevronRight size={28} />
+          </button>
+          <div className="absolute bottom-3.5 left-0 right-0 text-center text-sm" style={{ color: '#F3D5DC' }}>
+            {lightbox.index + 1} / {lightbox.images.length}
           </div>
-        </section>
+        </div>
       )}
 
       {/* SEO CONTENT SECTION (Tabbed Accordion) */}
-      <section className="pt-1 pb-6 sm:pb-8 bg-white">
-        <div className="w-full px-4 sm:px-8 lg:px-16 mx-auto">
+      <section className="mt-10 pb-10">
+        <div className="mx-auto w-full max-w-[1100px] px-5">
           <div className="w-full bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden">
 
             {/* Accordion Toggle Header */}
