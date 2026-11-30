@@ -556,7 +556,8 @@ already accepted by the handler). "Load Clinic Template" fills both boxes.
 labelled sections of the Gemini system prompt, and the admin "Test Live AI"
 button posts both. Existing single-field rows are auto-split at the
 "২. নলেজ বেইজ" heading in the UI, and the live row was migrated in the database
-(instructions 2,173 chars, knowledge base 6,659 chars).
+(instructions 2,173 chars, knowledge base 6,659 chars). The blue "Tip" banner and
+the red YouTube-suggestion guide were removed from the tab at the owner's request.
 
 ### Sans-serif English typography (30 Nov 2026)
 
