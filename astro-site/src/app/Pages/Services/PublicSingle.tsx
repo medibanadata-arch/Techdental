@@ -1,12 +1,12 @@
 import React, { useState, useMemo, useEffect, useRef } from "react";
 import { usePage } from "@inertiajs/react";
-import { ChevronDown, ChevronLeft, ChevronRight, X, Sparkles, Clock, ShieldCheck, BadgeCheck } from "lucide-react";
+import { ChevronDown, ChevronLeft, ChevronRight, X, Sparkles, Clock, ShieldCheck, BadgeCheck, Tag } from "lucide-react";
 import { TopHeader } from "@/components/TopHeader";
 import { GlobalFooter } from "@/Components/GlobalFooter";
 import Seo from "@/Components/Seo";
 import { plainText } from "@/utils/plainText";
 import { imageAlt } from "@/utils/imageAlt";
-import { WHATSAPP_URL, BOOKING_URL } from "@/utils/contact";
+import { HOTLINE, WHATSAPP_URL, BOOKING_URL } from "@/utils/contact";
 import type { PageProps } from '@inertiajs/core';
 
 /** One icon per hero feature row, in the order the four features are shown. */
@@ -408,12 +408,6 @@ export default function ServicesPublicSingle({
       };
 
   const title = isBn ? (item.title_bn || item.title) : item.title;
-  const shortDesc = isBn
-    ? (item.short_desc_bn || item.meta_desc_bn || item.short_desc)
-    : item.short_desc;
-  // First complete sentence only: keeps the hero lead to the mockup's two
-  // lines without cutting a sentence in half.
-  const leadSentence = (String(shortDesc || '').trim().match(/^[^.!?।]*[.!?।]?/)?.[0] || '').trim();
   const detailsHeading = isBn
     ? (item.details_heading_bn || `${title} সম্পর্কে আরও জানুন`)
     : (item.details_heading || `More About ${title}`);
@@ -568,10 +562,10 @@ export default function ServicesPublicSingle({
 
       {/* HERO SECTION — branch-page layout: photo left, details right */}
       <section className="w-full px-5 pb-9 pt-4 min-[900px]:px-10 min-[900px]:pb-16 min-[900px]:pt-10">
-        <div className="mx-auto grid max-w-[1100px] grid-cols-1 gap-6 min-[900px]:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] min-[900px]:items-start min-[900px]:gap-14">
+        <div className="mx-auto grid max-w-[1100px] grid-cols-1 gap-6 min-[900px]:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] min-[900px]:items-stretch min-[900px]:gap-14">
           {/* Photo carousel */}
           <div
-            className="relative aspect-square overflow-hidden rounded-3xl bg-[#F8E9EE] min-[900px]:aspect-[7/5]"
+            className="relative aspect-square overflow-hidden rounded-3xl bg-[#F8E9EE] min-[900px]:aspect-auto min-[900px]:h-full"
             aria-roledescription="carousel"
             aria-label={`${title} photos`}
             onMouseEnter={() => setHeroPaused(true)}
@@ -650,7 +644,7 @@ export default function ServicesPublicSingle({
           </div>
 
           {/* Details */}
-          <div className="max-[899px]:text-center min-[900px]:self-center">
+          <div className="max-[899px]:text-center min-[900px]:self-start">
             <span
               className="inline-flex items-center rounded-full px-3.5 py-[7px] text-[12px] font-bold uppercase tracking-[0.06em]"
               style={{ background: '#FBF1F4', color: '#8B1538', border: '1px solid #F1DFE6' }}
@@ -658,75 +652,83 @@ export default function ServicesPublicSingle({
               {heroEyebrow}
             </span>
             <h1
-              className="mb-3 mt-3 font-semibold leading-[1.06] tracking-[-0.01em]"
+              className="mb-0 mt-3 font-semibold leading-[1.06] tracking-[-0.01em]"
               style={{ fontSize: 'clamp(34px, 8.5vw, 58px)', color: '#1B1620' }}
             >
               {heroTitle}
             </h1>
-            <p
-              className="m-0 max-w-[500px] text-[15px] leading-relaxed max-[899px]:mx-auto min-[900px]:text-[17px]"
-              style={{ color: '#5B6475' }}
-            >
-              {leadSentence || `Advanced ${shortName || 'dental care'} with modern equipment and specialist dentists at Tech Dental, Dhaka.`}
-            </p>
-            <div className="mt-4 flex items-baseline gap-2.5 max-[899px]:justify-center">
-              <b className="font-bold leading-none" style={{ fontSize: 'clamp(30px, 4vw, 40px)', color: '#8B1538' }}>
-                {item.price || '৳ 35,000'}
-              </b>
-              <span className="text-sm" style={{ color: '#6B6573' }}>
-                {isBn ? L.startingPrice : (item.price_suffix || L.startingPrice)}
-              </span>
-            </div>
-            <div className="mt-5 flex flex-wrap gap-2.5">
+            <div className="mt-5 flex flex-wrap gap-3 max-[640px]:gap-2.5">
               <a
-                href={BOOKING_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex h-[52px] flex-1 items-center justify-center gap-2.5 rounded-2xl border border-[#8B1538] bg-[#8B1538] px-6 text-[15px] font-semibold text-white transition hover:-translate-y-px hover:border-[#6E102C] hover:bg-[#6E102C] min-[640px]:flex-none"
+                href={`tel:${HOTLINE}`}
+                aria-label={isBn ? 'কল করুন' : 'Call us'}
+                className="inline-flex h-[52px] items-center justify-center gap-2.5 whitespace-nowrap rounded-2xl border border-[#E3DDE0] bg-white px-6 text-[15px] font-medium text-[#1B1B22] transition hover:-translate-y-px hover:border-[#8B1538] hover:text-[#8B1538] max-[640px]:min-w-0 max-[640px]:flex-1 max-[640px]:px-0"
               >
-                <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <rect x="3" y="4" width="18" height="17" rx="3" />
-                  <path d="M8 2v4M16 2v4M3 10h18M9 15l2 2 4-4" />
+                <svg viewBox="0 0 24 24" className="h-5 w-5 flex-none" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M5 4h4l2 5l-2.5 1.5a11 11 0 0 0 5 5l1.5 -2.5l5 2v4a2 2 0 0 1 -2 2a16 16 0 0 1 -15 -15a2 2 0 0 1 2 -2" />
+                  <path d="M15 7a2 2 0 0 1 2 2" />
+                  <path d="M15 3a6 6 0 0 1 6 6" />
                 </svg>
-                <span className="min-[640px]:hidden">{isBn ? 'বুক করুন' : 'Book'}</span>
-                <span className="hidden min-[640px]:inline">{isBn ? 'অ্যাপয়েন্টমেন্ট নিন' : 'Book Appointment'}</span>
+                <span className="max-[640px]:sr-only">{isBn ? 'কল' : 'Call'}</span>
               </a>
               <a
                 href={WHATSAPP_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-[52px] flex-1 items-center justify-center gap-2.5 rounded-2xl border border-[#E3DDE0] bg-white px-6 text-[15px] font-medium text-[#1B1B22] transition hover:-translate-y-px hover:border-[#25D366] hover:text-[#128C4A] min-[640px]:flex-none"
+                aria-label={L.whatsapp}
+                className="inline-flex h-[52px] items-center justify-center gap-2.5 whitespace-nowrap rounded-2xl border border-[#E3DDE0] bg-white px-6 text-[15px] font-medium text-[#1B1B22] transition hover:-translate-y-px hover:border-[#25D366] hover:text-[#128C4A] max-[640px]:min-w-0 max-[640px]:flex-1 max-[640px]:px-0"
               >
-                <svg viewBox="0 0 24 24" className="h-5 w-5" fill="currentColor" style={{ color: '#25D366' }} aria-hidden="true">
+                <svg viewBox="0 0 24 24" className="h-5 w-5 flex-none" fill="currentColor" style={{ color: '#25D366' }} aria-hidden="true">
                   <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
                 </svg>
-                {L.whatsapp}
+                <span className="max-[640px]:sr-only">{L.whatsapp}</span>
+              </a>
+              <a
+                href={BOOKING_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={isBn ? 'অ্যাপয়েন্টমেন্ট নিন' : 'Book Appointment'}
+                className="inline-flex h-[52px] items-center justify-center gap-2.5 whitespace-nowrap rounded-2xl border border-[#8B1538] bg-[#8B1538] px-6 text-[15px] font-semibold text-white transition hover:-translate-y-px hover:border-[#6E102C] hover:bg-[#6E102C] max-[640px]:min-w-0 max-[640px]:flex-1 max-[640px]:px-0"
+              >
+                <svg viewBox="0 0 24 24" className="h-5 w-5 flex-none" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="17" rx="3" />
+                  <path d="M8 2v4M16 2v4M3 10h18M9 15l2 2 4-4" />
+                </svg>
+                <span className="max-[640px]:sr-only">{isBn ? 'বুক করুন' : 'Book'}</span>
               </a>
             </div>
-            {features.length > 0 && (
-              <ul className="mt-5 list-none border-t p-0 text-left" style={{ borderColor: '#E8E6EC' }}>
-                {features.map((f, i) => {
-                  const Icon = (FeatureIcons[i % FeatureIcons.length] || FeatureIcons[0]) as React.ComponentType<{ size?: number; strokeWidth?: number; className?: string; style?: React.CSSProperties }>;
-                  return (
-                    <li
-                      key={`${f.title}-${i}`}
-                      className="flex gap-3.5 border-b py-4"
-                      style={{ borderColor: '#E8E6EC' }}
-                    >
-                      <Icon size={22} strokeWidth={1.8} className="mt-0.5 flex-none" style={{ color: '#8A1538' }} />
-                      <div className="min-w-0 flex-1">
-                        <div className="text-[13px] font-semibold" style={{ color: '#6B6573' }}>
-                          {f.title}
-                        </div>
-                        <div className="text-[16px] font-bold leading-snug" style={{ color: '#1B1620' }}>
-                          {f.sub}
-                        </div>
+            <ul className="mt-[22px] list-none border-t p-0 text-left" style={{ borderColor: '#E8E6EC' }}>
+              <li className="flex gap-3.5 border-b py-4" style={{ borderColor: '#E8E6EC' }}>
+                <Tag size={22} strokeWidth={1.8} className="mt-0.5 flex-none" style={{ color: '#8A1538' }} />
+                <div className="min-w-0 flex-1">
+                  <div className="text-[13px] font-semibold" style={{ color: '#6B6573' }}>
+                    {isBn ? L.startingPrice : (item.price_suffix || L.startingPrice)}
+                  </div>
+                  <div className="text-[16px] font-bold leading-snug" style={{ color: '#1B1620' }}>
+                    {item.price || '৳ 35,000'}
+                  </div>
+                </div>
+              </li>
+              {features.map((f, i) => {
+                const Icon = (FeatureIcons[i % FeatureIcons.length] || FeatureIcons[0]) as React.ComponentType<{ size?: number; strokeWidth?: number; className?: string; style?: React.CSSProperties }>;
+                return (
+                  <li
+                    key={`${f.title}-${i}`}
+                    className="flex gap-3.5 border-b py-4"
+                    style={{ borderColor: '#E8E6EC' }}
+                  >
+                    <Icon size={22} strokeWidth={1.8} className="mt-0.5 flex-none" style={{ color: '#8A1538' }} />
+                    <div className="min-w-0 flex-1">
+                      <div className="text-[13px] font-semibold" style={{ color: '#6B6573' }}>
+                        {f.title}
                       </div>
-                    </li>
-                  );
-                })}
-              </ul>
-            )}
+                      <div className="text-[16px] font-bold leading-snug" style={{ color: '#1B1620' }}>
+                        {f.sub}
+                      </div>
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
           </div>
         </div>
       </section>

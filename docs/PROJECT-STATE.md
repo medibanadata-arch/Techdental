@@ -152,14 +152,16 @@ Only the last **10 messages** of the current conversation are sent, each truncat
 - Legacy QC: 342/342 old URLs return 200, 0 title mismatches.
 - Branch pages: EN/BN switch, bilingual SEO, compact fonts, "More About Mirpur" /
   "… ব্রাঞ্চ সম্পর্কে বিস্তারিত", FAQ tabs show only their own category.
-- Service-detail hero now uses the branch-page layout: large photo carousel on the
-  left (square on mobile, 7:5 landscape on desktop like the branch hero, rounded
-  28px, arrows + dots + lightbox) and details on the right — category pill, H1, lead, starting price,
-  Book Appointment / WhatsApp buttons and the four feature rows (Aesthetic Result,
-  Treatment Time, Durability, Warranty) with icons. On mobile the photo sits above
-  the centred details. The old maroon band and the half-overlap info cards were
-  removed; pricing, results, reviews and FAQ sections below are unchanged. The
-  branch page itself keeps its original hero.
+- Service-detail hero now matches the branch-page hero exactly: large photo
+  carousel on the left (square on mobile, stretched to the full hero height on
+  desktop exactly like the branch photo, rounded 28px, arrows + dots + lightbox)
+  and details on the right — category pill, H1, one row of Call / WhatsApp /
+  Book buttons (icon-only, equal-width on mobile), then the same icon list with
+  Starting Price first followed by the four feature rows (Aesthetic Result,
+  Treatment Time, Durability, Warranty). On mobile the photo sits above the
+  centred details. The old maroon band, hero lead paragraph, large price block
+  and half-overlap info cards were removed; pricing, results, reviews and FAQ
+  below are unchanged. The branch page itself keeps its original hero.
 - "Last Updated" is computed at render time (Nov 2026 / নভেম্বর ২০২৬, rolls over).
 - Gap-teeth image shows only for gap-teeth cost answers (verified local + live).
 - Chat: persona = তানিয়া, greeting, gap cost → image, broken tooth → no image,
