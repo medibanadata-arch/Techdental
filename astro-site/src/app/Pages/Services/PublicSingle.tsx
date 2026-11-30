@@ -568,10 +568,10 @@ export default function ServicesPublicSingle({
 
       {/* HERO SECTION — branch-page layout: photo left, details right */}
       <section className="w-full px-5 pb-9 pt-4 min-[900px]:px-10 min-[900px]:pb-16 min-[900px]:pt-10">
-        <div className="mx-auto grid max-w-[1100px] grid-cols-1 gap-6 min-[900px]:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] min-[900px]:items-stretch min-[900px]:gap-14">
+        <div className="mx-auto grid max-w-[1100px] grid-cols-1 gap-6 min-[900px]:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] min-[900px]:items-start min-[900px]:gap-14">
           {/* Photo carousel */}
           <div
-            className="relative aspect-square overflow-hidden rounded-3xl bg-[#F8E9EE] min-[900px]:aspect-auto min-[900px]:h-full"
+            className="relative aspect-square overflow-hidden rounded-3xl bg-[#F8E9EE] min-[900px]:aspect-[7/5]"
             aria-roledescription="carousel"
             aria-label={`${title} photos`}
             onMouseEnter={() => setHeroPaused(true)}

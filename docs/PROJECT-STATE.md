@@ -153,8 +153,8 @@ Only the last **10 messages** of the current conversation are sent, each truncat
 - Branch pages: EN/BN switch, bilingual SEO, compact fonts, "More About Mirpur" /
   "… ব্রাঞ্চ সম্পর্কে বিস্তারিত", FAQ tabs show only their own category.
 - Service-detail hero now uses the branch-page layout: large photo carousel on the
-  left (square on mobile, content-height on desktop, rounded 28px, arrows + dots +
-  lightbox) and details on the right — category pill, H1, lead, starting price,
+  left (square on mobile, 7:5 landscape on desktop like the branch hero, rounded
+  28px, arrows + dots + lightbox) and details on the right — category pill, H1, lead, starting price,
   Book Appointment / WhatsApp buttons and the four feature rows (Aesthetic Result,
   Treatment Time, Durability, Warranty) with icons. On mobile the photo sits above
   the centred details. The old maroon band and the half-overlap info cards were
@@ -651,16 +651,17 @@ they cannot leak into page sections.
 - The footer spans the full viewport width: the left column is
   `clamp(360px, 28vw, 540px)` and the link columns fill the rest, with no
   1200px cap; the bottom bar is full width too.
-- On mobile/tablet the logo is centred and the stack order is: logo → Quick
-  Links → Our Branches → Popular Services → Emergency & Support → bottom bar.
+- On mobile/tablet the logo stays left-aligned and the stack order is: logo →
+  Quick Links → Our Branches → Popular Services → Emergency & Support → bottom
+  bar.
 - Right side: three columns — Quick Links, Our Branches, Popular Services —
   with serif crimson headings and a 5px bar, chevron links and branch
   addresses. All four columns stack on mobile, exactly as the mockup.
 - Popular Services mirrors the header Services menu (Fillings, Fiber Bridge,
   Veneers, Scaling & Polishing, Tooth Extraction, Braces) plus Dental Implants
   and Root Canal Treatment, each linking to its service page.
-- Bottom bar (same blush, hairline divider): Facebook, Patient Rights,
-  Complaint Box, Privacy Policy, Terms of Service, then the copyright line.
+- Bottom bar on silver `#D9D9D9` with a hairline divider: Facebook, Patient
+  Rights, Complaint Box, Privacy Policy, Terms of Service, then the copyright.
 - Headings use a self-hosted Fraunces 600 (`/fonts/fraunces/…woff2`) to match
   the mockup; body copy stays Inter/SolaimanLipi. The optional CTA ribbon is
   still supported but stays hidden unless `show_cta_strip` is true (currently

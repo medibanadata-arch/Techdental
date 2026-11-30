@@ -1335,7 +1335,7 @@ figure.wp-caption figcaption,
 .td-branch span { font-size: 13px; color: var(--td-muted); }
 
 /* Bottom bar */
-.td-bar { background: transparent; border-top: 1px solid rgba(90, 31, 46, .14); }
+.td-bar { background: #d9d9d9; border-top: 1px solid rgba(90, 31, 46, .14); }
 .td-bar-in {
   padding: 22px 52px 20px;
   display: flex; flex-direction: column; align-items: center; gap: 16px;
@@ -1360,7 +1360,7 @@ figure.wp-caption figcaption,
 /* Mobile */
 @media (max-width: 620px) {
   .td-cols { grid-template-columns: 1fr; gap: 28px; }
-  .td-brand { padding: 30px 22px 0; justify-content: center; }
+  .td-brand { padding: 30px 22px 0; }
   .td-body { padding: 24px 22px 28px; }
   .td-support { padding: 0 22px 30px; }
   .td-bar-in { padding: 20px 22px 18px; }
