@@ -643,12 +643,17 @@ images and the "More About" accordion.
 The markup and styles are scoped to `.td-footer` in `src/styles/app.css`, so
 they cannot leak into page sections.
 
-- Whole footer background is the blush `#F7C9BB` (left panel, link columns and
-  bottom bar), not white. The left column carries the transparent TECH DENTAL
-  header logo (`/uploads/images/tech-dental-header-logo.webp`) with no tile,
-  background or shadow behind it, then "Emergency & Support" copy and three
-  round icon buttons (call, WhatsApp, email) using the exact Tabler outline
-  glyphs from the mockup, painted white on the crimson / green / ink tiles.
+- Footer palette is driven by CSS variables on `.td-footer`: `--footer-bg`
+  `#6B0F2A`, `--footer-bottom-bg` `#4F0A20`, `--footer-text` `#FFFFFF`,
+  `--footer-accent` `#F8C9BD`, `--footer-divider` `rgba(255,255,255,.14)`.
+  The whole footer is deep maroon with pure-white text (no gray/opacity on
+  text); section headings keep a 5px peach bar and link chevrons are peach.
+- The left column carries the transparent TECH DENTAL header logo
+  (`/uploads/images/tech-dental-header-logo.webp`) with no tile, background or
+  shadow behind it; the maroon logo is turned white with
+  `filter: brightness(0) invert(1)`. Below it: "Emergency & Support" copy and
+  three icon buttons — phone and WhatsApp are peach `#F8C9BD` tiles with maroon
+  icons, mail is transparent with a 1px peach border and peach icon.
   The old "Care that doesn't hurt." headline was removed.
 - The footer spans the full viewport width: the left column is
   `clamp(360px, 28vw, 540px)` and the link columns fill the rest, with no
@@ -657,13 +662,15 @@ they cannot leak into page sections.
   Quick Links → Our Branches → Popular Services → Emergency & Support → bottom
   bar.
 - Right side: three columns — Quick Links, Our Branches, Popular Services —
-  with serif crimson headings and a 5px bar, chevron links and branch
+  with white serif headings, peach chevron links and white branch names and
   addresses. All four columns stack on mobile, exactly as the mockup.
 - Popular Services mirrors the header Services menu (Fillings, Fiber Bridge,
   Veneers, Scaling & Polishing, Tooth Extraction, Braces) plus Dental Implants
   and Root Canal Treatment, each linking to its service page.
-- Bottom bar on silver `#D9D9D9` with a hairline divider: Facebook, Patient
-  Rights, Complaint Box, Privacy Policy, Terms of Service, then the copyright.
+- Bottom bar on `#4F0A20` with a `rgba(255,255,255,.14)` divider: Facebook,
+  Patient Rights, Complaint Box, Privacy Policy, Terms of Service, then the
+  copyright, all white.
+- Link hover turns the label peach `#F8C9BD` with a subtle underline.
 - Headings use a self-hosted Fraunces 600 (`/fonts/fraunces/…woff2`) to match
   the mockup; body copy stays Inter/SolaimanLipi. The optional CTA ribbon is
   still supported but stays hidden unless `show_cta_strip` is true (currently
