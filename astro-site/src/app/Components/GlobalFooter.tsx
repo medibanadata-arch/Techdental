@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link, usePage } from '@inertiajs/react';
-import { PhoneCall, Mail, ChevronRight, Sparkles, Calendar, ArrowRight, Phone } from 'lucide-react';
+import { Sparkles, Calendar, ArrowRight, Phone } from 'lucide-react';
 
 import { HOTLINE_DISPLAY, WHATSAPP, WHATSAPP_INTL, BOOKING_URL, resolveBookingUrl } from '@/utils/contact';
 
@@ -21,11 +21,50 @@ interface GlobalFooterProps {
   customSettings?: any; // For live preview in backend
 }
 
-/** WhatsApp glyph (lucide has no brand icons). */
-const WhatsAppIcon: React.FC<{ className?: string }> = ({ className }) => (
-  <svg className={className} viewBox="0 0 448 512" fill="currentColor" aria-hidden="true">
-    <path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z" />
+/**
+ * Tabler outline icons (the exact glyphs used in the owner's footer mockup),
+ * inlined so the footer does not depend on an icon webfont CDN.
+ */
+const TablerIcon: React.FC<{ children: React.ReactNode }> = ({ children }) => (
+  <svg
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth={2}
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+  >
+    {children}
   </svg>
+);
+
+const PhoneCallIcon: React.FC = () => (
+  <TablerIcon>
+    <path d="M5 4h4l2 5l-2.5 1.5a11 11 0 0 0 5 5l1.5 -2.5l5 2v4a2 2 0 0 1 -2 2a16 16 0 0 1 -15 -15a2 2 0 0 1 2 -2" />
+    <path d="M15 7a2 2 0 0 1 2 2" />
+    <path d="M15 3a6 6 0 0 1 6 6" />
+  </TablerIcon>
+);
+
+const WhatsAppIcon: React.FC = () => (
+  <TablerIcon>
+    <path d="M3 21l1.65 -3.8a9 9 0 1 1 3.4 2.9l-5.05 .9" />
+    <path d="M9 10a.5 .5 0 0 0 1 0v-1a.5 .5 0 0 0 -1 0v1a5 5 0 0 0 5 5h1a.5 .5 0 0 0 0 -1h-1a.5 .5 0 0 0 0 1" />
+  </TablerIcon>
+);
+
+const MailIcon: React.FC = () => (
+  <TablerIcon>
+    <path d="M3 7a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-10z" />
+    <path d="M3 7l9 6l9 -6" />
+  </TablerIcon>
+);
+
+const ChevronRightIcon: React.FC = () => (
+  <TablerIcon>
+    <path d="M9 6l6 6l-6 6" />
+  </TablerIcon>
 );
 
 export const GlobalFooter: React.FC<GlobalFooterProps> = ({ hideCtaStrip = false, className = '', customSettings }) => {
@@ -40,7 +79,8 @@ export const GlobalFooter: React.FC<GlobalFooterProps> = ({ hideCtaStrip = false
 
   const brandName = footerSettings.brand_name || siteSettings?.company_name || 'Tech Dental';
   const brandLogoText = footerSettings.brand_logo_text || 'TD';
-  const brandLogoImage = footerSettings.brand_logo_image || '/favicon-192x192.png';
+  // The transparent TECH DENTAL header logo: no tile, no background, no shadow.
+  const brandLogoImage = footerSettings.brand_logo_image || siteSettings?.header_logo || '/uploads/images/tech-dental-header-logo.webp';
 
   const hotline = footerSettings.hotline || siteSettings?.contact_phone || HOTLINE_DISPLAY;
   const whatsapp = footerSettings.whatsapp || WHATSAPP;
@@ -177,17 +217,17 @@ export const GlobalFooter: React.FC<GlobalFooterProps> = ({ hideCtaStrip = false
           <div className="td-panel">
             <div className="td-brand">
               {brandLogoImage ? (
-                <img
-                  src={brandLogoImage}
-                  alt={`${brandName} logo`}
-                  title={`${brandName} logo`}
-                  className="h-12 w-12 rounded-xl object-cover"
-                  style={{ boxShadow: '0 4px 10px rgba(163, 32, 79, 0.22)' }}
-                />
+                <a href="/" className="td-brand-logo" aria-label={`${brandName} home`}>
+                  <img
+                    src={brandLogoImage}
+                    alt={`${brandName} logo`}
+                    title={`${brandName} logo`}
+                    className="td-brand-img"
+                  />
+                </a>
               ) : (
                 <div className="td-logo">{brandLogoText}</div>
               )}
-              <b>{brandName}</b>
             </div>
 
             <h2>
@@ -201,7 +241,7 @@ export const GlobalFooter: React.FC<GlobalFooterProps> = ({ hideCtaStrip = false
 
             <div className="td-icons">
               <a className="td-ib call" href={`tel:${hotline.replace(/[^0-9]/g, '')}`} aria-label="Call us">
-                <PhoneCall strokeWidth={2.2} />
+                <PhoneCallIcon />
               </a>
               {whatsapp && (
                 <a
@@ -215,7 +255,7 @@ export const GlobalFooter: React.FC<GlobalFooterProps> = ({ hideCtaStrip = false
                 </a>
               )}
               <a className="td-ib mail" href={`mailto:${email}`} aria-label="Email us">
-                <Mail strokeWidth={2.2} />
+                <MailIcon />
               </a>
             </div>
           </div>
@@ -231,7 +271,7 @@ export const GlobalFooter: React.FC<GlobalFooterProps> = ({ hideCtaStrip = false
                       {renderLink(
                         link,
                         <>
-                          <ChevronRight strokeWidth={2.6} />
+                          <ChevronRightIcon />
                           <span>{link.label}</span>
                         </>
                       )}
@@ -272,7 +312,7 @@ export const GlobalFooter: React.FC<GlobalFooterProps> = ({ hideCtaStrip = false
                       {renderLink(
                         link,
                         <>
-                          <ChevronRight strokeWidth={2.6} />
+                          <ChevronRightIcon />
                           <span>{link.label}</span>
                         </>
                       )}

@@ -633,10 +633,14 @@ images and the "More About" accordion.
 The markup and styles are scoped to `.td-footer` in `src/styles/app.css`, so
 they cannot leak into page sections.
 
-- Left blush panel `#F7C9BB`: favicon logo (`/favicon-192x192.png`, rounded,
-  falls back to `brand_logo_image` when configured), brand name, the serif
-  "Care that doesn't hurt." headline, "Emergency & Support" copy and three
-  round icon buttons (call, WhatsApp, email).
+- Left blush panel `#F7C9BB`: the transparent TECH DENTAL header logo
+  (`/uploads/images/tech-dental-header-logo.webp`) with no tile, background or
+  shadow behind it, the serif "Care that doesn't hurt." headline,
+  "Emergency & Support" copy and three round icon buttons (call, WhatsApp,
+  email) using the exact Tabler outline glyphs from the mockup.
+- The footer spans the full viewport width: the blush panel is
+  `clamp(360px, 28vw, 540px)` and the columns fill the rest, with no 1200px
+  cap; the bottom bar is full width too.
 - Right side: three columns — Quick Links, Our Branches, Popular Services —
   with serif crimson headings and a 5px bar, chevron links and branch
   addresses. All four columns stack on mobile, exactly as the mockup.
