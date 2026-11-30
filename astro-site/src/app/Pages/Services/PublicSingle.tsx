@@ -565,10 +565,10 @@ export default function ServicesPublicSingle({
 
       {/* HERO SECTION */}
       <section
-        className="w-full px-5 pb-10 pt-7 min-[900px]:px-10 min-[900px]:pb-16 min-[900px]:pt-[72px]"
+        className="w-full px-5 pb-10 pt-0 min-[900px]:px-10 min-[900px]:pb-16 min-[900px]:pt-[72px]"
         style={{ background: '#5B1233', color: '#fff' }}
       >
-        <div className="mx-auto grid max-w-[1100px] grid-cols-1 gap-7 min-[900px]:grid-cols-[1.1fr_.9fr] min-[900px]:items-center min-[900px]:gap-14">
+        <div className="mx-auto grid max-w-[1100px] grid-cols-1 gap-7 min-[900px]:grid-cols-[1.1fr_.9fr] min-[900px]:items-center min-[900px]:gap-14 min-[1200px]:grid-cols-[1fr_1.35fr] min-[1200px]:gap-8">
           <div className="order-2 min-[900px]:order-1">
             <p className="m-0 text-[13px] font-bold uppercase tracking-[0.08em]" style={{ color: '#F9B4C2' }}>
               {heroEyebrow}
@@ -622,7 +622,7 @@ export default function ServicesPublicSingle({
               aria-label={`${title} photos`}
             >
               <div
-                className="relative aspect-[4/3] w-full cursor-zoom-in overflow-hidden rounded-none min-[900px]:rounded-xl"
+                className="relative aspect-[4/3] w-full cursor-zoom-in overflow-hidden rounded-none min-[900px]:rounded-xl min-[1200px]:aspect-[16/9]"
                 onMouseEnter={() => setHeroPaused(true)}
                 onMouseLeave={() => setHeroPaused(false)}
                 onTouchStart={(event) => {
@@ -697,7 +697,7 @@ export default function ServicesPublicSingle({
       <main className="mx-auto max-w-[1100px] px-5">
         {/* INFO CARDS */}
         {features.length > 0 && (
-          <div className="relative mt-5 grid grid-cols-2 gap-2.5 min-[900px]:mt-0 min-[900px]:grid-cols-4 min-[900px]:gap-4">
+          <div className="relative mt-5 grid grid-cols-2 gap-2.5 min-[900px]:-mt-11 min-[900px]:grid-cols-4 min-[900px]:gap-4">
             {features.map((f, i) => (
               <div
                 key={i}
@@ -769,7 +769,7 @@ export default function ServicesPublicSingle({
                   key={i}
                   type="button"
                   onClick={() => setLightbox({ images: results, index: i })}
-                  className="relative aspect-[4/3] w-[min(280px,80%)] flex-none cursor-zoom-in overflow-hidden rounded-[20px] min-[900px]:w-auto"
+                  className="relative aspect-[4/3] w-[min(330px,86%)] flex-none cursor-zoom-in overflow-hidden rounded-[20px] min-[900px]:w-auto"
                   style={{ background: '#FDE4E8', scrollSnapAlign: 'start' }}
                   aria-label={`Enlarge ${title} real case ${i + 1}`}
                 >

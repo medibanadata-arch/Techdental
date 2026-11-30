@@ -599,11 +599,18 @@ images and the "More About" accordion.
   that opens the same lightbox. Case photos use a fixed 4:3 frame with
   `object-cover`, so the tile is full-bleed with no blush side gaps (extreme
   edges may crop).
-- Desktop hero image fills the right column as a 4:3 landscape (no 460px cap);
-  on mobile the hero image is full-bleed edge to edge in the same 4:3 frame,
-  with no maroon gutter or frame colour around it, followed by dots, eyebrow,
-  title, price, buttons and info cards. The hero counter shows only `n / total`
-  (no "Tap to enlarge").
+- Desktop hero image is the large 16:9 block from the owner's marked screenshot:
+  from 1200px the hero grid is `1fr / 1.35fr` with a 32px gap, so the image is
+  about 613px wide instead of 470px. Between 900px and 1199px it keeps the 4:3
+  frame. On mobile the hero image is full-bleed edge to edge in a 4:3 frame with
+  no top padding (it starts directly under the header) and no maroon gutter,
+  followed by dots, eyebrow, title, price, buttons and info cards. The hero
+  counter shows only `n / total` (no "Tap to enlarge").
+- On desktop the four info cards overlap the hero by 44px (`-mt-11`), so roughly
+  half of each card sits on the maroon and half on the white section below;
+  mobile keeps them fully below the hero.
+- "Real cases" cards are 4:3 and larger on mobile (`min(330px, 86vw)`); the
+  desktop gallery keeps three equal 4:3 columns.
 - Info-card sub-labels are shortened for display only (`7–10 Years`, `Natural
   Tooth Color`, `1-Year Guarantee`, Bangla equivalents) through
   `SHORT_FEATURE_SUBS` / `BN_SHORT_FEATURE_SUBS`; the database keeps the full
