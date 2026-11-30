@@ -500,409 +500,175 @@ export default function BranchPublicShow({ branch, gallery = [], doctors = [], s
       {/* Main Full Width Responsive Content */}
       <main className="w-full px-3.5 sm:px-6 md:px-8 lg:px-12 xl:px-16 mt-4 sm:mt-6 pb-6 sm:pb-8">
 
-                {/* Scoped CSS — branch hero & address (from supplied Jatrabari design) */}
-        <style>{`
-          .bs-page {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 0;
-            width: 100%;
-            margin-bottom: 4px;
-          }
-          .bs-arch {
-            position: relative;
-            overflow: hidden;
-            aspect-ratio: 1 / 1;
-            background: #F8E9EE;
-            border-radius: 28px;
-          }
-          .bs-track {
-            position: absolute;
-            inset: 0;
-            display: flex;
-            transition: transform .5s cubic-bezier(.22, 1, .36, 1);
-            will-change: transform;
-          }
-          .bs-slide {
-            flex: 0 0 100%;
-            height: 100%;
-            padding: 0;
-            border: 0;
-            background: none;
-            cursor: zoom-in;
-            display: block;
-          }
-          .bs-slide img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-          }
-          .bs-nav {
-            position: absolute;
-            top: 50%;
-            transform: translateY(-50%);
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            display: grid;
-            place-items: center;
-            background: rgba(255,255,255,.94);
-            color: #1B1620;
-            z-index: 3;
-            border: 0;
-            cursor: pointer;
-            box-shadow: 0 4px 14px rgba(20,6,12,.16);
-            transition: transform .15s, background .15s;
-          }
-          .bs-nav:hover {
-            background: #fff;
-            transform: translateY(-50%) scale(1.06);
-          }
-          .bs-nav.p { left: 14px; }
-          .bs-nav.n { right: 14px; }
-          .bs-dots {
-            position: absolute;
-            left: 50%;
-            bottom: 16px;
-            transform: translateX(-50%);
-            display: flex;
-            gap: 6px;
-            z-index: 3;
-            pointer-events: none;
-          }
-          .bs-dots i {
-            width: 7px;
-            height: 7px;
-            border-radius: 9px;
-            background: rgba(255,255,255,.6);
-            transition: width .25s, background .25s;
-          }
-          .bs-dots i.on {
-            width: 20px;
-            background: #fff;
-          }
-          .bs-info {
-            text-align: center;
-            margin-top: 22px;
-          }
-          .bs-status {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            background: #E3F5EC;
-            color: #1E8E5A;
-            font-weight: 700;
-            font-size: 13px;
-            padding: 7px 13px;
-            border-radius: 99px;
-          }
-          .bs-status i {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background: currentColor;
-            box-shadow: 0 0 0 4px rgba(30,142,90,.14);
-          }
-          .bs-status.closed {
-            background: #FBF0D9;
-            color: #8A5A00;
-          }
-          .bs-status.closed i {
-            box-shadow: 0 0 0 4px rgba(138,90,0,.12);
-          }
-          .bs-h1 {
-            font-family: 'Inter', 'SolaimanLipi', sans-serif;
-            font-weight: 600;
-            font-size: clamp(34px, 8.5vw, 58px);
-            line-height: 1.06;
-            margin: 12px 0 0;
-            letter-spacing: -.01em;
-            color: #1B1620;
-          }
-          .bs-actions {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-            margin: 20px 0 0;
-            padding: 0;
-            list-style: none;
-          }
-          .bs-actions > li { display: contents; }
-          .bs-act {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            height: 52px;
-            padding: 0 24px;
-            border-radius: 16px;
-            border: 1px solid #E3DDE0;
-            background: #fff;
-            color: #1B1B22;
-            font: 500 15px/1 Inter, system-ui, sans-serif;
-            letter-spacing: .1px;
-            text-decoration: none;
-            cursor: pointer;
-            white-space: nowrap;
-            -webkit-tap-highlight-color: transparent;
-            transition: transform .18s ease, border-color .18s ease, background .18s ease, color .18s ease;
-          }
-          .bs-act svg {
-            width: 20px;
-            height: 20px;
-            flex: none;
-            stroke: currentColor;
-            fill: none;
-            stroke-width: 1.8;
-            stroke-linecap: round;
-            stroke-linejoin: round;
-          }
-          .bs-act:hover { transform: translateY(-1px); border-color: #8B1538; color: #8B1538; }
-          .bs-act:active { transform: scale(.97); }
-          .bs-act:focus-visible { outline: 2px solid #8B1538; outline-offset: 3px; }
-          .bs-act.wa svg { color: #25D366; }
-          .bs-act.wa:hover svg { color: #25D366; }
-          .bs-act.wa:hover { border-color: #25D366; color: #128C4A; }
-          .bs-act svg.fill { fill: currentColor; stroke: none; }
-          .bs-act.book { background: #8B1538; border-color: #8B1538; color: #fff; }
-          .bs-act.book:hover { background: #6E102C; border-color: #6E102C; color: #fff; }
-          @media (max-width: 640px) {
-            .bs-actions { gap: 10px; }
-            .bs-act { flex: 1 1 0; min-width: 0; padding: 0; }
-            .bs-act .bs-act-label {
-              position: absolute;
-              width: 1px;
-              height: 1px;
-              margin: -1px;
-              padding: 0;
-              overflow: hidden;
-              clip: rect(0 0 0 0);
-              white-space: nowrap;
-              border: 0;
-            }
-          }
-          .bs-list {
-            list-style: none;
-            padding: 0;
-            margin: 22px 0 0;
-            border-top: 1px solid #E8E6EC;
-            text-align: left;
-          }
-          .bs-list > li {
-            display: flex;
-            gap: 14px;
-            padding: 18px 0;
-            border-bottom: 1px solid #E8E6EC;
-          }
-          .bs-lead {
-            color: #8A1538;
-            width: 22px;
-            height: 22px;
-            margin-top: 2px;
-            flex: none;
-          }
-          .bs-grow {
-            flex: 1;
-            min-width: 0;
-          }
-          .bs-lbl {
-            color: #6B6573;
-            font-size: 13px;
-            font-weight: 600;
-          }
-          .bs-addr {
-            font-weight: 700;
-            font-size: 16px;
-            color: #1B1620;
-            line-height: 1.4;
-          }
-          .bs-sub {
-            color: #6B6573;
-            font-size: 14px;
-            margin-top: 2px;
-          }
-          .bs-shifts {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin-top: 12px;
-          }
-          .bs-shift {
-            display: inline-flex;
-            align-items: center;
-            gap: 7px;
-            background: #FBF1F4;
-            border: 1px solid #F1DFE6;
-            border-radius: 12px;
-            padding: 6px 11px;
-          }
-          .bs-shift em {
-            font-style: normal;
-            font-size: 9.5px;
-            font-weight: 800;
-            letter-spacing: .07em;
-            text-transform: uppercase;
-            color: #A16B7E;
-          }
-          .bs-shift strong {
-            font-family: 'Inter', 'SolaimanLipi', 'Noto Sans Bengali', 'Hind Siliguri', sans-serif;
-            font-size: 14px;
-            font-weight: 800;
-            line-height: 1.2;
-            white-space: nowrap;
-            color: #1B1620;
-            letter-spacing: -.01em;
-          }
-          @media (min-width: 900px) {
-            .bs-page {
-              grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
-              gap: 56px;
-              align-items: stretch;
-              margin-top: 6px;
-            }
-            .bs-arch {
-              position: sticky;
-              top: 24px;
-              aspect-ratio: auto;
-            }
-            .bs-info {
-              text-align: left;
-              margin-top: 0;
-              max-width: none;
-              justify-self: stretch;
-            }
-            .bs-actions { margin-top: 26px; }
-            .bs-nav.p { left: 18px; }
-            .bs-nav.n { right: 18px; }
-          }
-          @media (max-width: 899px) {
-            .bs-nav { display: none; }
-            .bs-arch { border-radius: 24px; }
-          }
-          @media (max-width: 480px) {
-            .bs-info { margin-top: 20px; }
-            .bs-shift { padding: 5px 9px; }
-            .bs-shift strong { font-size: 13px; }
-          }
-        `}</style>
+        {/* 1. HERO — same layout as the service detail hero */}
+        <section
+          className="-mx-3.5 -mt-4 bg-[#5B1233] px-5 pb-10 pt-0 sm:-mx-6 sm:-mt-6 md:-mx-8 lg:-mx-12 xl:-mx-16 min-[900px]:px-10 min-[900px]:pb-16 min-[900px]:pt-[72px]"
+          style={{ background: '#5B1233', color: '#fff' }}
+          aria-label={`${branchName} photos and details`}
+        >
+          <div className="mx-auto grid max-w-[1100px] grid-cols-1 gap-7 min-[900px]:grid-cols-[1.1fr_.9fr] min-[900px]:items-center min-[900px]:gap-14 min-[1200px]:grid-cols-[1fr_1.35fr] min-[1200px]:gap-8">
+            <div className="order-2 min-[900px]:order-1">
+              <p className="m-0 text-[13px] font-bold uppercase tracking-[0.08em]" style={{ color: '#F9B4C2' }}>
+                {isBn ? 'শাখা' : 'Branch'} · {cleanBranch}
+              </p>
+              <h1
+                className="mb-3.5 mt-2.5 font-bold leading-[1.05] tracking-[-0.01em]"
+                style={{ fontSize: 'clamp(34px, 5.6vw, 58px)' }}
+              >
+                {branchName}
+              </h1>
+              <div className="mb-5 hidden max-w-[460px] min-[900px]:block">
+                <p className="text-[17px] leading-relaxed" style={{ color: '#F3D5DC' }}>
+                  {addressMain}
+                </p>
+              </div>
+              <div className="mb-6">
+                <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
+                  <b className="font-bold leading-none" style={{ fontSize: 'clamp(20px, 3vw, 28px)' }}>
+                    {workingDaysShort}
+                  </b>
+                  <span className="text-sm" style={{ color: '#F3D5DC' }}>
+                    {branchShifts.map((s) => `${s.displayStart} – ${s.displayEnd}`).join(' · ') || eveningHours}
+                  </span>
+                </div>
+                <span
+                  className="mt-3 inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-bold"
+                  style={{ background: 'rgba(255,255,255,.12)' }}
+                >
+                  <i
+                    className="h-2 w-2 rounded-full"
+                    style={{ background: branchStatus.isOpenNow ? '#22C55E' : '#F9B4C2' }}
+                  />
+                  {statusPill}
+                </span>
+              </div>
+              <div className="flex flex-wrap gap-2.5">
+                <a
+                  href={bookingUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-[52px] flex-1 items-center justify-center rounded-full px-4 text-base font-bold text-white transition hover:brightness-110 min-[900px]:flex-none min-[900px]:px-7"
+                  style={{ background: '#E11D48' }}
+                >
+                  <span className="min-[900px]:hidden">{isBn ? 'বুক করুন' : 'Book'}</span>
+                  <span className="hidden min-[900px]:inline">{bookLabel}</span>
+                </a>
+                <a
+                  href={waUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-[52px] flex-1 items-center justify-center rounded-full px-4 text-base font-bold text-white transition hover:brightness-110 min-[900px]:flex-none min-[900px]:px-7"
+                  style={{ background: '#0F766E' }}
+                >
+                  {whatsappLabel}
+                </a>
+              </div>
+            </div>
 
-                {/* 1. HERO + BRANCH ADDRESS (Jatrabari design, DB-driven for all branches) */}
-        <section className="bs-page" aria-label={`${branchName} photos and details`}>
-          <div className="bs-arch">
             <div
-              className="bs-track"
-              style={{ transform: `translateX(-${activeSlide * 100}%)` }}
-              onTouchStart={handleTouchStart}
-              onTouchEnd={handleTouchEnd}
+              className="order-1 -mx-5 min-[900px]:order-2 min-[900px]:mx-0"
+              aria-roledescription="carousel"
+              aria-label={`${branchName} photos`}
             >
-              {galleryImages.map((src, i) => (
+              <div
+                className="relative aspect-square w-full cursor-zoom-in overflow-hidden rounded-none min-[900px]:aspect-[4/3] min-[900px]:rounded-xl"
+                onTouchStart={handleTouchStart}
+                onTouchEnd={handleTouchEnd}
+              >
+                <div
+                  className="flex h-full"
+                  style={{
+                    transform: `translateX(-${activeSlide * 100}%)`,
+                    transition: 'transform .6s cubic-bezier(.2,.7,.2,1)',
+                  }}
+                >
+                  {galleryImages.map((src, i) => (
+                    <img
+                      key={`${src}-${i}`}
+                      src={src}
+                      alt={galleryAlt(i)}
+                      title={galleryAlt(i)}
+                      className="h-full w-full flex-none object-cover"
+                      loading={i === 0 ? 'eager' : 'lazy'}
+                    />
+                  ))}
+                </div>
                 <button
                   type="button"
-                  key={`${src}-${i}`}
-                  className="bs-slide"
-                  onClick={() => openLightbox(i)}
-                  aria-label={`Open photo ${i + 1} of ${galleryImages.length}`}
-                  tabIndex={i === activeSlide ? 0 : -1}
+                  onClick={() => openLightbox(activeSlide)}
+                  className="absolute inset-0 h-full w-full cursor-zoom-in"
+                  aria-label={`Enlarge ${branchName} photo`}
+                />
+                <span
+                  className="pointer-events-none absolute bottom-3 right-3 rounded-lg px-2.5 py-1.5 text-xs text-white"
+                  style={{ background: 'rgba(27,18,32,.6)' }}
                 >
-                  <img
-                    src={src}
-                    alt={galleryAlt(i)}
-                    title={galleryAlt(i)}
-                    loading={i === 0 ? 'eager' : 'lazy'}
-                  />
-                </button>
-              ))}
-            </div>
-
-            <button type="button" className="bs-nav p" onClick={prevSlide} aria-label="Previous photo">
-              <ChevronLeft size={20} />
-            </button>
-            <button type="button" className="bs-nav n" onClick={nextSlide} aria-label="Next photo">
-              <ChevronRight size={20} />
-            </button>
-
-            <div className="bs-dots" aria-hidden="true">
-              {galleryImages.map((_, k) => (
-                <i key={k} className={k === activeSlide ? 'on' : ''} />
-              ))}
+                  {activeSlide + 1} / {galleryImages.length}
+                </span>
+              </div>
+              {galleryImages.length > 1 && (
+                <div className="mt-3.5 flex justify-center gap-2">
+                  {galleryImages.map((src, i) => (
+                    <button
+                      key={`${src}-dot-${i}`}
+                      type="button"
+                      onClick={() => setActiveSlide(i)}
+                      aria-label={`Show photo ${i + 1}`}
+                      aria-current={activeSlide === i}
+                      className="relative h-2 rounded-full p-0 transition-all duration-300 after:absolute after:-inset-x-1 after:-inset-y-[18px] after:content-['']"
+                      style={{
+                        width: activeSlide === i ? 24 : 8,
+                        background: activeSlide === i ? '#F9B4C2' : 'rgba(243,213,220,.45)',
+                      }}
+                    />
+                  ))}
+                </div>
+              )}
             </div>
           </div>
-
-          <section className="bs-info" aria-label="Branch address and opening hours">
-            <span className={`bs-status ${branchStatus.isOpenNow ? '' : 'closed'}`}>
-              <i />
-              <span>{statusPill}</span>
-            </span>
-
-            <h1 className="bs-h1">{branch?.short_name || branch?.name || `${cleanBranch} Branch`}</h1>
-
-            <ul className="bs-actions">
-              <li>
-                <a className="bs-act" href={`tel:${hotline}`} aria-label={callLabel} title={callLabel}>
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z" /></svg>
-                  <span className="bs-act-label">{callLabel}</span>
-                </a>
-              </li>
-              <li>
-                <a className="bs-act" href={mapUrl} target="_blank" rel="noopener noreferrer" aria-label={directionsLabel} title={directionsLabel}>
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l18-8-8 18-2-8-8-2z" /></svg>
-                  <span className="bs-act-label">{directionsLabel}</span>
-                </a>
-              </li>
-              <li>
-                <a className="bs-act wa" href={waUrl} target="_blank" rel="noopener noreferrer" aria-label={whatsappLabel} title={whatsappLabel}>
-                  <svg className="fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" /></svg>
-                  <span className="bs-act-label">{whatsappLabel}</span>
-                </a>
-              </li>
-              <li>
-                <a href={bookingUrl} target="_blank" rel="noopener noreferrer" className="bs-act book" aria-label={bookLabel} title={bookLabel}>
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="3" /><path d="M8 2v4M16 2v4M3 10h18M9 15l2 2 4-4" /></svg>
-                  <span className="bs-act-label">{bookLabel}</span>
-                </a>
-              </li>
-            </ul>
-
-            <ul className="bs-list">
-              <li>
-                <MapPin size={22} className="bs-lead" />
-                <div className="bs-grow">
-                  <div className="bs-lbl">Location</div>
-                  <div className="bs-addr">{addressMain}</div>
-                  {addressSub && <div className="bs-sub">{addressSub}</div>}
-                </div>
-              </li>
-
-              {landmarkText && (
-                <li>
-                  <Building2 size={22} className="bs-lead" />
-                  <div className="bs-grow">
-                    <div className="bs-lbl">Landmark</div>
-                    <div className="bs-addr">{landmarkText}</div>
-                  </div>
-                </li>
-              )}
-
-              <li>
-                <Clock size={22} className="bs-lead" />
-                <div className="bs-grow">
-                  <div className="bs-lbl">Opening hours</div>
-                  <div className="bs-sub">{workingDays}</div>
-
-                  <div className="bs-shifts">
-                    {branchShifts.map((s, i) => (
-                      <span className="bs-shift" key={`${s.openMinutes}-${i}`}>
-                        <em>{shiftLabelOf(s.openMinutes)}</em>
-                        <strong>{s.displayStart} – {s.displayEnd}</strong>
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              </li>
-            </ul>
-          </section>
         </section>
+
+        {/* BRANCH INFO CARDS — half-overlap the hero on desktop, below it on mobile */}
+        <div className="-mx-3.5 px-5 sm:-mx-6 sm:px-6 md:-mx-8 md:px-8 lg:-mx-12 lg:px-12 xl:-mx-16 xl:px-16">
+          <div className="relative z-10 mx-auto grid max-w-[1100px] grid-cols-2 gap-2.5 max-[899px]:mt-5 min-[900px]:-mt-11 min-[900px]:grid-cols-4 min-[900px]:gap-4">
+            <div className="rounded-2xl bg-white p-4" style={{ boxShadow: '0 8px 24px rgba(91,18,51,.08)' }}>
+              <b className="block text-[15px] font-bold leading-snug">{isBn ? 'লোকেশন' : 'Location'}</b>
+              <span className="block text-sm leading-snug" style={{ color: '#5B6475' }}>
+                {addressMain}
+              </span>
+            </div>
+            <a
+              href={mapUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-2xl bg-white p-4"
+              style={{ boxShadow: '0 8px 24px rgba(91,18,51,.08)' }}
+            >
+              <b className="block text-[15px] font-bold leading-snug">{isBn ? 'ল্যান্ডমার্ক' : 'Landmark'}</b>
+              <span className="block text-sm leading-snug" style={{ color: '#5B6475' }}>
+                {landmarkText || directionsLabel}
+              </span>
+            </a>
+            <div className="rounded-2xl bg-white p-4" style={{ boxShadow: '0 8px 24px rgba(91,18,51,.08)' }}>
+              <b className="block text-[15px] font-bold leading-snug">{isBn ? 'খোলার সময়' : 'Opening Hours'}</b>
+              <span className="block text-sm leading-snug" style={{ color: '#5B6475' }}>
+                {workingDaysShort}
+                {branchShifts.length > 0 && ` · ${branchShifts.map((s) => `${s.displayStart} – ${s.displayEnd}`).join(' · ')}`}
+              </span>
+            </div>
+            <a
+              href={`tel:${hotline}`}
+              className="rounded-2xl bg-white p-4"
+              style={{ boxShadow: '0 8px 24px rgba(91,18,51,.08)' }}
+            >
+              <b className="block text-[15px] font-bold leading-snug">{isBn ? 'হটলাইন' : 'Hotline'}</b>
+              <span className="block text-sm leading-snug" style={{ color: '#5B6475' }}>
+                {hotline}
+              </span>
+            </a>
+          </div>
+        </div>
+
 
         {/* 4. Main Body Content (Doctors, Services, Reviews) */}
         <div className="w-full flex flex-col gap-6 mt-6">

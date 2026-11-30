@@ -152,6 +152,11 @@ Only the last **10 messages** of the current conversation are sent, each truncat
 - Legacy QC: 342/342 old URLs return 200, 0 title mismatches.
 - Branch pages: EN/BN switch, bilingual SEO, compact fonts, "More About Mirpur" /
   "… ব্রাঞ্চ সম্পর্কে বিস্তারিত", FAQ tabs show only their own category.
+- Branch hero now matches the service-detail hero: full-bleed `#5B1233` band from
+  under the header, text left / photo carousel right (1:1 mobile, 4:3 desktop) with
+  counter, dots and lightbox, plus four white info cards (Location, Landmark,
+  Opening Hours, Hotline) that half-overlap the band by 44px on desktop and sit
+  below it on mobile. The rest of the branch page is unchanged.
 - "Last Updated" is computed at render time (Nov 2026 / নভেম্বর ২০২৬, rolls over).
 - Gap-teeth image shows only for gap-teeth cost answers (verified local + live).
 - Chat: persona = তানিয়া, greeting, gap cost → image, broken tooth → no image,
