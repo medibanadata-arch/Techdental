@@ -637,7 +637,8 @@ they cannot leak into page sections.
   (`/uploads/images/tech-dental-header-logo.webp`) with no tile, background or
   shadow behind it, the serif "Care that doesn't hurt." headline,
   "Emergency & Support" copy and three round icon buttons (call, WhatsApp,
-  email) using the exact Tabler outline glyphs from the mockup.
+  email) using the exact Tabler outline glyphs from the mockup, painted white
+  on the crimson / green / ink tiles.
 - The footer spans the full viewport width: the blush panel is
   `clamp(360px, 28vw, 540px)` and the columns fill the rest, with no 1200px
   cap; the bottom bar is full width too.

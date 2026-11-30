@@ -1309,6 +1309,8 @@ figure.wp-caption figcaption,
   align-items: center; justify-content: center; color: #fff;
   box-shadow: 0 3px 0 rgba(0, 0, 0, 0.14); transition: transform .15s ease;
 }
+.td-footer .td-ib,
+.td-footer .td-ib svg { color: #fff; }
 .td-ib svg { width: 30px; height: 30px; }
 .td-ib:hover { transform: translateY(-3px); }
 .td-ib.call { background: var(--td-crimson); }
