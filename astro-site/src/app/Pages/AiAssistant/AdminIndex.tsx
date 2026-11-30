@@ -104,6 +104,21 @@ WhatsApp: 01400-786162
 জ. ডিসকাউন্ট প্রসঙ্গ
 ডিসকাউন্ট চাইলে বুঝাবে যে টেক ডেন্টালে উন্নত ম্যাটেরিয়াল, আধুনিক জীবাণুমুক্তকরণ প্রযুক্তি, অভিজ্ঞ চিকিৎসক এবং আফটার ট্রিটমেন্ট সেবা দেওয়া হয়—তাই ডিসকাউন্টের চেয়ে চিকিৎসার মান ও নিরাপত্তাকে অগ্রাধিকার দেওয়া হয়।`;
 
+const TEMPLATE_KB_MARKER = '২. নলেজ বেইজ';
+
+/**
+ * The clinic template is shown in two separate admin boxes:
+ * "Instructions" (persona, tone, language and behaviour rules) and
+ * "Training Data" (branches, services, prices, discounts).
+ */
+const TEMPLATE_SPLIT_AT = DEFAULT_TRAINING_TEMPLATE.indexOf(TEMPLATE_KB_MARKER);
+const DEFAULT_INSTRUCTIONS = (
+    TEMPLATE_SPLIT_AT >= 0 ? DEFAULT_TRAINING_TEMPLATE.slice(0, TEMPLATE_SPLIT_AT) : DEFAULT_TRAINING_TEMPLATE
+).trim();
+const DEFAULT_KNOWLEDGE_BASE = (
+    TEMPLATE_SPLIT_AT >= 0 ? DEFAULT_TRAINING_TEMPLATE.slice(TEMPLATE_SPLIT_AT) : ''
+).trim();
+
 interface RuleItem {
     id: number;
     title: string;
@@ -126,6 +141,7 @@ interface ChatSettings {
     gemini_api_key?: string;
     gemini_model?: string;
     gemini_enabled?: boolean;
+    system_prompt?: string;
     training_data?: string;
     chips?: string | string[];
     fallback_reply?: string;
@@ -173,11 +189,26 @@ export default function AiAssistantAdminIndex({ settings, rules = [], logs = [] 
         ? 'gemini-3.1-flash-lite'
         : settings.gemini_model;
 
+    // Older installs kept everything in one "training_data" field. Split that
+    // legacy text at the knowledge-base heading so the two boxes stay in sync.
+    const savedPrompt = String(settings?.system_prompt || '').trim();
+    const savedTraining = String(settings?.training_data || '');
+    const legacySplitAt = savedTraining.indexOf(TEMPLATE_KB_MARKER);
+    const initialSystemPrompt = savedPrompt
+        ? savedPrompt
+        : (legacySplitAt >= 0 ? savedTraining.slice(0, legacySplitAt).trim() : DEFAULT_INSTRUCTIONS);
+    const initialTrainingData = savedPrompt
+        ? (savedTraining || DEFAULT_KNOWLEDGE_BASE)
+        : (legacySplitAt >= 0
+            ? savedTraining.slice(legacySplitAt).trim()
+            : (savedTraining.trim() ? savedTraining : DEFAULT_KNOWLEDGE_BASE));
+
     const [geminiForm, setGeminiForm] = useState({
         gemini_api_key: settings?.gemini_api_key || '',
         gemini_model: initialModel,
         gemini_enabled: Boolean(settings?.gemini_enabled),
-        training_data: settings?.training_data || DEFAULT_TRAINING_TEMPLATE,
+        system_prompt: initialSystemPrompt,
+        training_data: initialTrainingData,
         fallback_reply: settings?.fallback_reply || '',
     });
 
@@ -276,6 +307,7 @@ export default function AiAssistantAdminIndex({ settings, rules = [], logs = [] 
                 gemini_api_key: keyToTest,
                 gemini_model: geminiForm.gemini_model,
                 prompt: testPrompt,
+                system_prompt: geminiForm.system_prompt,
                 training_data: geminiForm.training_data,
             });
             setTestResult(res.data);
@@ -688,14 +720,18 @@ export default function AiAssistantAdminIndex({ settings, rules = [], logs = [] 
                                     <span>Company Training Data & Knowledge Base</span>
                                 </h3>
                                 <p className="text-xs sm:text-sm text-slate-500 mt-1">
-                                    Store all clinic information here (branches, doctors, services, fee schedule, discounts, rules). Gemini AI will automatically learn this data to accurately answer patient questions.
+                                    Two boxes: <strong>Instructions</strong> control how the AI talks and behaves; <strong>Training Data</strong> holds the clinic facts (branches, doctors, services, fees, discounts). Gemini AI learns both automatically.
                                 </p>
                             </div>
                             <button
                                 type="button"
                                 onClick={() => {
                                     if (confirm('Do you want to load the default Tech Dental clinic template?')) {
-                                        setGeminiForm({ ...geminiForm, training_data: DEFAULT_TRAINING_TEMPLATE });
+                                        setGeminiForm({
+                                            ...geminiForm,
+                                            system_prompt: DEFAULT_INSTRUCTIONS,
+                                            training_data: DEFAULT_KNOWLEDGE_BASE,
+                                        });
                                     }
                                 }}
                                 className="px-3.5 py-2 bg-blue-50 text-blue-700 hover:bg-blue-100 border border-blue-200 rounded-xl text-xs font-bold transition flex items-center gap-1.5 shrink-0 self-start sm:self-auto cursor-pointer"
@@ -706,12 +742,41 @@ export default function AiAssistantAdminIndex({ settings, rules = [], logs = [] 
                         </div>
 
                         <form onSubmit={handleSaveGemini} className="space-y-6">
+                            {/* BOX 1: Instructions / behaviour rules */}
                             <div>
                                 <div className="flex items-center justify-between mb-2">
                                     <label className="text-xs sm:text-sm font-bold text-slate-800 flex items-center gap-2">
-                                        <span>Detailed Training Text / Knowledge Base</span>
+                                        <span className="w-5 h-5 rounded-md bg-blue-600 text-white text-[10px] font-bold inline-flex items-center justify-center">1</span>
+                                        <span>Instructions (System Prompt)</span>
                                         <span className="text-[11px] font-normal text-slate-400">
-                                            (You can write in Bengali or English)
+                                            (How the AI talks &amp; behaves)
+                                        </span>
+                                    </label>
+                                    <span className="text-xs font-mono font-semibold text-slate-500 bg-slate-100 px-2.5 py-1 rounded-md">
+                                        {(geminiForm.system_prompt || '').length} characters
+                                    </span>
+                                </div>
+
+                                <textarea
+                                    rows={12}
+                                    value={geminiForm.system_prompt}
+                                    onChange={(e) => setGeminiForm({ ...geminiForm, system_prompt: e.target.value })}
+                                    className="w-full p-4 sm:p-5 bg-slate-50 border border-slate-200 rounded-2xl text-xs sm:text-sm font-sans leading-relaxed focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white text-slate-800 transition shadow-inner"
+                                    placeholder="Write the AI's role and behaviour rules here, e.g.:
+1. You are Tania, Tech Dental's customer-care representative.
+2. Reply in Bangla for Bangla/Banglish questions and English for English questions.
+3. Never invent facts outside the training data..."
+                                />
+                            </div>
+
+                            {/* BOX 2: Training data / knowledge base */}
+                            <div>
+                                <div className="flex items-center justify-between mb-2">
+                                    <label className="text-xs sm:text-sm font-bold text-slate-800 flex items-center gap-2">
+                                        <span className="w-5 h-5 rounded-md bg-emerald-600 text-white text-[10px] font-bold inline-flex items-center justify-center">2</span>
+                                        <span>Training Data (Knowledge Base)</span>
+                                        <span className="text-[11px] font-normal text-slate-400">
+                                            (Clinic facts &amp; prices · Bengali or English)
                                         </span>
                                     </label>
                                     <span className="text-xs font-mono font-semibold text-slate-500 bg-slate-100 px-2.5 py-1 rounded-md">
@@ -720,7 +785,7 @@ export default function AiAssistantAdminIndex({ settings, rules = [], logs = [] 
                                 </div>
 
                                 <textarea
-                                    rows={18}
+                                    rows={16}
                                     value={geminiForm.training_data}
                                     onChange={(e) => setGeminiForm({ ...geminiForm, training_data: e.target.value })}
                                     className="w-full p-4 sm:p-5 bg-slate-50 border border-slate-200 rounded-2xl text-xs sm:text-sm font-sans leading-relaxed focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white text-slate-800 transition shadow-inner"

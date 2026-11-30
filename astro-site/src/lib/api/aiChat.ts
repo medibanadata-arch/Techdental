@@ -208,11 +208,17 @@ export async function handleAiChat(request: Request, ip: string | null = null): 
 
   // STEP 1: Google Gemini AI with company training data (primary engine).
   if (settings && bool(settings.gemini_enabled) && apiKey) {
-    // The single training-data field carries both the persona/context and the
-    // clinic knowledge base, so no separate system prompt is needed.
-    const trainingData = settings.training_data ? String(settings.training_data) : DEFAULT_TRAINING_DATA;
+    // Two admin boxes: "Instructions" carry the persona/behaviour rules and
+    // "Training Data" carries the clinic facts. Older rows only have the latter
+    // (with the persona at the top), so both are combined for the system prompt.
+    const systemInstructions = String(settings.system_prompt || '').trim();
+    const trainingData = String(settings.training_data || '').trim() || DEFAULT_TRAINING_DATA;
 
-    const instructionText = `ROLE & INSTRUCTIONS FOR TECH DENTAL AI ASSISTANT:\n${trainingData}\n\nSTRICT GUIDELINES:
+    const instructionText = `${
+      systemInstructions
+        ? `ROLE & BEHAVIOUR INSTRUCTIONS FOR TECH DENTAL AI ASSISTANT:\n${systemInstructions}`
+        : "ROLE & INSTRUCTIONS FOR TECH DENTAL AI ASSISTANT: You are Tania, Tech Dental's customer-care representative in Dhaka, Bangladesh. Answer politely, accurately and concisely using ONLY the training data below, and reply in the patient's own language (Bangla/Banglish -> Bangla, English -> English)."
+    }\n\nOFFICIAL COMPANY TRAINING DATA / KNOWLEDGE BASE:\n${trainingData}\n\nSTRICT GUIDELINES:
 1. Always answer the patient's questions using the above official company training data.
 2. For treatment costs (e.g. scaling, root canal, dental caps, implants), quote the exact prices from the training data.
 3. Mention our relevant branch locations (মিরপুর, উত্তরা, বাড্ডা, যাত্রাবাড়ী) and official hotline 09638-000505 when helpful.

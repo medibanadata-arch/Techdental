@@ -540,6 +540,24 @@ The footer's Facebook link now points to `https://www.facebook.com/techdentalcar
 `GlobalFooter.tsx`, the admin `Settings/HeaderFooter` defaults and the settings
 handler defaults. The "Sitemap" item was removed from the footer quick links.
 
+### AI assistant: Instructions + Training Data boxes (30 Nov 2026)
+
+`/ai-assistant` → "Company Training Data (Knowledge Base)" now has **two**
+textareas instead of one:
+
+1. **Instructions (System Prompt)** → `ai_chat_settings.system_prompt` (persona,
+   tone, language/behaviour rules, complaint handling).
+2. **Training Data (Knowledge Base)** → `ai_chat_settings.training_data`
+   (branches, doctors, services, fees, discounts).
+
+Both save through the existing settings endpoint (the `system_prompt` column was
+already accepted by the handler). "Load Clinic Template" fills both boxes.
+`src/lib/api/aiChat.ts` now sends the instructions and the knowledge base as two
+labelled sections of the Gemini system prompt, and the admin "Test Live AI"
+button posts both. Existing single-field rows are auto-split at the
+"২. নলেজ বেইজ" heading in the UI, and the live row was migrated in the database
+(instructions 2,173 chars, knowledge base 6,659 chars).
+
 ### Sans-serif English typography (30 Nov 2026)
 
 All English/Latin text site-wide now uses the self-hosted **Inter** variable

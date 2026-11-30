@@ -461,6 +461,7 @@ export async function handleAiTestGemini(request: Request): Promise<Response> {
       ? body.prompt
       : 'হ্যালো, আপনি কি টেক ডেন্টালের এআই অ্যাসিস্ট্যান্ট হিসেবে ঠিকমত কাজ করছেন? সংক্ষেপে ১-২ লাইনে মিষ্টি করে বাংলায় উত্তর দিন।') ?? ''
   ).trim();
+  const instructions = phpTruthy(body.system_prompt) ? body.system_prompt : settings?.system_prompt ?? '';
   const trainingData = phpTruthy(body.training_data) ? body.training_data : settings?.training_data ?? '';
 
   if (!apiKey) {
@@ -475,6 +476,9 @@ export async function handleAiTestGemini(request: Request): Promise<Response> {
 
   let instructionText =
     "ROLE & INSTRUCTIONS: You are Tania, Tech Dental's customer-care representative in Dhaka, Bangladesh. Answer politely, accurately, and concisely using ONLY the training data below, and reply in the patient's own language (Bangla/Banglish -> Bangla, English -> English).";
+  if (instructions !== null && instructions !== undefined && String(instructions) !== '') {
+    instructionText += '\n\n### TECH DENTAL BEHAVIOUR INSTRUCTIONS:\n' + String(instructions);
+  }
   if (trainingData !== null && trainingData !== undefined && String(trainingData) !== '') {
     instructionText += '\n\n### TECH DENTAL OFFICIAL TRAINING DATA:\n' + String(trainingData);
   }
