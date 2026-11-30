@@ -152,16 +152,16 @@ Only the last **10 messages** of the current conversation are sent, each truncat
 - Legacy QC: 342/342 old URLs return 200, 0 title mismatches.
 - Branch pages: EN/BN switch, bilingual SEO, compact fonts, "More About Mirpur" /
   "… ব্রাঞ্চ সম্পর্কে বিস্তারিত", FAQ tabs show only their own category.
-- Service-detail hero now matches the branch-page hero exactly: large photo
-  carousel on the left (square on mobile, stretched to the full hero height on
-  desktop exactly like the branch photo, rounded 28px, arrows + dots + lightbox)
-  and details on the right — category pill, H1, one row of Call / WhatsApp /
-  Book buttons (icon-only, equal-width on mobile), then the same icon list with
-  Starting Price first followed by the four feature rows (Aesthetic Result,
-  Treatment Time, Durability, Warranty). On mobile the photo sits above the
-  centred details. The old maroon band, hero lead paragraph, large price block
-  and half-overlap info cards were removed; pricing, results, reviews and FAQ
-  below are unchanged. The branch page itself keeps its original hero.
+- Service-detail hero is a 1:1 implementation of
+  `service-hero-tooth-filling.html`: two equal columns (max 1280px, 56px gap,
+  56/48 padding), square photo carousel on the left (rounded 28px, dots +
+  swipe + lightbox), and on the right the soft-pink category badge, 56px/800
+  H1, "Starting from" + maroon 36px price row, a plain text Call / WhatsApp /
+  Book button row (white buttons, maroon primary Book) and a four-row
+  `dl` spec list with muted labels on the left and bold values on the right —
+  no icons. Below 860px it collapses to one column (24/20 padding, 40px H1,
+  32px price). Pricing, results, reviews and FAQ below are unchanged, and the
+  branch page keeps its own hero.
 - "Last Updated" is computed at render time (Nov 2026 / নভেম্বর ২০২৬, rolls over).
 - Gap-teeth image shows only for gap-teeth cost answers (verified local + live).
 - Chat: persona = তানিয়া, greeting, gap cost → image, broken tooth → no image,
@@ -650,10 +650,10 @@ they cannot leak into page sections.
   text); section headings keep a 5px peach bar and link chevrons are peach.
 - The left column carries the transparent TECH DENTAL header logo
   (`/uploads/images/tech-dental-header-logo.webp`) with no tile, background or
-  shadow behind it; the maroon logo is turned white with
-  `filter: brightness(0) invert(1)`. Below it: "Emergency & Support" copy and
-  three icon buttons — phone and WhatsApp are peach `#F8C9BD` tiles with maroon
-  icons, mail is transparent with a 1px peach border and peach icon.
+  shadow behind it, in its real brand colours (no white filter). Below it:
+  "Emergency & Support" copy and three icon buttons — phone keeps the crimson
+  `#A3204F` tile, WhatsApp the green `#1F9D5A` tile (both with white icons, as
+  before), and mail is transparent with a 1px peach border and peach icon.
   The old "Care that doesn't hurt." headline was removed.
 - The footer spans the full viewport width: the left column is
   `clamp(360px, 28vw, 540px)` and the link columns fill the rest, with no

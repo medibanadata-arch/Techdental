@@ -1257,6 +1257,79 @@ figure.wp-caption figcaption,
 }
 
 /* ==========================================================================
+   Service-detail hero — pixel copy of service-hero-tooth-filling.html
+   ========================================================================== */
+.tdsvc-hero {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 56px 48px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 56px;
+  align-items: start;
+  font-family: 'Inter', 'SolaimanLipi', 'Segoe UI', sans-serif;
+}
+.tdsvc-gallery {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  border-radius: 28px;
+  background: #e8c9c4;
+  overflow: hidden;
+}
+.tdsvc-track { position: absolute; inset: 0; display: flex; will-change: transform; }
+.tdsvc-img { width: 100%; height: 100%; flex: 0 0 100%; object-fit: cover; display: block; }
+.tdsvc-zoom {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  background: transparent; border: 0; padding: 0; cursor: zoom-in;
+}
+.tdsvc-dots {
+  position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%);
+  display: flex; gap: 6px; align-items: center;
+}
+.tdsvc-dots span { width: 8px; height: 8px; border-radius: 999px; background: rgba(255, 255, 255, .6); }
+.tdsvc-dots span.active { width: 28px; background: #fff; }
+.tdsvc-badge {
+  display: inline-block; padding: 8px 16px; border-radius: 999px;
+  background: #fde7ec; border: 1px solid #f9c9d4; color: #8b1136;
+  font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+}
+.tdsvc-h1 {
+  margin: 20px 0 0; font-size: 56px; line-height: 60px; font-weight: 800;
+  letter-spacing: -0.01em; color: #1a1a24;
+}
+.tdsvc-price { margin-top: 16px; display: flex; align-items: baseline; gap: 12px; }
+.tdsvc-price-label { font-size: 16px; font-weight: 500; color: #6e6e74; }
+.tdsvc-price-amount {
+  font-size: 36px; line-height: 1; font-weight: 800;
+  letter-spacing: -0.01em; color: #8b1136;
+}
+.tdsvc-actions { margin-top: 20px; display: flex; gap: 12px; flex-wrap: wrap; }
+.tdsvc-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  height: 52px; padding: 0 26px; border-radius: 16px;
+  border: 1px solid #ececee; background: #fff; color: #1a1a24;
+  font: 500 16px/1 'Inter', 'SolaimanLipi', sans-serif;
+  text-decoration: none; cursor: pointer;
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+.tdsvc-btn:hover { transform: translateY(-1px); box-shadow: 0 4px 14px rgba(0, 0, 0, .08); }
+.tdsvc-btn-primary { background: #8b1136; border-color: #8b1136; color: #fff; font-weight: 700; }
+.tdsvc-btn-primary:hover { color: #fff; }
+.tdsvc-specs { margin: 24px 0 0; border-top: 1px solid #ececee; }
+.tdsvc-spec {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 18px 0; border-bottom: 1px solid #ececee;
+}
+.tdsvc-spec dt { font-size: 15px; color: #6e6e74; margin: 0; }
+.tdsvc-spec dd { font-size: 18px; font-weight: 600; color: #1a1a24; text-align: right; margin: 0; }
+
+@media (max-width: 860px) {
+  .tdsvc-hero { grid-template-columns: 1fr; padding: 24px 20px; gap: 28px; }
+  .tdsvc-h1 { font-size: 40px; line-height: 44px; }
+  .tdsvc-price-amount { font-size: 32px; }
+}
+
+/* ==========================================================================
    Global footer (owner-approved design, matches tech-dental-footer.html)
    Everything is scoped to .td-footer so it never leaks into page sections.
    ========================================================================== */
@@ -1291,7 +1364,7 @@ figure.wp-caption figcaption,
 .td-left { color: var(--footer-text); padding: 44px 40px; display: flex; flex-direction: column; }
 .td-brand { display: flex; align-items: center; margin-bottom: 26px; }
 .td-brand-logo { display: inline-flex; align-items: center; }
-.td-brand-img { display: block; height: 56px; width: auto; max-width: 100%; background: transparent; border-radius: 0; box-shadow: none; filter: brightness(0) invert(1); }
+.td-brand-img { display: block; height: 56px; width: auto; max-width: 100%; background: transparent; border-radius: 0; box-shadow: none; }
 .td-logo {
   width: 48px; height: 48px; border-radius: 12px; background: var(--footer-accent);
   color: var(--footer-bg); display: flex; align-items: center; justify-content: center;
@@ -1312,8 +1385,12 @@ figure.wp-caption figcaption,
 .td-footer .td-ib svg { color: var(--footer-bg); }
 .td-ib svg { width: 30px; height: 30px; }
 .td-ib:hover { transform: translateY(-3px); }
-.td-ib.call { background: var(--footer-accent); }
-.td-ib.wa { background: var(--footer-accent); }
+.td-ib.call { background: #a3204f; }
+.td-ib.wa { background: #1f9d5a; }
+.td-footer .td-ib.call,
+.td-footer .td-ib.call svg,
+.td-footer .td-ib.wa,
+.td-footer .td-ib.wa svg { color: #ffffff; }
 .td-ib.mail { background: transparent; border: 1px solid var(--footer-accent); color: var(--footer-accent); }
 .td-footer .td-ib.mail,
 .td-footer .td-ib.mail svg { color: var(--footer-accent); }
