@@ -143,7 +143,7 @@ export default function DoctorsPublicIndex({ data = [], settings, locations = []
   return (
     <div
       className="min-h-screen bg-[#f8fafc] text-slate-800 antialiased flex flex-col"
-      style={{ fontFamily: "'Times New Roman', Times, 'SolaimanLipi', 'Noto Sans Bengali', 'Hind Siliguri', serif" }}
+      style={{ fontFamily: "'Inter', 'SolaimanLipi', 'Noto Sans Bengali', 'Hind Siliguri', sans-serif" }}
     >
       <Seo
         title={settings?.page_title || 'Specialist Dentists & Dental Surgeons'}

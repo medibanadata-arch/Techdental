@@ -107,7 +107,7 @@ export default function MedicinesPublicIndex({
   }, [medicines, activeCat, query]);
 
   return (
-    <div className="min-h-screen antialiased text-gray-800 bg-[#f8fafc]" style={{ fontFamily: "'Times New Roman', Times, 'SolaimanLipi', 'Noto Sans Bengali', 'Hind Siliguri', serif" }}>
+    <div className="min-h-screen antialiased text-gray-800 bg-[#f8fafc]" style={{ fontFamily: "'Inter', 'SolaimanLipi', 'Noto Sans Bengali', 'Hind Siliguri', sans-serif" }}>
       <Seo
         title={isBn ? copy.medicines_seo_title_bn : copy.medicines_seo_title}
         description={isBn

@@ -76,7 +76,7 @@ export default function BlogPublicIndex({ posts = [], locations = [], nav_menu, 
   const activePosts = readablePosts.filter((p) => (isBnPage ? hasBn(p) : hasEn(p)));
 
   return (
-    <div className="min-h-screen antialiased text-gray-800 bg-[#f8fafc]" style={{ fontFamily: "'Times New Roman', Times, 'SolaimanLipi', 'Noto Sans Bengali', 'Hind Siliguri', serif" }}>
+    <div className="min-h-screen antialiased text-gray-800 bg-[#f8fafc]" style={{ fontFamily: "'Inter', 'SolaimanLipi', 'Noto Sans Bengali', 'Hind Siliguri', sans-serif" }}>
       <Seo
         title={seoTitle}
         description={seoDescription}

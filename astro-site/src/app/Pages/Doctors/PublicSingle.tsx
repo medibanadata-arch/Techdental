@@ -229,7 +229,7 @@ export default function DoctorsPublicSingle({ item, hotline, locations = [], nav
   return (
     <div
       className="min-h-screen bg-white text-slate-600 antialiased flex flex-col justify-start"
-      style={{ fontFamily: "'Times New Roman', Times, 'SolaimanLipi', 'Noto Sans Bengali', 'Hind Siliguri', serif" }}
+      style={{ fontFamily: "'Inter', 'SolaimanLipi', 'Noto Sans Bengali', 'Hind Siliguri', sans-serif" }}
     >
       <Seo
         title={item.seo_title ? `${item.name} – ${item.seo_title}` : `${item.name} - Senior Dental Specialist Profile`}

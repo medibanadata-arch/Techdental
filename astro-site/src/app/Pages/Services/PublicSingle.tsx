@@ -399,7 +399,7 @@ export default function ServicesPublicSingle({
   }, [isBn, title, shortName, pageDesc, pagePath, faqs, item, siteUrl]);
 
   return (
-    <div className="min-h-screen bg-white text-gray-800 antialiased font-sans" style={{ fontFamily: "'Times New Roman', Times, 'SolaimanLipi', 'Noto Sans Bengali', 'Hind Siliguri', serif" }}>
+    <div className="min-h-screen bg-white text-gray-800 antialiased font-sans" style={{ fontFamily: "'Inter', 'SolaimanLipi', 'Noto Sans Bengali', 'Hind Siliguri', sans-serif" }}>
       <Seo
         title={pageTitle}
         description={pageDesc}

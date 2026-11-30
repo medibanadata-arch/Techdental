@@ -356,7 +356,7 @@ export default function BlogPublicSingle({
   );
 
   return (
-    <div className="min-h-screen text-gray-800 antialiased overflow-x-clip bg-[#f3f4f6]" style={{ fontFamily: "'Times New Roman', Times, 'SolaimanLipi', 'Noto Sans Bengali', 'Hind Siliguri', serif" }}>
+    <div className="min-h-screen text-gray-800 antialiased overflow-x-clip bg-[#f3f4f6]" style={{ fontFamily: "'Inter', 'SolaimanLipi', 'Noto Sans Bengali', 'Hind Siliguri', sans-serif" }}>
       <Seo
         title={seoTitle}
         description={metaDescription}

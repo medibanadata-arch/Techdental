@@ -460,7 +460,7 @@ export default function MedicinesPublicSingle({
   }
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-800 antialiased" style={{ fontFamily: "'Times New Roman', Times, 'SolaimanLipi', 'Noto Sans Bengali', 'Hind Siliguri', serif" }}>
+    <div className="min-h-screen bg-slate-50 text-slate-800 antialiased" style={{ fontFamily: "'Inter', 'SolaimanLipi', 'Noto Sans Bengali', 'Hind Siliguri', sans-serif" }}>
       <Seo
         title={displayName ? `${displayName} – ${seoTitleSuffix}` : cleanMedicineName}
         description={pageDescription}

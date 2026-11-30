@@ -41,6 +41,30 @@
   unicode-range: U+0980-09FF, U+200C-U+200D, U+25CC;
 }
 
+/* Inter (Latin/English) — self-hosted variable face, sans-serif site-wide.
+   Only Latin ranges are declared so Bengali glyphs fall through to SolaimanLipi. */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('/fonts/filament/filament/inter/inter-latin-wght-normal-DIHYUR35.woff2') format('woff2-variations');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
+    U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('/fonts/filament/filament/inter/inter-latin-ext-wght-normal-ZIT2UBIY.woff2') format('woff2-variations');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF,
+    U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020,
+    U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -57,13 +81,14 @@
   --text-muted: #64748b;
   --success-green: #16a34a;
   /* Font variables
-     English/Latin uses Times New Roman site-wide; Bengali glyphs fall through to
-     the self-hosted SolaimanLipi face (its unicode-range only covers Bengali). */
-  --font-plus-jakarta: 'Times New Roman', Times, serif;
-  --font-inter: 'Times New Roman', Times, serif;
-  --font-solaiman: 'SolaimanLipi', 'Times New Roman', Times, serif;
-  --font-hind-siliguri: 'Times New Roman', Times, 'SolaimanLipi', 'Hind Siliguri', serif;
-  --font-sans: 'Times New Roman', Times, 'SolaimanLipi', 'Noto Sans Bengali', 'Hind Siliguri', serif;
+     English/Latin uses the self-hosted Inter sans-serif face site-wide; Bengali
+     glyphs fall through to the self-hosted SolaimanLipi face (its unicode-range
+     only covers Bengali). Nothing on the site uses a serif face any more. */
+  --font-plus-jakarta: 'Inter', 'SolaimanLipi', 'Noto Sans Bengali', 'Anek Bangla', 'Hind Siliguri', 'Segoe UI', Roboto, Arial, sans-serif;
+  --font-inter: 'Inter', 'SolaimanLipi', 'Noto Sans Bengali', 'Anek Bangla', 'Hind Siliguri', 'Segoe UI', Roboto, Arial, sans-serif;
+  --font-solaiman: 'SolaimanLipi', 'Noto Sans Bengali', 'Anek Bangla', 'Hind Siliguri', sans-serif;
+  --font-hind-siliguri: 'Inter', 'SolaimanLipi', 'Noto Sans Bengali', 'Hind Siliguri', sans-serif;
+  --font-sans: 'Inter', 'SolaimanLipi', 'Noto Sans Bengali', 'Anek Bangla', 'Hind Siliguri', 'Segoe UI', Roboto, Arial, sans-serif;
 }
 
 * {
@@ -685,7 +710,7 @@ figure.wp-caption figcaption,
   --tw-shadow: none !important;
   --tw-ring-color: transparent !important;
   background: transparent !important;
-  font: 500 18px 'Times New Roman', Times, 'SolaimanLipi', 'Hind Siliguri', serif;
+  font: 500 18px 'Inter', 'SolaimanLipi', 'Hind Siliguri', sans-serif;
   color: #0f172a;
   padding: 12px 0;
   caret-color: #2563eb;

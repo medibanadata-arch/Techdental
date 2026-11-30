@@ -23,7 +23,7 @@ interface Props extends PageProps {
 
 type ProfileSize = 'lead' | 'regular' | 'medium' | 'ceo' | 'small';
 
-const lora = { fontFamily: "'Times New Roman', Times, 'SolaimanLipi', serif" };
+const lora = { fontFamily: "'Inter', 'SolaimanLipi', sans-serif" };
 const heroLine = 'linear-gradient(90deg, transparent, #E9D5A8, transparent)';
 const goldLine = 'linear-gradient(90deg, transparent, #B08A4A, transparent)';
 
@@ -114,21 +114,14 @@ export default function TeamPublicIndex({ members = [], locations = [], nav_menu
   return (
     <div
       className="min-h-screen w-full bg-[#FAF5EF] font-sans text-[#2A1D20] antialiased"
-      style={{ fontFamily: "'Times New Roman', Times, 'SolaimanLipi', 'Noto Sans Bengali', 'Hind Siliguri', serif" }}
+      style={{ fontFamily: "'Inter', 'SolaimanLipi', 'Noto Sans Bengali', 'Hind Siliguri', sans-serif" }}
     >
       <Seo
         title={copy.team_seo_title}
         description={copy.team_seo_desc}
         path={(page.props as any)?.locale === 'bn' ? '/bn/corporate-tram' : '/corporate-tram-en'}
       />
-      <Head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:wght@600&display=swap"
-          rel="stylesheet"
-        />
-      </Head>
+      <Head />
 
       <TopHeader locations={locations} selectedBranch={selectedBranch} onBranchChange={setSelectedBranch} navMenu={nav_menu} />
 

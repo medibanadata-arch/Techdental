@@ -444,7 +444,7 @@ export default function CustomPagesBuilder({ page }: Props) {
                     category: 'Dental Components',
                     media: `<span style="font-size: 20px;">💎</span>`,
                     content: `
-                        <div style="padding: 30px 10px; margin: 15px 0; font-family: 'Times New Roman', Times, serif;">
+                        <div style="padding: 30px 10px; margin: 15px 0; font-family: 'Inter', 'SolaimanLipi', 'Noto Sans Bengali', sans-serif;">
                             <h2 style="text-align: center; font-size: 28px; color: #0f172a; margin-bottom: 24px; font-weight: 800;">Our Specialized Treatments</h2>
                             <div style="display: flex; gap: 18px; flex-wrap: wrap; justify-content: center;">
                                 <div style="flex: 1; min-width: 240px; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 22px; box-shadow: 0 4px 14px rgba(0,0,0,0.04); text-align: left;">

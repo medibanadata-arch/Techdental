@@ -24,9 +24,11 @@ export default {
         success: { green: '#16a34a' },
       },
       fontFamily: {
-        sans: ['Times New Roman', 'Times', 'SolaimanLipi', 'Noto Sans Bengali', 'Anek Bangla', 'Hind Siliguri', 'serif'],
-        inter: ['Times New Roman', 'Times', 'SolaimanLipi', 'Noto Sans Bengali', 'Anek Bangla', 'Hind Siliguri', 'serif'],
-        serif: ['Times New Roman', 'Times', 'SolaimanLipi', 'serif'],
+        // English/Latin = Inter (sans-serif); Bengali falls through to SolaimanLipi.
+        sans: ['Inter', 'SolaimanLipi', 'Noto Sans Bengali', 'Anek Bangla', 'Hind Siliguri', 'Segoe UI', 'Roboto', 'Arial', 'sans-serif'],
+        inter: ['Inter', 'SolaimanLipi', 'Noto Sans Bengali', 'Anek Bangla', 'Hind Siliguri', 'Segoe UI', 'Roboto', 'Arial', 'sans-serif'],
+        // No serif anywhere: `font-serif` now renders the same sans-serif stack.
+        serif: ['Inter', 'SolaimanLipi', 'Noto Sans Bengali', 'Anek Bangla', 'Hind Siliguri', 'Segoe UI', 'Roboto', 'Arial', 'sans-serif'],
         bengali: ['SolaimanLipi', 'Noto Sans Bengali', 'Anek Bangla', 'Hind Siliguri', 'system-ui', 'sans-serif'],
         solaiman: ['SolaimanLipi', 'Noto Sans Bengali', 'Anek Bangla', 'Hind Siliguri', 'system-ui', 'sans-serif'],
       },

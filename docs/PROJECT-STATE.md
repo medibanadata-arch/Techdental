@@ -532,6 +532,24 @@ leadership cards, CEO assistant, digital marketing and call centre sections are
 unchanged. `src/app/data/leadershipMessages.ts` is kept for reference but no
 longer imported.
 
+### Sans-serif English typography (30 Nov 2026)
+
+All English/Latin text site-wide now uses the self-hosted **Inter** variable
+sans-serif face; the serif (Times New Roman / Lora) stack has been removed.
+
+- `src/styles/app.css` declares two `@font-face` blocks for `Inter` (latin and
+  latin-ext, `font-weight: 100 900`) served from
+  `/fonts/filament/filament/inter/`, and the `--font-*` variables now start with
+  `'Inter'` followed by `'SolaimanLipi'`.
+- `tailwind.config.js` uses the same stack for `sans`, `inter` and `serif`, so
+  existing `font-serif` classes render sans-serif too.
+- Inline `fontFamily` styles in 15 public pages (blog, branch, doctors,
+  medicines, price list, services, team, custom page builders) were rewritten to
+  the Inter stack. The `Lora` Google Fonts request on the team page was removed.
+- `BaseLayout.astro` preloads the Inter latin woff2 next to SolaimanLipi.
+- `Inter` has no Bengali glyphs and its `unicode-range` is Latin-only, so Bangla
+  text continues to render in SolaimanLipi — no mixed fonts.
+
 ### Live verification (29 Nov 2026, deploy d65a5059)
 
 Checked on `https://astro-production-a6c53551.up.railway.app`:

@@ -471,7 +471,7 @@ export default function BranchPublicShow({ branch, gallery = [], doctors = [], s
   return (
     <div
       className="min-h-screen antialiased w-full"
-      style={{ backgroundColor: '#F8F9FA', color: '#1E293B', fontFamily: "'Times New Roman', Times, 'SolaimanLipi', 'Noto Sans Bengali', 'Hind Siliguri', serif" }}
+      style={{ backgroundColor: '#F8F9FA', color: '#1E293B', fontFamily: "'Inter', 'SolaimanLipi', 'Noto Sans Bengali', 'Hind Siliguri', sans-serif" }}
     >
       <Seo
         title={metaTitle}
@@ -612,7 +612,7 @@ export default function BranchPublicShow({ branch, gallery = [], doctors = [], s
             box-shadow: 0 0 0 4px rgba(138,90,0,.12);
           }
           .bs-h1 {
-            font-family: 'Times New Roman', Times, 'SolaimanLipi', serif;
+            font-family: 'Inter', 'SolaimanLipi', sans-serif;
             font-weight: 600;
             font-size: clamp(34px, 8.5vw, 58px);
             line-height: 1.06;
@@ -746,7 +746,7 @@ export default function BranchPublicShow({ branch, gallery = [], doctors = [], s
             color: #A16B7E;
           }
           .bs-shift strong {
-            font-family: 'Times New Roman', Times, 'SolaimanLipi', 'Noto Sans Bengali', 'Hind Siliguri', serif;
+            font-family: 'Inter', 'SolaimanLipi', 'Noto Sans Bengali', 'Hind Siliguri', sans-serif;
             font-size: 14px;
             font-weight: 800;
             line-height: 1.2;
@@ -1041,7 +1041,7 @@ export default function BranchPublicShow({ branch, gallery = [], doctors = [], s
                       <div className="min-w-0">
                         <h3
                           className="text-[24px] leading-[1.2] max-w-[20ch]"
-                          style={{ fontFamily: "'Times New Roman', Times, 'SolaimanLipi', serif" }}
+                          style={{ fontFamily: "'Inter', 'SolaimanLipi', sans-serif" }}
                         >
                           {serviceName(featuredService)}
                         </h3>

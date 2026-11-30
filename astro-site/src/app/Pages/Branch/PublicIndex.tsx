@@ -29,7 +29,7 @@ export default function BranchPublicIndex({ branches = [], nav_menu, locations =
   const isBn = (page.props as any)?.locale === 'bn';
 
   return (
-    <div className="min-h-screen bg-[#F8F9FA] text-slate-800 antialiased pb-5 sm:pb-6" style={{ fontFamily: "'Times New Roman', Times, 'SolaimanLipi', 'Noto Sans Bengali', 'Hind Siliguri', serif" }}>
+    <div className="min-h-screen bg-[#F8F9FA] text-slate-800 antialiased pb-5 sm:pb-6" style={{ fontFamily: "'Inter', 'SolaimanLipi', 'Noto Sans Bengali', 'Hind Siliguri', sans-serif" }}>
       <Seo
         title={isBn
           ? 'ঢাকায় টেক ডেন্টালের ডেন্টাল ক্লিনিক শাখা — মিরপুর, উত্তরা, বাড্ডা ও যাত্রাবাড়ী'

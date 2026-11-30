@@ -108,7 +108,7 @@ export default function PriceListPublicIndex({
   return (
     <div
       className="min-h-screen bg-slate-50 text-slate-800 antialiased flex flex-col justify-between w-full"
-      style={{ fontFamily: "'Times New Roman', Times, 'SolaimanLipi', 'Noto Sans Bengali', 'Hind Siliguri', serif" }}
+      style={{ fontFamily: "'Inter', 'SolaimanLipi', 'Noto Sans Bengali', 'Hind Siliguri', sans-serif" }}
     >
       <Seo
         title={settings?.seo_title || settings?.page_title || 'Tech Dental Treatment Price List in Bangladesh – 2026'}
