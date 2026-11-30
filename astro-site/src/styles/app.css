@@ -65,6 +65,19 @@
     U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
+/* Fraunces (Latin display serif) — used only by the footer headings so the
+   footer matches the owner's approved design. Bengali is not needed here. */
+@font-face {
+  font-family: 'Fraunces';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('/fonts/fraunces/fraunces-600-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -1241,4 +1254,110 @@ figure.wp-caption figcaption,
   .more-about-content .sterilization-grid {
     grid-template-columns: 1fr;
   }
+}
+
+/* ==========================================================================
+   Global footer (owner-approved design, matches tech-dental-footer.html)
+   Everything is scoped to .td-footer so it never leaks into page sections.
+   ========================================================================== */
+.td-footer {
+  --td-crimson: #a3204f;
+  --td-crimson-dark: #8c1a43;
+  --td-blush: #f7c9bb;
+  --td-ink: #2a1a20;
+  --td-text: #4a3a3a;
+  --td-muted: #8a7a7a;
+  width: 100%;
+  background: #fff;
+  color: var(--td-text);
+  font-family: 'Inter', 'SolaimanLipi', 'Segoe UI', Roboto, Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.55;
+  overflow: hidden;
+}
+.td-footer *,
+.td-footer *::before,
+.td-footer *::after { box-sizing: border-box; }
+.td-footer a { color: inherit; text-decoration: none; }
+.td-footer a:focus-visible { outline: 2px solid var(--td-crimson); outline-offset: 3px; border-radius: 6px; }
+.td-footer ul { list-style: none; margin: 0; padding: 0; }
+.td-footer h2,
+.td-footer h3,
+.td-footer h4 { margin: 0; }
+
+.td-main { display: grid; grid-template-columns: 360px 1fr; max-width: 1200px; margin: 0 auto; }
+
+/* Left blush panel */
+.td-panel { background: var(--td-blush); color: #5a1f2e; padding: 44px 40px; display: flex; flex-direction: column; }
+.td-brand { display: flex; align-items: center; gap: 12px; margin-bottom: 26px; }
+.td-logo {
+  width: 48px; height: 48px; border-radius: 12px; background: var(--td-crimson);
+  color: #fff; display: flex; align-items: center; justify-content: center;
+  font-weight: 700; font-size: 16px; flex: none;
+  box-shadow: 0 4px 10px rgba(163, 32, 79, 0.22);
+}
+.td-brand b { font-family: 'Fraunces', Georgia, 'Times New Roman', serif; font-weight: 600; font-size: 24px; line-height: 1.1; letter-spacing: -0.01em; }
+.td-panel h2 { font-family: 'Fraunces', Georgia, 'Times New Roman', serif; font-weight: 600; font-size: 34px; line-height: 1.1; margin-bottom: 34px; letter-spacing: -0.01em; }
+.td-panel h4 { color: var(--td-crimson-dark); font-family: 'Fraunces', Georgia, 'Times New Roman', serif; font-weight: 600; font-size: 18px; display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+.td-panel h4::before { content: ""; width: 5px; height: 18px; border-radius: 3px; background: currentColor; flex: none; }
+.td-panel p { font-size: 14px; line-height: 1.55; color: #6b3a47; margin: 0 0 18px; }
+.td-icons { display: flex; gap: 14px; }
+.td-ib {
+  width: 64px; height: 64px; border-radius: 18px; display: inline-flex;
+  align-items: center; justify-content: center; color: #fff;
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.14); transition: transform .15s ease;
+}
+.td-ib svg { width: 28px; height: 28px; }
+.td-ib:hover { transform: translateY(-3px); }
+.td-ib.call { background: var(--td-crimson); }
+.td-ib.wa { background: #1f9d5a; }
+.td-ib.mail { background: var(--td-ink); }
+
+/* Right side */
+.td-body { padding: 52px 52px 44px; }
+.td-cols { display: grid; grid-template-columns: .9fr 1.2fr 1.1fr; gap: 34px; align-items: start; }
+.td-footer h4 {
+  font-family: 'Fraunces', Georgia, 'Times New Roman', serif; font-weight: 600;
+  font-size: 18px; color: var(--td-crimson); margin-bottom: 14px;
+  display: flex; align-items: center; gap: 8px;
+}
+.td-footer h4::before { content: ""; width: 5px; height: 18px; border-radius: 3px; background: currentColor; flex: none; }
+.td-links li { margin: 11px 0; }
+.td-links a { display: flex; align-items: center; gap: 6px; transition: color .15s ease, transform .15s ease; }
+.td-links a:hover { color: var(--td-crimson); transform: translateX(3px); }
+.td-links svg { width: 13px; height: 13px; color: var(--td-crimson); flex: none; }
+.td-branch { margin-bottom: 20px; }
+.td-branch:last-child { margin-bottom: 0; }
+.td-branch b { display: block; color: var(--td-ink); font-weight: 700; }
+.td-branch span { font-size: 13px; color: var(--td-muted); }
+
+/* Bottom bar */
+.td-bar { background: #fcfafa; border-top: 1px solid #eee; }
+.td-bar-in {
+  max-width: 1200px; margin: 0 auto; padding: 22px 52px 20px;
+  display: flex; flex-direction: column; align-items: center; gap: 16px;
+  font-size: 13px; color: var(--td-muted); text-align: center;
+}
+.td-bar nav { display: flex; justify-content: center; gap: 8px 24px; flex-wrap: wrap; color: var(--td-text); }
+.td-bar nav a:hover { color: var(--td-crimson); }
+.td-copy { width: 100%; padding-top: 16px; border-top: 1px solid #eee; }
+
+/* Tablet */
+@media (max-width: 1000px) {
+  .td-main { grid-template-columns: 1fr; }
+  .td-panel { padding: 36px 32px; }
+  .td-panel h2 { margin-bottom: 24px; }
+  .td-body { padding: 36px 32px; }
+  .td-cols { grid-template-columns: 1fr 1fr; }
+  .td-cols > div:last-child { grid-column: 1 / -1; }
+  .td-bar-in { padding: 20px 32px 18px; }
+}
+
+/* Mobile */
+@media (max-width: 620px) {
+  .td-cols { grid-template-columns: 1fr; gap: 28px; }
+  .td-panel { padding: 30px 22px; }
+  .td-body { padding: 30px 22px; }
+  .td-panel h2 { font-size: 30px; }
+  .td-bar-in { padding: 20px 22px 18px; }
 }

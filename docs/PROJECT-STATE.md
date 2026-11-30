@@ -626,6 +626,33 @@ images and the "More About" accordion.
   and all 40 English/Bangla service URLs return 200 with the new hero and the
   More About section.
 
+### Global footer redesign, owner's footer mockup (30 Nov 2026)
+
+`src/app/Components/GlobalFooter.tsx` now renders the owner's approved footer
+(`tech-dental-footer (1).html`) instead of the previous dark four-column footer.
+The markup and styles are scoped to `.td-footer` in `src/styles/app.css`, so
+they cannot leak into page sections.
+
+- Left blush panel `#F7C9BB`: favicon logo (`/favicon-192x192.png`, rounded,
+  falls back to `brand_logo_image` when configured), brand name, the serif
+  "Care that doesn't hurt." headline, "Emergency & Support" copy and three
+  round icon buttons (call, WhatsApp, email).
+- Right side: three columns — Quick Links, Our Branches, Popular Services —
+  with serif crimson headings and a 5px bar, chevron links and branch
+  addresses. All four columns stack on mobile, exactly as the mockup.
+- Popular Services mirrors the header Services menu (Fillings, Fiber Bridge,
+  Veneers, Scaling & Polishing, Tooth Extraction, Braces) plus Dental Implants
+  and Root Canal Treatment, each linking to its service page.
+- Bottom bar `#FCFAFA`: Facebook, Patient Rights, Complaint Box, Privacy Policy,
+  Terms of Service, then the copyright line under a hairline divider.
+- Headings use a self-hosted Fraunces 600 (`/fonts/fraunces/…woff2`) to match
+  the mockup; body copy stays Inter/SolaimanLipi. The optional CTA ribbon is
+  still supported but stays hidden unless `show_cta_strip` is true (currently
+  false), so the footer starts exactly at the blush panel.
+- Verified locally at 1440px and 390px (`document.scrollWidth === innerWidth`,
+  no overflow) and on 13 representative EN/BN pages: the new footer, the
+  favicon logo and Popular Services are present, with no NUL bytes.
+
 ### Live verification (29 Nov 2026, deploy d65a5059)
 
 Checked on `https://astro-production-a6c53551.up.railway.app`:
