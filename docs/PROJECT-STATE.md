@@ -515,7 +515,8 @@ expands its sub-menu. Desktop menu labels are bold, and dropdown items use
 
 `/sitemap` is a human-readable page listing every URL by category (Main pages,
 Dental services, Branches, Doctors, Team, Dentistry articles, Medicines) with a
-Bangla badge on `/bn/...` links. It is linked from the footer quick links.
+Bangla badge on `/bn/...` links. The footer quick-link entry was removed at the
+owner's request (30 Nov 2026); the page stays live and in `/sitemaps/pages.xml`.
 
 - 216 links, all returning 200 on the local server.
 - `/sitemap` itself is included in `/sitemaps/pages.xml` (now 17 URLs), so the
@@ -531,6 +532,13 @@ along with its now-unused `LEADERSHIP_MESSAGES` and `BOOKING_URL` imports. The
 leadership cards, CEO assistant, digital marketing and call centre sections are
 unchanged. `src/app/data/leadershipMessages.ts` is kept for reference but no
 longer imported.
+
+### Footer Facebook link (30 Nov 2026)
+
+The footer's Facebook link now points to `https://www.facebook.com/techdentalcare`
+(previously `https://facebook.com/techdentalbd`) in `home_content.footer_settings`,
+`GlobalFooter.tsx`, the admin `Settings/HeaderFooter` defaults and the settings
+handler defaults. The "Sitemap" item was removed from the footer quick links.
 
 ### Sans-serif English typography (30 Nov 2026)
 

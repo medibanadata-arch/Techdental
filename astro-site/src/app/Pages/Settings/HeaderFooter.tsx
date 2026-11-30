@@ -141,7 +141,7 @@ export default function HeaderFooterAdmin({
       { name: 'Jatrabari Branch', address: 'Shahid Faruk Road, Jatrabari, Dhaka', url: '/best-dentist-jatrabari-en' },
     ];
     const defaultBottomLinks: LinkItem[] = [
-      { label: 'Facebook', url: initialFooterSettings?.facebook_url || 'https://facebook.com/techdentalbd' },
+      { label: 'Facebook', url: initialFooterSettings?.facebook_url || 'https://www.facebook.com/techdentalcare' },
       { label: 'Patient Rights', url: '/patient-rights' },
       { label: 'Complaint Box', url: '/complaint-box' },
       { label: 'How to Pay', url: '/how-to-pay' },

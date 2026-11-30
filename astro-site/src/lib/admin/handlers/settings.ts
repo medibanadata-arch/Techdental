@@ -75,7 +75,7 @@ const HEADER_FOOTER_DEFAULTS = () => {
     { name: 'Jatrabari Branch', address: 'Shahid Faruk Road, Jatrabari, Dhaka', url: '/best-dentist-jatrabari-en' },
   ];
   const defaultBottomLinks = [
-    { label: 'Facebook', url: 'https://facebook.com/techdentalbd' },
+    { label: 'Facebook', url: 'https://www.facebook.com/techdentalcare' },
     { label: 'Privacy Policy', url: '/page/privacy-policy' },
     { label: 'Terms of Service', url: '/page/terms-of-service' },
   ];
@@ -188,7 +188,7 @@ const HEADER_FOOTER_DEFAULTS = () => {
       'Need urgent assistance or want to schedule a dental checkup? Reach out directly:',
     copyright: `© ${year} Tech Dental Care Center. All rights reserved.`,
     bottom_links: defaultBottomLinks,
-    facebook_url: 'https://facebook.com/techdentalbd',
+    facebook_url: 'https://www.facebook.com/techdentalcare',
     instagram_url: '',
     youtube_url: '',
     linkedin_url: '',
