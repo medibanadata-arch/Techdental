@@ -148,6 +148,155 @@ const BN_FEATURE_SUBS: Record<string, string> = {
 const bnFeatureTitle = (text: string) => BN_FEATURE_TITLES[text] || text;
 const bnFeatureSub = (text: string) => BN_FEATURE_SUBS[text] || text;
 
+/**
+ * Short labels for the four info cards. The full wording lives in the
+ * database and in "More About"; the cards only have room for the key fact.
+ */
+const SHORT_FEATURE_SUBS: Record<string, string> = {
+  '1 Hours / 1 Day Only': '1 Hour / 1 Day',
+  '1 to 3 Working Days': '1–3 Days',
+  '1-Year Quality Guarantee': '1-Year Guarantee',
+  '1-Year Service Warranty': '1-Year Warranty',
+  '100% Removable for Eating & Brushing': '100% Removable',
+  '100% STERILE TOOLS': '100% Sterile Tools',
+  '10–15 Years High Strength': '10–15 Years',
+  '10–15 Years Limited Warranty': '10–15 Years',
+  '10–15 Years Long Lasting': '10–15 Years',
+  '10–15 Years Reliable Support': '10–15 Years',
+  '15–20 Years': '15–20 Years',
+  '1–2 SESSIONS ONLY': '1–2 Sessions',
+  '2 Sessions (Typically 7–10 Days)': '2 Sessions',
+  '2 Visits for a Custom Precision Fit': '2 Visits',
+  '2-Year Service Warranty': '2-Year Warranty',
+  '2-Year, 2 Times Replacement': '2 Years, 2 Replacements',
+  '2–3 Days': '2–3 Days',
+  '2–5 Years Limited Warranty': '2–5 Years',
+  '30–45 Minutes': '30–45 Minutes',
+  '30–60 Minutes': '30–60 Minutes',
+  '30–60 Minutes / 1 Day Only': '30–60 Minutes',
+  '3–5 Days': '3–5 Days',
+  '3–5 days': '3–5 Days',
+  '3–6 Months Full Process': '3–6 Months',
+  '4 to 8 Shades Whiter Smile': '4–8 Shades Whiter',
+  '45–60 Minutes': '45–60 Minutes',
+  '5–10 Years Limited Warranty': '5–10 Years',
+  '5–10 Years Long Lasting': '5–10 Years',
+  '6 Months to 2 Years': '6 Months–2 Years',
+  '6–18 Months (Varies)': '6–18 Months',
+  '6–18 Months on Average': '6–18 Months',
+  '6–24 Months (Depends on Case)': '6–24 Months',
+  '7–10 Years Long Lasting': '7–10 Years',
+  '98%': '98%',
+  'Aligns Natural Teeth & Jaw': 'Natural Alignment',
+  'Blends Naturally with Gums': 'Blends with Gums',
+  'Blends Seamlessly with Real Teeth': 'Blends with Real Teeth',
+  'Bone Protection': 'Bone Protection',
+  'Crafted from Zirconia & E.max': 'Zirconia & E.max',
+  'Enamel Safe & Pain-Free': 'Enamel Safe',
+  'Every 6–12 Months': 'Every 6–12 Months',
+  'LIFETIME SUCCESS': 'Lifetime Success',
+  'Life-long Post-Care Support': 'Lifelong Support',
+  'Lifelike & Natural Tooth Appearance': 'Natural Appearance',
+  'Long-Lasting Permanent Correction': 'Permanent Correction',
+  'Matches Natural Teeth Perfectly': 'Perfect Natural Match',
+  'Matches Natural Tooth Color': 'Natural Tooth Color',
+  'Nearly Invisible Aligners Available': 'Invisible Aligners',
+  'PAIN-FREE TREATMENT': 'Pain-Free',
+  'Pain-free Care': 'Pain-Free',
+  'Permanent Relief & Solution': 'Permanent Relief',
+  'Permanent Smile Correction': 'Permanent Correction',
+  'Permanent Solution (with Implant/Bridge)': 'Permanent Solution',
+  'Post-Extraction Care & Support': 'Post-Extraction Care',
+  'Post-Extraction Care Support': 'Post-Extraction Care',
+  'Preserves Natural Facial Structure': 'Preserves Facial Shape',
+  'Preserves Natural Jaw Alignment': 'Preserves Jaw Alignment',
+  'Prevents Gum Disease & Bad Breath': 'Prevents Gum Disease',
+  'Removable & Comfortable': 'Removable',
+  'Removes Stains & Restores Shine': 'Removes Stains',
+  'Restores Full Biting & Chewing Power': 'Full Biting Power',
+  'Restores Natural Shape & Color': 'Natural Shape & Color',
+  'Strengthens Teeth for 10-15+ Years': '10–15+ Years Strong',
+  'Superior Translucency & Natural Look': 'Natural Translucency',
+  'Ultra-Natural Translucent Finish': 'Natural Finish',
+  'Unbreakable & Flexible Strength': 'Flexible Strength',
+  'Virtually Invisible & Discreet': 'Virtually Invisible',
+};
+
+const shortFeatureSub = (text: string) => SHORT_FEATURE_SUBS[text.trim()] || text;
+
+const BN_SHORT_FEATURE_SUBS: Record<string, string> = {
+  '1 Hours / 1 Day Only': '১ ঘণ্টা / ১ দিন',
+  '1 to 3 Working Days': '১–৩ দিন',
+  '1-Year Quality Guarantee': '১ বছরের নিশ্চয়তা',
+  '1-Year Service Warranty': '১ বছরের ওয়ারেন্টি',
+  '100% Removable for Eating & Brushing': '১০০% খোলা যায়',
+  '100% STERILE TOOLS': '১০০% জীবাণুমুক্ত',
+  '10–15 Years High Strength': '১০–১৫ বছর',
+  '10–15 Years Limited Warranty': '১০–১৫ বছর',
+  '10–15 Years Long Lasting': '১০–১৫ বছর',
+  '10–15 Years Reliable Support': '১০–১৫ বছর',
+  '15–20 Years': '১৫–২০ বছর',
+  '1–2 SESSIONS ONLY': '১–২ সেশন',
+  '2 Sessions (Typically 7–10 Days)': '২ সেশন',
+  '2 Visits for a Custom Precision Fit': '২ ভিজিট',
+  '2-Year Service Warranty': '২ বছরের ওয়ারেন্টি',
+  '2-Year, 2 Times Replacement': '২ বছর, ২ বার',
+  '2–3 Days': '২–৩ দিন',
+  '2–5 Years Limited Warranty': '২–৫ বছর',
+  '30–45 Minutes': '৩০–৪৫ মিনিট',
+  '30–60 Minutes': '৩০–৬০ মিনিট',
+  '30–60 Minutes / 1 Day Only': '৩০–৬০ মিনিট',
+  '3–5 Days': '৩–৫ দিন',
+  '3–5 days': '৩–৫ দিন',
+  '3–6 Months Full Process': '৩–৬ মাস',
+  '4 to 8 Shades Whiter Smile': '৪–৮ শেড উজ্জ্বল',
+  '45–60 Minutes': '৪৫–৬০ মিনিট',
+  '5–10 Years Limited Warranty': '৫–১০ বছর',
+  '5–10 Years Long Lasting': '৫–১০ বছর',
+  '6 Months to 2 Years': '৬ মাস–২ বছর',
+  '6–18 Months (Varies)': '৬–১৮ মাস',
+  '6–18 Months on Average': '৬–১৮ মাস',
+  '6–24 Months (Depends on Case)': '৬–২৪ মাস',
+  '7–10 Years Long Lasting': '৭–১০ বছর',
+  '98%': '৯৮%',
+  'Aligns Natural Teeth & Jaw': 'স্বাভাবিক অ্যালাইনমেন্ট',
+  'Blends Naturally with Gums': 'মাড়ির সাথে মিল',
+  'Blends Seamlessly with Real Teeth': 'আসল দাঁতের সাথে মিল',
+  'Bone Protection': 'হাড়ের সুরক্ষা',
+  'Crafted from Zirconia & E.max': 'জিরকোনিয়া ও ই-ম্যাক্স',
+  'Enamel Safe & Pain-Free': 'এনামেলের জন্য নিরাপদ',
+  'Every 6–12 Months': 'প্রতি ৬–১২ মাসে',
+  'LIFETIME SUCCESS': 'আজীবন সফলতা',
+  'Life-long Post-Care Support': 'আজীবন সহায়তা',
+  'Lifelike & Natural Tooth Appearance': 'প্রাকৃতিক চেহারা',
+  'Long-Lasting Permanent Correction': 'স্থায়ী সংশোধন',
+  'Matches Natural Teeth Perfectly': 'নিখুঁত প্রাকৃতিক মিল',
+  'Matches Natural Tooth Color': 'প্রাকৃতিক দাঁতের রঙ',
+  'Nearly Invisible Aligners Available': 'প্রায় অদৃশ্য অ্যালাইনার',
+  'PAIN-FREE TREATMENT': 'ব্যথামুক্ত',
+  'Pain-free Care': 'ব্যথামুক্ত সেবা',
+  'Permanent Relief & Solution': 'স্থায়ী সমাধান',
+  'Permanent Smile Correction': 'স্থায়ী সংশোধন',
+  'Permanent Solution (with Implant/Bridge)': 'স্থায়ী সমাধান',
+  'Post-Extraction Care & Support': 'এক্সট্রাকশন-পরবর্তী যত্ন',
+  'Post-Extraction Care Support': 'এক্সট্রাকশন-পরবর্তী যত্ন',
+  'Preserves Natural Facial Structure': 'মুখের গঠন রক্ষা',
+  'Preserves Natural Jaw Alignment': 'চোয়ালের অবস্থান রক্ষা',
+  'Prevents Gum Disease & Bad Breath': 'মাড়ির রোগ প্রতিরোধ',
+  'Removable & Comfortable': 'খুলে ফেলা যায়',
+  'Removes Stains & Restores Shine': 'দাগ দূর করে',
+  'Restores Full Biting & Chewing Power': 'পূর্ণ কামড়ের ক্ষমতা',
+  'Restores Natural Shape & Color': 'স্বাভাবিক আকৃতি ও রঙ',
+  'Strengthens Teeth for 10-15+ Years': '১০–১৫+ বছর শক্ত',
+  'Superior Translucency & Natural Look': 'প্রাকৃতিক স্বচ্ছতা',
+  'Ultra-Natural Translucent Finish': 'প্রাকৃতিক ফিনিশ',
+  'Unbreakable & Flexible Strength': 'নমনীয় শক্তি',
+  'Virtually Invisible & Discreet': 'প্রায় অদৃশ্য',
+};
+
+const bnShortFeatureSub = (text: string) =>
+  BN_SHORT_FEATURE_SUBS[text.trim()] || bnFeatureSub(text);
+
 export default function ServicesPublicSingle({
   item,
   doctors = [],
@@ -259,6 +408,9 @@ export default function ServicesPublicSingle({
   const shortDesc = isBn
     ? (item.short_desc_bn || item.meta_desc_bn || item.short_desc)
     : item.short_desc;
+  // First complete sentence only: keeps the hero lead to the mockup's two
+  // lines without cutting a sentence in half.
+  const leadSentence = (String(shortDesc || '').trim().match(/^[^.!?।]*[.!?।]?/)?.[0] || '').trim();
   const detailsHeading = isBn
     ? (item.details_heading_bn || `${title} সম্পর্কে আরও জানুন`)
     : (item.details_heading || `More About ${title}`);
@@ -273,7 +425,9 @@ export default function ServicesPublicSingle({
 
   // Dynamic item data from database — no fallback to hardcoded mock arrays on deletion
   const features = (Array.isArray(item.features) ? item.features : []).map((f) =>
-    isBn ? { title: bnFeatureTitle(f.title), sub: bnFeatureSub(f.sub) } : f
+    isBn
+      ? { title: bnFeatureTitle(f.title), sub: bnShortFeatureSub(f.sub) }
+      : { ...f, sub: shortFeatureSub(f.sub) }
   );
   const pricingCards = (Array.isArray(item.pricing_cards) ? item.pricing_cards : []).map((card) => {
     if (!isBn) return card;
@@ -297,9 +451,16 @@ export default function ServicesPublicSingle({
       .trim();
   })();
 
+  const chooseLabel = shortName
+    .replace(/^Tooth\s+/i, '')
+    .replace(/^Teeth\s+(Braces|Caps|Gap Filling)/i, '$1')
+    .toLowerCase();
+
+  const heroTitle = isBn ? `${shortName}, নিখুঁতভাবে সম্পন্ন।` : `${shortName}, done right.`;
+  const heroEyebrow = `${L.category} · ${shortName}`;
   const pricingHeading = isBn
-    ? `${shortName} এর ধরন ও মূল্য`
-    : `Types of ${shortName} with prices`;
+    ? `আপনার ${shortName} বেছে নিন`
+    : `Choose your ${chooseLabel}`;
 
   const pagePath = isBn
     ? `/bn/service/${item.slug_bn || item.slug}`
@@ -404,23 +565,25 @@ export default function ServicesPublicSingle({
 
       {/* HERO SECTION */}
       <section
-        className="w-full px-5 pb-10 pt-7 lg:px-10 lg:pb-16 lg:pt-[72px]"
+        className="w-full px-5 pb-10 pt-7 min-[900px]:px-10 min-[900px]:pb-16 min-[900px]:pt-[72px]"
         style={{ background: '#5B1233', color: '#fff' }}
       >
-        <div className="mx-auto grid max-w-[1100px] grid-cols-1 gap-7 lg:grid-cols-[1.1fr_.9fr] lg:items-center lg:gap-14">
-          <div>
+        <div className="mx-auto grid max-w-[1100px] grid-cols-1 gap-7 min-[900px]:grid-cols-[1.1fr_.9fr] min-[900px]:items-center min-[900px]:gap-14">
+          <div className="order-2 min-[900px]:order-1">
             <p className="m-0 text-[13px] font-bold uppercase tracking-[0.08em]" style={{ color: '#F9B4C2' }}>
-              {L.category}
+              {heroEyebrow}
             </p>
             <h1
               className="mb-3.5 mt-2.5 font-bold leading-[1.05] tracking-[-0.01em]"
               style={{ fontSize: 'clamp(34px, 5.6vw, 58px)' }}
             >
-              {title}
+              {heroTitle}
             </h1>
-            <p className="mb-5 max-w-[460px] text-[17px] leading-relaxed" style={{ color: '#F3D5DC' }}>
-              {shortDesc || `Advanced ${shortName || 'dental care'} with modern equipment and specialist dentists at Tech Dental, Dhaka.`}
-            </p>
+            <div className="mb-5 hidden max-w-[460px] min-[900px]:block">
+              <p className="text-[17px] leading-relaxed" style={{ color: '#F3D5DC' }}>
+                {leadSentence || `Advanced ${shortName || 'dental care'} with modern equipment and specialist dentists at Tech Dental, Dhaka.`}
+              </p>
+            </div>
             <div className="mb-6 flex items-baseline gap-2.5">
               <b className="font-bold leading-none" style={{ fontSize: 'clamp(34px, 5vw, 46px)' }}>
                 {item.price || '৳ 35,000'}
@@ -434,16 +597,17 @@ export default function ServicesPublicSingle({
                 href={BOOKING_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[52px] flex-1 items-center justify-center rounded-full px-7 text-base font-bold text-white transition hover:brightness-110 sm:flex-none"
+                className="inline-flex min-h-[52px] flex-1 items-center justify-center rounded-full px-4 text-base font-bold text-white transition hover:brightness-110 min-[900px]:flex-none min-[900px]:px-7"
                 style={{ background: '#E11D48' }}
               >
-                {L.book}
+                <span className="min-[900px]:hidden">{isBn ? 'বুক করুন' : 'Book'}</span>
+                <span className="hidden min-[900px]:inline">{L.book}</span>
               </a>
               <a
                 href={WHATSAPP_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[52px] flex-1 items-center justify-center rounded-full px-7 text-base font-bold text-white transition hover:brightness-110 sm:flex-none"
+                className="inline-flex min-h-[52px] flex-1 items-center justify-center rounded-full px-4 text-base font-bold text-white transition hover:brightness-110 min-[900px]:flex-none min-[900px]:px-7"
                 style={{ background: '#0F766E' }}
               >
                 {L.whatsapp}
@@ -453,13 +617,12 @@ export default function ServicesPublicSingle({
 
           {heroImages.length > 0 && (
             <div
-              className="mx-auto w-full max-w-[460px] lg:mx-0 lg:ml-auto"
+              className="order-1 -mx-5 min-[900px]:order-2 min-[900px]:mx-0"
               aria-roledescription="carousel"
               aria-label={`${title} photos`}
             >
               <div
-                className="relative w-full cursor-zoom-in overflow-hidden rounded-xl"
-                style={{ aspectRatio: '1 / 1', background: '#7F1D45' }}
+                className="relative aspect-[4/3] w-full cursor-zoom-in overflow-hidden rounded-none min-[900px]:rounded-xl"
                 onMouseEnter={() => setHeroPaused(true)}
                 onMouseLeave={() => setHeroPaused(false)}
                 onTouchStart={(event) => {
@@ -505,7 +668,7 @@ export default function ServicesPublicSingle({
                   className="pointer-events-none absolute bottom-3 right-3 rounded-lg px-2.5 py-1.5 text-xs text-white"
                   style={{ background: 'rgba(27,18,32,.6)' }}
                 >
-                  {slideIndex + 1} / {heroImages.length} · Tap to enlarge
+                  {slideIndex + 1} / {heroImages.length}
                 </span>
               </div>
               {heroImages.length > 1 && (
@@ -531,10 +694,10 @@ export default function ServicesPublicSingle({
         </div>
       </section>
 
-      <main className="mx-auto max-w-[1100px] px-5 pb-6">
+      <main className="mx-auto max-w-[1100px] px-5">
         {/* INFO CARDS */}
         {features.length > 0 && (
-          <div className="relative mt-5 grid grid-cols-2 gap-2.5 lg:-mt-9 lg:grid-cols-4 lg:gap-4">
+          <div className="relative mt-5 grid grid-cols-2 gap-2.5 min-[900px]:mt-0 min-[900px]:grid-cols-4 min-[900px]:gap-4">
             {features.map((f, i) => (
               <div
                 key={i}
@@ -552,8 +715,8 @@ export default function ServicesPublicSingle({
         {pricingCards.length > 0 && (
           <>
             <h2
-              className="mb-4 mt-11 text-center font-bold leading-tight"
-              style={{ fontSize: 'clamp(28px, 4vw, 40px)' }}
+              className="mb-4 mt-11 text-left font-bold leading-tight min-[900px]:text-center"
+              style={{ fontSize: 'clamp(24px, 4vw, 38px)' }}
             >
               {pricingHeading}
             </h2>
@@ -564,7 +727,7 @@ export default function ServicesPublicSingle({
               {pricingCards.map((card, i) => (
                 <div
                   key={i}
-                  className="flex items-center justify-between gap-3 border-b px-5 py-5 last:border-b-0 lg:px-7 lg:py-6"
+                  className="flex items-center justify-between gap-3 border-b px-5 py-5 last:border-b-0 min-[900px]:px-7 min-[900px]:py-6"
                   style={{
                     borderColor: '#F1E2E6',
                     background: card.popular ? '#FDE4E8' : undefined,
@@ -592,13 +755,13 @@ export default function ServicesPublicSingle({
         {results.length > 0 && (
           <>
             <h2
-              className="mb-4 mt-11 font-bold leading-tight"
-              style={{ fontSize: 'clamp(28px, 4vw, 40px)' }}
+              className="mb-4 mt-11 text-left font-bold leading-tight min-[900px]:text-center"
+              style={{ fontSize: 'clamp(24px, 4vw, 38px)' }}
             >
               {L.results}
             </h2>
             <div
-              className="-mx-5 flex gap-3 overflow-x-auto px-5 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:mx-0 lg:grid lg:grid-cols-3 lg:gap-6 lg:overflow-visible lg:px-0"
+              className="-mx-5 flex gap-3 overflow-x-auto px-5 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden min-[900px]:mx-0 min-[900px]:grid min-[900px]:grid-cols-3 min-[900px]:gap-6 min-[900px]:overflow-visible min-[900px]:px-0"
               style={{ scrollSnapType: 'x mandatory' }}
             >
               {results.map((img, i) => (
@@ -606,7 +769,7 @@ export default function ServicesPublicSingle({
                   key={i}
                   type="button"
                   onClick={() => setLightbox({ images: results, index: i })}
-                  className="relative aspect-[4/3] w-[min(280px,80%)] flex-none cursor-zoom-in overflow-hidden rounded-[20px] lg:w-auto"
+                  className="relative aspect-[4/3] w-[min(280px,80%)] flex-none cursor-zoom-in overflow-hidden rounded-[20px] min-[900px]:w-auto"
                   style={{ background: '#FDE4E8', scrollSnapAlign: 'start' }}
                   aria-label={`Enlarge ${title} real case ${i + 1}`}
                 >
@@ -614,7 +777,7 @@ export default function ServicesPublicSingle({
                     src={img}
                     alt={imageAlt(img, `${title} before and after result ${i + 1} at Tech Dental`)}
                     title={imageAlt(img, `${title} before and after result ${i + 1} at Tech Dental`)}
-                    className="h-full w-full object-contain"
+                    className="h-full w-full object-cover"
                     loading="lazy"
                   />
                 </button>
@@ -693,7 +856,7 @@ export default function ServicesPublicSingle({
       )}
 
       {/* SEO CONTENT SECTION (Tabbed Accordion) */}
-      <section className="mt-10 pb-10">
+      <section className="mt-11 pb-10">
         <div className="mx-auto w-full max-w-[1100px] px-5">
           <div className="w-full bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden">
 

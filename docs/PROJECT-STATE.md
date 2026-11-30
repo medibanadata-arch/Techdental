@@ -596,8 +596,19 @@ images and the "More About" accordion.
   desktop; `pricing_cards` render as the mockup's image-less white list with the
   popular row in blush `#FDE4E8` and crimson prices; `results` render as the
   swipeable "Real cases" gallery (mobile scroll row, 3-column grid on desktop)
-  that opens the same lightbox. Case photos use `object-contain` so the printed
-  BEFORE/AFTER labels are never cropped.
+  that opens the same lightbox. Case photos use a fixed 4:3 frame with
+  `object-cover`, so the tile is full-bleed with no blush side gaps (extreme
+  edges may crop).
+- Desktop hero image fills the right column as a 4:3 landscape (no 460px cap);
+  on mobile the hero image is full-bleed edge to edge in the same 4:3 frame,
+  with no maroon gutter or frame colour around it, followed by dots, eyebrow,
+  title, price, buttons and info cards. The hero counter shows only `n / total`
+  (no "Tap to enlarge").
+- Info-card sub-labels are shortened for display only (`7–10 Years`, `Natural
+  Tooth Color`, `1-Year Guarantee`, Bangla equivalents) through
+  `SHORT_FEATURE_SUBS` / `BN_SHORT_FEATURE_SUBS`; the database keeps the full
+  wording. The gap above "More About" matches the 44px used between the other
+  sections.
 - Headings are Inter (no DM Serif import), body text stays Inter/SolaimanLipi.
   The "More About" accordion and FAQ keep their previous markup and behaviour,
   now aligned to the same 1100px column.
