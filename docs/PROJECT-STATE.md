@@ -611,7 +611,8 @@ images and the "More About" accordion.
   mobile keeps them fully below the hero.
 - "Real cases" cards on mobile are 3:4 portrait (`min(280px, 80%)`) with
   `scroll-pl-5`, so the whole BEFORE/AFTER photo is visible with the 20px
-  inset; the desktop gallery keeps three equal 4:3 columns.
+  inset; the desktop gallery keeps three equal 3:4 columns (same ratio as
+  mobile).
 - Info-card sub-labels are shortened for display only (`7–10 Years`, `Natural
   Tooth Color`, `1-Year Guarantee`, Bangla equivalents) through
   `SHORT_FEATURE_SUBS` / `BN_SHORT_FEATURE_SUBS`; the database keeps the full

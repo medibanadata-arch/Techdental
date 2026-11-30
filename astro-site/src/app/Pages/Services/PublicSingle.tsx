@@ -769,7 +769,7 @@ export default function ServicesPublicSingle({
                   key={i}
                   type="button"
                   onClick={() => setLightbox({ images: results, index: i })}
-                  className="relative aspect-[3/4] w-[min(280px,80%)] flex-none cursor-zoom-in overflow-hidden rounded-[20px] min-[900px]:aspect-[4/3] min-[900px]:w-auto"
+                  className="relative aspect-[3/4] w-[min(280px,80%)] flex-none cursor-zoom-in overflow-hidden rounded-[20px] min-[900px]:w-auto"
                   style={{ background: '#FDE4E8', scrollSnapAlign: 'start' }}
                   aria-label={`Enlarge ${title} real case ${i + 1}`}
                 >
