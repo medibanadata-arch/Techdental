@@ -1331,6 +1331,7 @@ figure.wp-caption figcaption,
   .tdsvc-hero { grid-template-columns: 1fr; padding: 14px 20px 24px; gap: 28px; }
   .tdsvc-h1 { font-size: 40px; line-height: 44px; }
   .tdsvc-price-amount { font-size: 32px; }
+  .tdsvc-actions { justify-content: center; }
 }
 
 /* Desktop: the photo matches the marked hero area (marked ~883 × 707) */
@@ -1451,7 +1452,6 @@ figure.wp-caption figcaption,
 .td-row-ic.wa { border: 1.6px solid #33a96c; color: #1f9d5a; }
 .td-row-ic.mail { background: #2a1a20; border: 1.6px solid #2a1a20; color: #ffffff; }
 .td-row-tx { min-width: 0; display: flex; flex-direction: column; gap: 1px; }
-.td-row-tx small { font-size: 12px; color: #92827e; line-height: 1.2; }
 .td-row-tx b {
   font-size: 15px; color: var(--footer-ink); font-weight: 700;
   line-height: 1.25; overflow-wrap: anywhere;

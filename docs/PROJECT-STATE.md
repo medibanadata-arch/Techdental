@@ -157,14 +157,15 @@ Only the last **10 messages** of the current conversation are sent, each truncat
   two equal columns (56px gap, 20px top / 48px side padding so the hero sits
   close under the header). The photo carousel on the left (rounded 28px, dots +
   swipe + lightbox) is a 5:4 landscape like the owner-marked hero area
-  (~883 × 707 on a wide screen); on the right the soft-pink category badge, the
-  service name as the 56px/800 H1 (no ", done right." suffix), "Starting from"
+  (~883 × 707 on a wide screen); on the right the service name as the
+  56px/800 H1 (no category badge, no ", done right." suffix), "Starting from"
   + maroon 36px price row, an icon-only button row — 90px white Call tile with
   crimson phone, white WhatsApp tile with green glyph, maroon Book tile with
-  white calendar-check — and a four-row `dl` spec list with muted labels on the
-  left and bold values on the right. Below 860px it collapses to one column
-  (square photo, 14/20 padding, 40px H1, 32px price). Pricing, results,
-  reviews and FAQ below are unchanged, and the branch page keeps its own hero.
+  white calendar-check (the row is centred on mobile) — and a four-row `dl`
+  spec list with muted labels on the left and bold values on the right. Below
+  860px it collapses to one column (square photo, 14/20 padding, 40px H1, 32px
+  price). Pricing, results, reviews and FAQ below are unchanged, and the branch
+  page keeps its own hero.
 - "Last Updated" is computed at render time (Nov 2026 / নভেম্বর ২০২৬, rolls over).
 - Gap-teeth image shows only for gap-teeth cost answers (verified local + live).
 - Chat: persona = তানিয়া, greeting, gap cost → image, broken tooth → no image,
@@ -654,8 +655,8 @@ full-width cream band on the white page. The markup and styles are scoped to
   support paragraph, and three wide white contact rows: Call us → the live
   hotline from settings (`09638-000505`), WhatsApp → `01400-786162`, Email →
   `info@techdentalcare.com`. Each row has a round icon (crimson ring phone,
-  green ring WhatsApp, solid near-black envelope) plus a small label above the
-  bold value — no more icon-only tiles.
+  green ring WhatsApp, solid near-black envelope) and the bold value beside it
+  — no labels and no icon-only tiles.
 - Right side: three columns in the owner's order — Our Branches (maroon pin
   icon beside each branch name and address), Popular Services and Quick Links
   (rose chevron + label). Headings use the self-hosted Fraunces 600 with a 4px

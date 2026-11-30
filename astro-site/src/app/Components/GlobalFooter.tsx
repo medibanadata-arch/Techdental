@@ -245,7 +245,6 @@ export const GlobalFooter: React.FC<GlobalFooterProps> = ({ hideCtaStrip = false
                       <PhoneCallIcon />
                     </span>
                     <span className="td-row-tx">
-                      <small>Call us</small>
                       <b>{hotline}</b>
                     </span>
                   </a>
@@ -262,7 +261,6 @@ export const GlobalFooter: React.FC<GlobalFooterProps> = ({ hideCtaStrip = false
                         <WhatsAppIcon />
                       </span>
                       <span className="td-row-tx">
-                        <small>WhatsApp</small>
                         <b>{WHATSAPP_DISPLAY}</b>
                       </span>
                     </a>
@@ -273,7 +271,6 @@ export const GlobalFooter: React.FC<GlobalFooterProps> = ({ hideCtaStrip = false
                       <MailIcon />
                     </span>
                     <span className="td-row-tx">
-                      <small>Email</small>
                       <b>{email}</b>
                     </span>
                   </a>
