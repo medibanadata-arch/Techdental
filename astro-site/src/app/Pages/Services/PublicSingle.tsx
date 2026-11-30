@@ -622,7 +622,7 @@ export default function ServicesPublicSingle({
               aria-label={`${title} photos`}
             >
               <div
-                className="relative aspect-[4/3] w-full cursor-zoom-in overflow-hidden rounded-none min-[900px]:rounded-xl min-[1200px]:aspect-[16/9]"
+                className="relative aspect-square w-full cursor-zoom-in overflow-hidden rounded-none min-[900px]:aspect-[4/3] min-[900px]:rounded-xl"
                 onMouseEnter={() => setHeroPaused(true)}
                 onMouseLeave={() => setHeroPaused(false)}
                 onTouchStart={(event) => {
@@ -761,7 +761,7 @@ export default function ServicesPublicSingle({
               {L.results}
             </h2>
             <div
-              className="-mx-5 flex gap-3 overflow-x-auto px-5 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden min-[900px]:mx-0 min-[900px]:grid min-[900px]:grid-cols-3 min-[900px]:gap-6 min-[900px]:overflow-visible min-[900px]:px-0"
+              className="-mx-5 flex gap-3 overflow-x-auto scroll-pl-5 px-5 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden min-[900px]:mx-0 min-[900px]:grid min-[900px]:grid-cols-3 min-[900px]:gap-6 min-[900px]:overflow-visible min-[900px]:px-0"
               style={{ scrollSnapType: 'x mandatory' }}
             >
               {results.map((img, i) => (
@@ -769,7 +769,7 @@ export default function ServicesPublicSingle({
                   key={i}
                   type="button"
                   onClick={() => setLightbox({ images: results, index: i })}
-                  className="relative aspect-[4/3] w-[min(330px,86%)] flex-none cursor-zoom-in overflow-hidden rounded-[20px] min-[900px]:w-auto"
+                  className="relative aspect-[3/4] w-[min(280px,80%)] flex-none cursor-zoom-in overflow-hidden rounded-[20px] min-[900px]:aspect-[4/3] min-[900px]:w-auto"
                   style={{ background: '#FDE4E8', scrollSnapAlign: 'start' }}
                   aria-label={`Enlarge ${title} real case ${i + 1}`}
                 >
