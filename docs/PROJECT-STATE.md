@@ -153,15 +153,18 @@ Only the last **10 messages** of the current conversation are sent, each truncat
 - Branch pages: EN/BN switch, bilingual SEO, compact fonts, "More About Mirpur" /
   "… ব্রাঞ্চ সম্পর্কে বিস্তারিত", FAQ tabs show only their own category.
 - Service-detail hero is a 1:1 implementation of
-  `service-hero-tooth-filling.html`: two equal columns (max 1280px, 56px gap,
-  56/48 padding), square photo carousel on the left (rounded 28px, dots +
-  swipe + lightbox), and on the right the soft-pink category badge, 56px/800
-  H1, "Starting from" + maroon 36px price row, a plain text Call / WhatsApp /
-  Book button row (white buttons, maroon primary Book) and a four-row
-  `dl` spec list with muted labels on the left and bold values on the right —
-  no icons. Below 860px it collapses to one column (24/20 padding, 40px H1,
-  32px price). Pricing, results, reviews and FAQ below are unchanged, and the
-  branch page keeps its own hero.
+  `service-hero-tooth-filling.html`, stretched to the full viewport width:
+  two equal columns (56px gap, 20px top / 48px side padding so the hero sits
+  close under the header). The photo carousel on the left (rounded 28px, dots +
+  swipe + lightbox) is a 5:4 landscape like the owner-marked hero area
+  (~883 × 707 on a wide screen); on the right the soft-pink category badge, the
+  service name as the 56px/800 H1 (no ", done right." suffix), "Starting from"
+  + maroon 36px price row, an icon-only button row — 90px white Call tile with
+  crimson phone, white WhatsApp tile with green glyph, maroon Book tile with
+  white calendar-check — and a four-row `dl` spec list with muted labels on the
+  left and bold values on the right. Below 860px it collapses to one column
+  (square photo, 14/20 padding, 40px H1, 32px price). Pricing, results,
+  reviews and FAQ below are unchanged, and the branch page keeps its own hero.
 - "Last Updated" is computed at render time (Nov 2026 / নভেম্বর ২০২৬, rolls over).
 - Gap-teeth image shows only for gap-teeth cost answers (verified local + live).
 - Chat: persona = তানিয়া, greeting, gap cost → image, broken tooth → no image,
@@ -636,48 +639,36 @@ images and the "More About" accordion.
   and all 40 English/Bangla service URLs return 200 with the new hero and the
   More About section.
 
-### Global footer redesign, owner's footer mockup (30 Nov 2026)
+### Global footer redesign, owner's cream mockup (30 Nov 2026)
 
-`src/app/Components/GlobalFooter.tsx` now renders the owner's approved footer
-(`tech-dental-footer (1).html`) instead of the previous dark four-column footer.
-The markup and styles are scoped to `.td-footer` in `src/styles/app.css`, so
-they cannot leak into page sections.
+`src/app/Components/GlobalFooter.tsx` renders the owner's latest footer mock: a
+full-width cream band on the white page. The markup and styles are scoped to
+`.td-footer` in `src/styles/app.css`, so they cannot leak into page sections.
 
-- Footer palette is driven by CSS variables on `.td-footer`: `--footer-bg`
-  `#6B0F2A`, `--footer-bottom-bg` `#4F0A20`, `--footer-text` `#FFFFFF`,
-  `--footer-accent` `#F8C9BD`, `--footer-divider` `rgba(255,255,255,.14)`.
-  The whole footer is deep maroon with pure-white text (no gray/opacity on
-  text); section headings keep a 5px peach bar and link chevrons are peach.
-- The left column carries the transparent TECH DENTAL header logo
-  (`/uploads/images/tech-dental-header-logo.webp`) with no tile, background or
-  shadow behind it, in its real brand colours (no white filter). Below it:
-  "Emergency & Support" copy and three icon buttons — phone keeps the crimson
-  `#A3204F` tile, WhatsApp the green `#1F9D5A` tile (both with white icons, as
-  before), and mail is transparent with a 1px peach border and peach icon.
-  The old "Care that doesn't hurt." headline was removed.
-- The footer spans the full viewport width: the left column is
-  `clamp(360px, 28vw, 540px)` and the link columns fill the rest, with no
-  1200px cap; the bottom bar is full width too.
-- On mobile/tablet the logo stays left-aligned and the stack order is: logo →
-  Quick Links → Our Branches → Popular Services → Emergency & Support → bottom
-  bar.
-- Right side: three columns — Quick Links, Our Branches, Popular Services —
-  with white serif headings, peach chevron links and white branch names and
-  addresses. All four columns stack on mobile, exactly as the mockup.
-- Popular Services mirrors the header Services menu (Fillings, Fiber Bridge,
-  Veneers, Scaling & Polishing, Tooth Extraction, Braces) plus Dental Implants
-  and Root Canal Treatment, each linking to its service page.
-- Bottom bar on `#4F0A20` with a `rgba(255,255,255,.14)` divider: Facebook,
-  Patient Rights, Complaint Box, Privacy Policy, Terms of Service, then the
-  copyright, all white.
-- Link hover turns the label peach `#F8C9BD` with a subtle underline.
-- Headings use a self-hosted Fraunces 600 (`/fonts/fraunces/…woff2`) to match
-  the mockup; body copy stays Inter/SolaimanLipi. The optional CTA ribbon is
-  still supported but stays hidden unless `show_cta_strip` is true (currently
-  false), so the footer begins immediately after page content.
+- The footer is a full-viewport-width `#FAF6F2` band with no outer border or
+  rounded corners, and a slightly darker `#F1E8E1` bottom bar. The content
+  inside is centred at a 1320px max width so it stays readable on wide screens.
+- The left column holds our real TECH DENTAL logo
+  (`/uploads/images/tech-dental-header-logo.webp`, transparent, brand colours,
+  52px tall), the "Emergency and support" heading with a maroon bar, the
+  support paragraph, and three wide white contact rows: Call us → the live
+  hotline from settings (`09638-000505`), WhatsApp → `01400-786162`, Email →
+  `info@techdentalcare.com`. Each row has a round icon (crimson ring phone,
+  green ring WhatsApp, solid near-black envelope) plus a small label above the
+  bold value — no more icon-only tiles.
+- Right side: three columns in the owner's order — Our Branches (maroon pin
+  icon beside each branch name and address), Popular Services and Quick Links
+  (rose chevron + label). Headings use the self-hosted Fraunces 600 with a 4px
+  maroon bar, matching the mock.
+- The bottom bar keeps the same links (Facebook, Patient Rights, Complaint Box,
+  Privacy Policy, Terms of Service) and copyright, centred on `#F1E8E1`.
+- On tablet/mobile the card stacks in this order: logo → Our Branches →
+  Popular Services → Quick Links → Emergency and support → bottom bar.
+- All footer text, link labels, branch names, services and copyright are
+  unchanged from the previous version; only the visual design changed. Book
+  links still resolve to `BOOKING_URL`.
 - Verified locally at 1440px and 390px (`document.scrollWidth === innerWidth`,
-  no overflow) and on 13 representative EN/BN pages: the new footer, the
-  favicon logo and Popular Services are present, with no NUL bytes.
+  no overflow) and on EN/BN pages with no NUL bytes.
 
 ### Live verification (29 Nov 2026, deploy d65a5059)
 

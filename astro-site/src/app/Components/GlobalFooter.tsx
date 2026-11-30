@@ -1,8 +1,8 @@
 import React from 'react';
 import { Link, usePage } from '@inertiajs/react';
-import { Sparkles, Calendar, ArrowRight, Phone } from 'lucide-react';
+import { Sparkles, Calendar, ArrowRight, Phone, MapPin } from 'lucide-react';
 
-import { HOTLINE_DISPLAY, WHATSAPP, WHATSAPP_INTL, BOOKING_URL, resolveBookingUrl } from '@/utils/contact';
+import { HOTLINE_DISPLAY, WHATSAPP, WHATSAPP_DISPLAY, WHATSAPP_INTL, BOOKING_URL, resolveBookingUrl } from '@/utils/contact';
 
 interface LinkItem {
   label: string;
@@ -212,71 +212,78 @@ export const GlobalFooter: React.FC<GlobalFooterProps> = ({ hideCtaStrip = false
       )}
 
       <div className="td-footer">
-        <div className="td-main">
-          {/* Left column: brand + emergency support */}
-          <div className="td-left">
-            <div className="td-brand">
-              {brandLogoImage ? (
-                <a href="/" className="td-brand-logo" aria-label={`${brandName} home`}>
-                  <img
-                    src={brandLogoImage}
-                    alt={`${brandName} logo`}
-                    title={`${brandName} logo`}
-                    className="td-brand-img"
-                  />
-                </a>
-              ) : (
-                <div className="td-logo">{brandLogoText}</div>
-              )}
-            </div>
-
-            <div className="td-support">
-              <h4>{supportTitle}</h4>
-              <p>{supportSubtext}</p>
-
-              <div className="td-icons">
-                <a className="td-ib call" href={`tel:${hotline.replace(/[^0-9]/g, '')}`} aria-label="Call us">
-                  <PhoneCallIcon />
-                </a>
-                {whatsapp && (
-                  <a
-                    className="td-ib wa"
-                    href={`https://wa.me/${cleanWaNumber}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="WhatsApp direct help"
-                  >
-                    <WhatsAppIcon />
+        <div className="td-card">
+          <div className="td-main">
+            {/* Left column: brand + emergency support */}
+            <div className="td-left">
+              <div className="td-brand">
+                {brandLogoImage ? (
+                  <a href="/" className="td-brand-logo" aria-label={`${brandName} home`}>
+                    <img
+                      src={brandLogoImage}
+                      alt={`${brandName} logo`}
+                      title={`${brandName} logo`}
+                      className="td-brand-img"
+                    />
                   </a>
+                ) : (
+                  <div className="td-logo">{brandLogoText}</div>
                 )}
-                <a className="td-ib mail" href={`mailto:${email}`} aria-label="Email us">
-                  <MailIcon />
-                </a>
+              </div>
+
+              <div className="td-support">
+                <h4>{supportTitle}</h4>
+                <p>{supportSubtext}</p>
+
+                <div className="td-rows">
+                  <a
+                    className="td-row"
+                    href={`tel:${hotline.replace(/[^0-9]/g, '')}`}
+                    aria-label={`Call us ${hotline}`}
+                  >
+                    <span className="td-row-ic call">
+                      <PhoneCallIcon />
+                    </span>
+                    <span className="td-row-tx">
+                      <small>Call us</small>
+                      <b>{hotline}</b>
+                    </span>
+                  </a>
+
+                  {whatsapp && (
+                    <a
+                      className="td-row"
+                      href={`https://wa.me/${cleanWaNumber}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`WhatsApp ${WHATSAPP_DISPLAY}`}
+                    >
+                      <span className="td-row-ic wa">
+                        <WhatsAppIcon />
+                      </span>
+                      <span className="td-row-tx">
+                        <small>WhatsApp</small>
+                        <b>{WHATSAPP_DISPLAY}</b>
+                      </span>
+                    </a>
+                  )}
+
+                  <a className="td-row" href={`mailto:${email}`} aria-label={`Email ${email}`}>
+                    <span className="td-row-ic mail">
+                      <MailIcon />
+                    </span>
+                    <span className="td-row-tx">
+                      <small>Email</small>
+                      <b>{email}</b>
+                    </span>
+                  </a>
+                </div>
               </div>
             </div>
-          </div>
 
-          {/* Right side */}
-          <div className="td-body">
-            <div className="td-cols">
-              <div>
-                <h4>{quickLinksTitle}</h4>
-                <ul className="td-links">
-                  {quickLinks.map((link, idx) => (
-                    <li key={idx}>
-                      {renderLink(
-                        link,
-                        <>
-                          <ChevronRightIcon />
-                          <span>{link.label}</span>
-                        </>
-                      )}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <div>
+            {/* Right side: branches, services, quick links */}
+            <div className="td-body">
+              <div className="td-col">
                 <h4>{branchesTitle}</h4>
                 {branches.map((b, idx) => {
                   const isExternal = b.url.startsWith('http') || b.url.startsWith('//');
@@ -288,6 +295,7 @@ export const GlobalFooter: React.FC<GlobalFooterProps> = ({ hideCtaStrip = false
                   );
                   return (
                     <div className="td-branch" key={idx}>
+                      <MapPin aria-hidden="true" />
                       {isExternal ? (
                         <a href={b.url} target="_blank" rel="noopener noreferrer">
                           {inner}
@@ -300,7 +308,7 @@ export const GlobalFooter: React.FC<GlobalFooterProps> = ({ hideCtaStrip = false
                 })}
               </div>
 
-              <div>
+              <div className="td-col">
                 <h4>{popularTitle}</h4>
                 <ul className="td-links">
                   {popularServices.map((link, idx) => (
@@ -316,21 +324,38 @@ export const GlobalFooter: React.FC<GlobalFooterProps> = ({ hideCtaStrip = false
                   ))}
                 </ul>
               </div>
+
+              <div className="td-col">
+                <h4>{quickLinksTitle}</h4>
+                <ul className="td-links">
+                  {quickLinks.map((link, idx) => (
+                    <li key={idx}>
+                      {renderLink(
+                        link,
+                        <>
+                          <ChevronRightIcon />
+                          <span>{link.label}</span>
+                        </>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
           </div>
-        </div>
 
-        {/* Bottom bar */}
-        <div className="td-bar">
-          <div className="td-bar-in">
-            <nav>
-              {bottomLinks.map((link, idx) => (
-                <React.Fragment key={idx}>
-                  {renderLink(link, link.label)}
-                </React.Fragment>
-              ))}
-            </nav>
-            <span className="td-copy">{copyright}</span>
+          {/* Bottom bar */}
+          <div className="td-bar">
+            <div className="td-bar-in">
+              <nav>
+                {bottomLinks.map((link, idx) => (
+                  <React.Fragment key={idx}>
+                    {renderLink(link, link.label)}
+                  </React.Fragment>
+                ))}
+              </nav>
+              <span className="td-copy">{copyright}</span>
+            </div>
           </div>
         </div>
       </div>
